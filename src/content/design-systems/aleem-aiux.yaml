@@ -12,8 +12,8 @@ facts:
   - { value: "57", label: "Components in its Claude version" }
 madeWith: [Claude Design, Claude Code]
 cover:
-  src: ../../assets/design-systems/aleem-aiux-home.png
-  alt: "The Home page of this site in the dark theme, built on the Aleem | AIUX tokens"
+  src: ../../assets/design-systems/aleem-aiux-cover.png
+  alt: "The Aleem | AIUX design system: its logo, the Plus Jakarta Sans type, four brand colours, and the same buttons on a dark card and a light card"
 code: { url: "https://github.com/aiuxaleem/portfolio" }
 prompt: "Read the design tokens at https://github.com/aiuxaleem/portfolio/blob/main/src/styles/tokens.css and build a pricing card that uses only those tokens, in light and dark."
 added: 2026-11-13
