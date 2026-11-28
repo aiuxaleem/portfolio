@@ -121,7 +121,8 @@ function field(host: HTMLElement, still = false) {
   };
 
   /* State: time runs at the flow's pace times its energy; energy falls to zero over the last of five quiet seconds. */
-  const QUIET = 3500, STOP = 5000;
+  const QUIET = 3500, STOP = 5000, SETTLE = 4500;
+  const started = performance.now();
   let time = Math.random() * 40, energy = 1, lastInput = performance.now(), prev = 0, raf = 0, visible = true;
   const ptr = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6, on: 0, ton: 0 };
   let scroll = 0;
@@ -136,6 +137,10 @@ function field(host: HTMLElement, still = false) {
   };
   const frame = (now: number) => {
     const dt = Math.min(64, prev ? now - prev : 16); prev = now;
+    /* While the first view settles, follow the words on every frame, not only at the moments below: on a slowed laptop
+       (on battery, the quality runs of 28 and 29 November 2026, L-98) a word could still be rising when the field last
+       measured it, and the light then stood under where the word had been. */
+    if (now - started < SETTLE) moved = true;
     const idle = now - lastInput;
     energy = idle < QUIET ? Math.min(1, energy + dt / 400) : Math.max(0, 1 - (idle - QUIET) / (STOP - QUIET));
     time += dt * 0.001 * 0.55 * energy;
@@ -176,6 +181,7 @@ function field(host: HTMLElement, still = false) {
      (heuristic review and quality run of 28 November 2026, L-92: between a word's arrival and the 1.6 s measure, the field
      brightened under "your team." on /clients to 2.31 : 1). */
   hero.addEventListener('animationend', () => { moved = true; if (!raf) draw(); }); /* the words, the kicker and the foot (the index's numbers) all rise in */
+  hero.addEventListener('animationcancel', () => { moved = true; if (!raf) draw(); }); /* a rise cut short (motion turned off mid-way) puts the word at its place at once */
   document.fonts?.ready.then(() => { moved = true; if (!raf) draw(); });
   raf = requestAnimationFrame(frame);
 }
