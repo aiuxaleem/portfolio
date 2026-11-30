@@ -7,7 +7,7 @@ import Career from '../components/profile/career.astro';
 import Certifications from '../components/profile/certifications.astro';
 import { profile } from '../content/profile';
 import { personLd } from '../lib/seo';
-import { site, resumePdf, resumeAttrs, resumeExternal } from '../content/site';
+import { site, resumePdf, resumeAttrs, resumeExternal, resumeFileUrl, availabilityLine } from '../content/site';
 ---
 <PageLayout hideCta title="Resume · Mohammad Abdul Aleem · Aleem | AIUX" description="Resume of Mohammad Abdul Aleem, Lead AI Product Designer: experience at Colaberry, NTT DATA and Teqsar, expertise, tools and certifications." page="resume" ogType="profile" jsonLd={[personLd()]} bg="grid" mainStyle="outline: none; overflow: clip;">
   <article class="cory-container cory-container-narrow resume-page" style="position: relative; padding-block: var(--space-12) var(--section-y);">
@@ -15,15 +15,15 @@ import { site, resumePdf, resumeAttrs, resumeExternal } from '../content/site';
       <p class="cory-overline" style="margin: 0;">Resume</p>
       <h1 style="margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance;">{site.name}</h1>
       <p style="margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">{profile.headline}. {site.location}.</p>
-      <p class="case-kicker">{site.availability.label}</p>
+      <p class="case-kicker">{availabilityLine}</p>
       <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
         {resumePdf
           ? <Button variant="primary" size="lg" href={resumePdf} download>Download resume (PDF)</Button>
-          : <Button variant="primary" size="lg" href={site.resumeUrl} {...resumeAttrs}>{resumeExternal ? 'Open on Google Drive' : 'Download resume'}{resumeExternal && <span class="cory-visually-hidden"> (opens in a new tab)</span>}</Button>}
+          : <Button variant="primary" size="lg" href={resumeFileUrl} {...resumeAttrs}>{resumeExternal ? 'Open on Google Drive' : 'Download resume'}{resumeExternal && <span class="cory-visually-hidden"> (opens in a new tab)</span>}</Button>}
         <Button variant="secondary" size="lg" href={`mailto:${site.email}`}>Email me</Button>
       </div>
       <ul class="resume-contact">
-        <li><a href={`mailto:${site.email}`}><bdi>{site.email}</bdi></a></li>
+        <li><a href={`mailto:${site.email}`}><bdi>{site.email}</bdi><span class="cory-visually-hidden"> (opens your email app)</span></a></li>
         <li><a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="cory-visually-hidden"> (opens in a new tab)</span></a></li>
         {site.socials.behance && <li><a href={site.socials.behance} target="_blank" rel="noopener">Behance<span class="cory-visually-hidden"> (opens in a new tab)</span></a></li>}
       </ul>

@@ -44,16 +44,26 @@ const chip = (value: string, label: string, n: number) => ({ value, label, n });
       </div>
     </details>
   )}
-  {groups.map(g => g.options.length > 0 && (
-    <div role="group" aria-labelledby={`${id}-${g.key}`} class="project-filter-group" data-filter-group={g.key}>
-      <span id={`${id}-${g.key}`} class="project-filter-label">{g.label}</span>
-      {g.options.map(([value, label, n]) => chip(value, label, n)).map(c => <button type="button" class="ui-chip" aria-pressed="false" data-filter-value={c.value} data-filter-label={c.label}>{c.label}<span class="cory-visually-hidden">, </span><span class="chip-n">{c.n}</span></button>)}
+  {/* Type, cost and sort fold into one closed disclosure, as Category does, so the search box, the count and the first
+      results share a screen: at 1024 by 768 a typed search showed no result, only the count, under three rows of chips
+      (usability test, 29 November 2026, L-100). The count and Clear filters stay outside it. */}
+  <details class="resource-disclosure" data-filter-disclosure-more>
+    <summary>
+      <span class="project-filter-label" style="flex-basis: auto; margin: 0;">Type, cost and sort</span>
+      <span data-disclosure-hint>Narrow or sort</span>
+      <svg data-chevron width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </summary>
+    {groups.map(g => g.options.length > 0 && (
+      <div role="group" aria-labelledby={`${id}-${g.key}`} class="project-filter-group" data-filter-group={g.key}>
+        <span id={`${id}-${g.key}`} class="project-filter-label">{g.label}</span>
+        {g.options.map(([value, label, n]) => chip(value, label, n)).map(c => <button type="button" class="ui-chip" aria-pressed="false" data-filter-value={c.value} data-filter-label={c.label}>{c.label}<span class="cory-visually-hidden">, </span><span class="chip-n">{c.n}</span></button>)}
+      </div>
+    ))}
+    <div role="group" aria-labelledby={`${id}-sort`} class="project-filter-group" data-sort-group>
+      <span id={`${id}-sort`} class="project-filter-label">Sort</span>
+      {sorts.map(([value, label], i) => <button type="button" class="ui-chip" aria-pressed={i === 0 ? 'true' : 'false'} data-sort={value}>{label}</button>)}
     </div>
-  ))}
-  <div role="group" aria-labelledby={`${id}-sort`} class="project-filter-group" data-sort-group>
-    <span id={`${id}-sort`} class="project-filter-label">Sort</span>
-    {sorts.map(([value, label], i) => <button type="button" class="ui-chip" aria-pressed={i === 0 ? 'true' : 'false'} data-sort={value}>{label}</button>)}
-  </div>
+    </details>
   <div class="project-filter-group">
     <p class="project-filter-count" role="status" aria-live="polite" data-result-count>{showEmpty ? `Showing 0 of ${total} matching ${nouns}` : `${total} ${nouns}`}</p>
     <Button variant="ghost" data-clear-filters hidden={!showEmpty}>Clear filters</Button>

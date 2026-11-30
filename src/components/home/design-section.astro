@@ -32,7 +32,7 @@ const [before, after] = html.includes(LEARNING_MARK) ? html.split(LEARNING_MARK)
 {after !== undefined && <>
   <div class="now-learning">
     <h3>Learning</h3>
-    <p>The certifications I am studying for, and the ones I hold, are on About.</p>
+    <p>The certifications I hold, and the ones I am studying for, are on the About page.</p>
     <Button variant="secondary" href="/about#certs-title">See the certifications</Button>
   </div>
   <Fragment set:html={after} />

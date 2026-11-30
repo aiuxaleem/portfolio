@@ -118,6 +118,7 @@ html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-th
 /* Container queries: tiles and cards respond to their own width */
 [data-cq] { container-type: inline-size; }
 @container (min-width: 520px) { [data-cq-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@container (max-width: 519px) { [data-cq-grid] > [data-fill-tile] { display: none; } } /* one column has no half row to fill (L-106) */
 @container (min-width: 860px) { [data-cq-grid="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 /* A row of three follows the card-row rule (L-59): one column, halves from 600 px of container with the odd last card across
    the row, thirds from 960 px. Thirds from 720 px gave a tablet of 768 px cards of 183 px of text, about 22 characters a line
@@ -350,14 +351,16 @@ body:has([data-site-switch]) [data-hero] { min-block-size: min(calc(100svh - var
 
 /* Balanced grid: 1 column, then 2 with an odd last card spanning the row, then 3. Never a lone orphan card. */
 [data-cq-balance] { grid-template-columns: minmax(0, 1fr); }
-@container (min-width: 600px) and (max-width: 959px) { [data-cq-balance] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } [data-cq-balance] > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@container (min-width: 600px) and (max-width: 959px) { [data-cq-balance] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } [data-cq-balance]:not([data-js-balance]) > :last-child:nth-child(odd), [data-cq-balance][data-js-balance] > [data-wide] { grid-column: 1 / -1; } }
 /* From 960px: thirds on a six-track grid. Exactly four cards take halves in two rows, and a last row of two takes halves,
-   so no card stands alone under a full row (L-59 n). A last row of one (seven, ten) keeps its third. */
+   so no card stands alone under a full row (L-59 n). With the script (site-chrome.ts, L-100) the rows are counted by the cards
+   that show, and a last row of one becomes two rows of halves (3, 2, 2); without it a last row of one keeps its third. */
 @container (min-width: 960px) {
   [data-cq-balance] { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
   [data-cq-balance] > * { grid-column: span 2; }
-  [data-cq-balance] > :first-child:nth-last-child(4), [data-cq-balance] > :first-child:nth-last-child(4) ~ * { grid-column: span 3; }
-  [data-cq-balance] > :nth-last-child(2):nth-child(3n + 1), [data-cq-balance] > :last-child:nth-child(3n + 2) { grid-column: span 3; }
+  [data-cq-balance]:not([data-js-balance]) > :first-child:nth-last-child(4), [data-cq-balance]:not([data-js-balance]) > :first-child:nth-last-child(4) ~ * { grid-column: span 3; }
+  [data-cq-balance]:not([data-js-balance]) > :nth-last-child(2):nth-child(3n + 1), [data-cq-balance]:not([data-js-balance]) > :last-child:nth-child(3n + 2) { grid-column: span 3; }
+  [data-cq-balance][data-js-balance] > [data-half] { grid-column: span 3; }
 }
 
 /* Fit-content boxes (links, overline labels) never grow past their container: a long word then wraps instead of widening the page */
@@ -509,8 +512,12 @@ body:has(> .ai-field) [data-bg~="grid"]::before { display: none; }
    L-56: Home's projects, the videos). The page itself never scrolls sideways: only the row does, inside the gutter. The row is
    focusable only while it can scroll (islands/site-chrome.ts). */
 /* Only on a container of 320 px or more: at the 320 CSS px reflow width of WCAG 1.4.10 (400% zoom) the container is 288 px (the gutters take 32 px) and the rows stack, so no card ever sits beyond the edge (L-57). */
+/* overflow-y is hidden, not the auto that overflow-x: auto implies: a card still lowered by its reveal (islands/reveal.ts) made
+   the row a vertical scroller for a moment (16 px on the Process row), and a vertical swipe that began on it moved the row, not
+   the page; in the gate's touch test the page then stopped scrolling altogether (L-106). auto clipped the same way, so nothing
+   drawn changes. */
 @container (min-width: 320px) and (max-width: 519px) {
-  [data-scroll-row] { display: flex !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: var(--space-4) !important; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-block-end: var(--space-2); scrollbar-width: none; }
+  [data-scroll-row] { display: flex !important; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: var(--space-4) !important; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-block-end: var(--space-2); scrollbar-width: none; }
   [data-scroll-row]::-webkit-scrollbar { display: none; }
   [data-scroll-row] > li { flex: 0 0 84%; scroll-snap-align: start; min-inline-size: 0; }
   [data-scroll-row]:focus-visible { outline: 2px solid var(--focus-ring, var(--text-link)); outline-offset: 2px; border-radius: var(--radius-md); }

@@ -82,6 +82,9 @@ const field = !Astro.url.pathname.startsWith('/admin');
     <meta name="twitter:image:alt" content={shareAlt} />
     <link rel="alternate" type="application/rss+xml" title="Aleem | AIUX blog" href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="Aleem | AIUX writing" href="/writing/rss.xml" />
+    {/* For AI agents: the index of the site and its full text in Markdown (task 8, L-104). */}
+    <link rel="alternate" type="text/plain" title="Aleem | AIUX for AI agents: index (llms.txt)" href="/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Aleem | AIUX for AI agents: full text (llms-full.txt)" href="/llms-full.txt" />
     {jsonLd.filter(Boolean).map(o => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/aleem-favicon.svg" type="image/svg+xml" />

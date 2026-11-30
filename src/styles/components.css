@@ -160,6 +160,9 @@ html [data-deck-kicker], html [data-deck-kicker] span { overflow-wrap: anywhere;
 @media (max-width: 767.98px) { .project-filters > .project-filter-group:has([data-result-count]) { order: 1; flex: 1 1 100%; margin-inline-start: 0; justify-content: space-between; } }
 /* Without a search field the count closes the panel instead of opening it. */
 .project-filters:not(:has(> .project-filter-search)) > .project-filter-group:has([data-result-count]) { order: 1; }
+/* There the last row of choices shares its line with the count, which otherwise stood alone on a row of its own under a
+   band of empty panel (IA judge, round 5, L-106: "8 projects" on /work). */
+@media (min-width: 768px) { .project-filters:not(:has(> .project-filter-search)) > .project-filter-group:has(> [data-filter-status]) { flex: 1 1 auto; } }
 .project-filters .project-filter-search > label { font-size: var(--text-overline); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-subtle); }
 .project-filters .project-filter-search > label svg { position: absolute; inset-inline-start: var(--space-5); inset-block-end: 16px; inline-size: 20px; block-size: 20px; pointer-events: none; }
 .project-filters .project-filter-search input { min-block-size: 54px; padding-inline: calc(var(--space-5) + 30px) var(--space-5); border-radius: var(--radius-pill); background: var(--surface-card); font-size: var(--text-body-md); box-shadow: var(--shadow-xs); }
@@ -173,7 +176,11 @@ html [data-deck-kicker], html [data-deck-kicker] span { overflow-wrap: anywhere;
 .project-filters .ui-chip { gap: var(--space-2); padding: 6px 8px 6px 16px; background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--border-default); font-weight: var(--weight-medium); }
 .project-filters .ui-chip:not(:has(.chip-n)) { padding-inline-end: 16px; }
 .chip-n { display: inline-grid; place-items: center; min-inline-size: 28px; block-size: 28px; padding-inline: 6px; border-radius: var(--radius-pill); background: var(--surface-card); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* Firefox broke the current topic's name inside its own chip ("Agent/s" on /blog/tag/agents at 360 px; cross-browser test,
+   L-107): anywhere lets it squeeze a word that fits. break-word still breaks a name too long for the line. */
+.ui-chip[aria-current="page"] { overflow-wrap: break-word; }
 .ui-chip[aria-pressed="true"] .chip-n, .ui-chip[aria-current="page"] .chip-n { background: color-mix(in srgb, var(--surface-card) 18%, transparent); color: var(--surface-card); }
+.ui-chip[data-none] { border-style: dashed; } /* would show nothing with the other choices: its count says 0 and its edge is dashed, not dimmed (it stays a working control; L-101) */
 .project-filters .ui-chip[aria-pressed="true"] { background: var(--action-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-link) 28%, transparent); }
 @media (hover: hover) { .project-filters .ui-chip:not([aria-pressed="true"]):hover { background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border-interactive), var(--shadow-sm); } }
 .project-filters .ui-chip:not([aria-pressed="true"]):focus-visible { background: var(--surface-card); }
@@ -181,6 +188,7 @@ html [data-deck-kicker], html [data-deck-kicker] span { overflow-wrap: anywhere;
 .project-filters .resource-disclosure { background: transparent; border: 0; box-shadow: none; border-block-start: 1px solid var(--border-subtle); border-radius: 0; padding-block-start: var(--space-2); }
 .project-filters .resource-disclosure > summary { padding-inline: 0; }
 .project-filters .resource-disclosure > .project-filter-group { padding: var(--space-2) 0 0; }
+@media (min-width: 768px) { .project-filters .resource-disclosure > .project-filter-group:has(> .project-filter-label) { padding-inline-start: calc(6.5rem + var(--space-2)); } } /* a labelled group inside a fold (Type, Cost, Sort; L-100) keeps the room its label sits in */
 
 /* The category chips of the resource filters sit in a closed disclosure (the Services FAQ recipe), so the open bar
    offers few choices at once. The summary line says what is chosen; the chevron turns when open. */
@@ -210,7 +218,11 @@ html [data-deck-kicker], html [data-deck-kicker] span { overflow-wrap: anywhere;
 .now-more { margin: var(--space-6) 0 0; }
 #now ul.cory-bento > li[hidden] { display: none !important; } /* beats the snapshot cards' inline display */
 .resource-disclosure > summary { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--tap-target); padding: var(--space-3) var(--space-5); font-size: var(--text-body-sm); font-weight: var(--weight-semibold); color: var(--text-strong); }
-.resource-disclosure > summary [data-disclosure-state] { flex: 1 1 auto; min-inline-size: 0; font-weight: var(--weight-medium); color: var(--text-muted); overflow-wrap: anywhere; }
+.resource-disclosure > summary :is([data-disclosure-state], [data-disclosure-hint]) { flex: 1 1 auto; min-inline-size: 0; font-weight: var(--weight-medium); color: var(--text-muted); overflow-wrap: anywhere; }
+/* The hint keeps its words whole (L-104: "Narrow" broke at 320 px; it still did in a box that could shrink, L-106) and, on a
+   narrow phone, takes a line of its own instead. */
+.resource-disclosure > summary [data-disclosure-hint] { min-inline-size: min-content; overflow-wrap: normal; }
+.resource-disclosure > summary:has(> [data-disclosure-hint]) { flex-wrap: wrap; }
 .resource-disclosure > summary [data-chevron] { flex-shrink: 0; }
 /* The summary's name keeps its word whole; the count beside it wraps instead ("Category" broke on a phone with large
    system text; mobile test, 16 November 2026, L-74). */
@@ -227,7 +239,14 @@ html [data-deck-kicker], html [data-deck-kicker] span { overflow-wrap: anywhere;
    ui/preview-link.astro) and the page's one dialog (ui/image-preview.astro, islands/image-preview.ts). The link fills its
    frame, so the whole picture is the target; its focus ring draws inside the frame, which clips. */
 .image-preview-link { position: absolute; inset: 0; display: block; cursor: zoom-in; border-radius: inherit; }
-.image-preview-link:focus-visible { outline: var(--border-width-strong) solid var(--border-focus); outline-offset: -4px; }
+/* The focus ring shows above the picture: the outline sat under it (the picture is positioned, so it was painted later) and a
+   cover clips anything outside, so a focused cover showed no focus at all (WCAG 2.4.7; usability round 2, L-107). The link is
+   its own stacking context with the picture below its content, so the outline, drawn last, lies on top; a band of the page's
+   surface just inside it keeps the ring visible on a picture of the focus colour. */
+.image-preview-link { z-index: 0; }
+.image-preview-link > img { z-index: -1; }
+.image-preview-link:focus-visible { outline: var(--border-width-strong) solid var(--border-focus); outline-offset: calc(-1 * var(--border-width-strong)); }
+.image-preview-link:focus-visible::after { content: ''; position: absolute; inset: var(--border-width-strong); border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 var(--border-width-strong) var(--surface-page); }
 .image-preview-link > img { position: relative; inline-size: 100%; block-size: 100%; }
 dialog.image-preview { inline-size: min(100vw - var(--space-8), 1280px); max-inline-size: none; block-size: min(100dvh - var(--space-8), 900px); max-block-size: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--text-body); }
 dialog.image-preview::backdrop { background: color-mix(in srgb, var(--navy-900) 72%, transparent); }
@@ -235,11 +254,11 @@ dialog.image-preview::backdrop { background: color-mix(in srgb, var(--navy-900) 
 html:has(dialog[data-image-preview][open]) { overflow: hidden; }
 .image-preview-frame { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; block-size: 100%; border-radius: var(--radius-2xl); background: var(--surface-card); border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); overflow: hidden; }
 .image-preview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--border-subtle); }
-.image-preview-caption { margin: 0; flex: 1 1 12rem; min-inline-size: 0; font-size: var(--text-body-sm); line-height: var(--leading-normal); color: var(--text-muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.image-preview-caption { margin: 0; flex: 1 1 12rem; min-inline-size: 0; font-size: var(--text-body-sm); line-height: var(--leading-normal); color: var(--text-muted); overflow-wrap: anywhere; max-block-size: 30svh; overflow-y: auto; } /* whole, not cut at two lines: the caption has no fuller version one click away (2.3; at 200% zoom it ended in an ellipsis, L-99); a very long one scrolls inside a third of the screen */
 .image-preview-controls { display: flex; align-items: center; gap: var(--space-2); flex: none; margin-inline-start: auto; }
 .image-preview-level { min-inline-size: 4.5ch; text-align: center; font-family: var(--font-mono); font-size: var(--text-mono); color: var(--text-subtle); font-variant-numeric: tabular-nums; }
 .image-preview .ui-icon-button:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; transform: none; }
-.image-preview-stage { position: relative; overflow: auto; display: grid; place-items: center; background: var(--surface-sunken); overscroll-behavior: contain; }
+.image-preview-stage { position: relative; overflow: auto; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; background: var(--surface-sunken); overscroll-behavior: contain; }
 .image-preview-stage:focus-visible { outline: var(--border-width-strong) solid var(--border-focus); outline-offset: -4px; }
 .image-preview-frame[data-state="zoomed"] .image-preview-stage { place-items: start; cursor: grab; }
 .image-preview-stage.is-dragging { cursor: grabbing; user-select: none; }
@@ -277,3 +296,7 @@ html:has(dialog[data-image-preview][open]) { overflow: hidden; }
 .project-head > .project-cover { order: 1; }
 .project-head > .project-meta { order: 0; }
 @media (min-width: 1024px) { .project-head { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-10); align-items: center; } .project-head > :is(.project-cover, .project-meta) { order: 0; } .project-head > .project-meta { grid-column: 1 / -1; } }
+
+/* A filtered list that is hidden stays hidden: several lists set display: grid inline, which beat the hidden attribute, so an empty
+   result left its group headings on screen (heuristic judge, L-101). */
+[data-project-list][hidden], [data-project-list] [hidden] { display: none !important; }

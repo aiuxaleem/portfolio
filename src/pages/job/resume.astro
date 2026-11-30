@@ -10,17 +10,17 @@ import Career from '../../components/profile/career.astro';
 import Certifications from '../../components/profile/certifications.astro';
 import { profile } from '../../content/profile';
 import { personLd } from '../../lib/seo';
-import { site, resumePdf, resumeExternal } from '../../content/site';
+import { site, resumePdf, resumeExternal, resumeFileUrl, availabilityLine } from '../../content/site';
 
 const open = resumePdf
   ? { label: 'Download resume (PDF)', href: resumePdf, download: true }
-  : { label: resumeExternal ? 'Open on Google Drive' : 'Download resume', href: site.resumeUrl, newTab: resumeExternal };
+  : { label: resumeExternal ? 'Open on Google Drive' : 'Download resume', href: resumeFileUrl, newTab: resumeExternal };
 const stack = await resumeCards();
 ---
 <PageLayout hideCta title="Resume · Aleem, for hiring managers" description={`Resume of ${site.name}, ${profile.headline}: experience at Colaberry, NTT DATA and Teqsar, expertise, tools and certifications.`} page="resume" ogType="profile" jsonLd={[personLd()]} bg="grid" mainStyle="outline: none; overflow: clip;">
-  <SiteHero id="resume" overline="Resume" title={site.name} lead={`${profile.headline}. ${site.location}, on GCC hours. ${site.availability.label}.`} primary={open} secondary={{ label: 'Email me', href: `mailto:${site.email}` }}>
+  <SiteHero id="resume" overline="Resume" title={site.name} lead={`${profile.headline}. ${site.location}, on GCC hours. ${availabilityLine}.`} primary={open} secondary={{ label: 'Email me', href: `mailto:${site.email}` }}>
     <ul slot="after" class="resume-contact">
-      <li><a href={`mailto:${site.email}`}><bdi>{site.email}</bdi></a></li>
+      <li><a href={`mailto:${site.email}`}><bdi>{site.email}</bdi><span class="cory-visually-hidden"> (opens your email app)</span></a></li>
       <li><a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="cory-visually-hidden"> (opens in a new tab)</span></a></li>
       {site.socials.behance && <li><a href={site.socials.behance} target="_blank" rel="noopener">Behance<span class="cory-visually-hidden"> (opens in a new tab)</span></a></li>}
     </ul>

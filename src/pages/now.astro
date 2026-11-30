@@ -36,7 +36,7 @@ import HeroArt from '../components/art/hero-art.astro';
     <section class="page-section" data-surface="card" aria-labelledby="building-title">
       <div class="cory-container">
         <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Building</p><h2 id="building-title" class="page-h2">Work in hand</h2><SectionArt name="building" /></div>
-        <div data-cq><ul data-cq-grid style="display: grid; gap: var(--grid-gap);">{now.building.map(b => <li><div class="tile"><span class="ui-badge" data-tone={tone(b.status)}>{b.status}</span><h3>{b.title}</h3><p>{b.body}</p></div></li>)}</ul></div>
+        <div data-cq><ul data-cq-grid style="display: grid; gap: var(--grid-gap);">{now.building.map(b => <li><div class="tile"><span class="ui-badge" data-tone={tone(b.status)}>{b.status}</span><h3>{b.title}</h3><p>{b.body}</p>{b.href && <p style="margin-block-start: auto;"><a data-link class="post-back" href={b.href}><span>See the project<span class="cory-visually-hidden">: {b.title}</span></span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></p>}</div></li>)}</ul></div>
       </div>
     </section>
   )}

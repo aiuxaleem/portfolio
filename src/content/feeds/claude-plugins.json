@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-11-30",
  "source": "https://github.com/anthropics/claude-plugins-official",
  "plugins": [
   {
@@ -449,7 +449,7 @@
    "author": "Google LLC",
    "official": false,
    "category": "database",
-   "link": "https://github.com/gemini-cli-extensions/bigquery-data-analytics",
+   "link": "https://github.com/GoogleCloudPlatform/bigquery-data-analytics-plugin",
    "install": "/plugin install bigquery-data-analytics@claude-plugins-official",
    "firstSeen": null
   },
@@ -720,7 +720,7 @@
   {
    "name": "claude-security",
    "title": "Claude security",
-   "description": "Deep vulnerability scanning of your own code, run entirely inside your Claude Code session at a chosen effort tier, with every finding challenged before it is reported and the verification tally computed in code.",
+   "description": "Find and fix vulnerabilities before attackers exploit them. A team of agents maps your code, hunts for exploitable flaws and challenges every finding, so you spend your time on real bugs. Get patches analyzed by a panel of agents, and apply them when you choose.",
    "author": "Anthropic",
    "official": true,
    "category": "security",

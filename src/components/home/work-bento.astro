@@ -72,7 +72,7 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
         <li class="wb-cell wb-cell-ds">
           <article class="project-card wb-card wb-ds cory-ink">
             <div class="wb-body">
-              <p class="wb-kicker"><span class="wb-icon" set:html={icon('systems')} /><span>{systems.length > 0 ? `${plural(systems.length, 'system', 'systems')}${usable ? `, ${usable} open to build with` : ''}` : 'Design systems'}</span></p>
+              <p class="wb-kicker"><span class="wb-icon" set:html={icon('systems')} /><span>{systems.length > 0 ? `${plural(systems.length, 'system', 'systems')}${usable ? `, ${usable} ready to build with` : ''}` : 'Design systems'}</span></p>
               <h3 class="project-card-title wb-name"><a class="project-card-link" href="/my-design-systems">My Design Systems</a></h3>
               <p class="wb-line">Design systems people and AI agents build on, each with what is inside and how to build with it in a Claude chat.</p>
               <div class="wb-specimen" role="img" aria-label="A sample of this site's own design system, drawn live from its tokens: six colours, the display type, four corner radii, a button and a status badge">

@@ -20,6 +20,8 @@ seo:
   description: The workflow and the four-part, UX-law-based prompt formula I used to design, fix and ship my portfolio with Claude Design and Claude Code.
 ---
 
+*This post describes the site as it was on 23 October 2026. The site has changed since: the current way I build and check it is in [The quality gate behind my portfolio](/blog/portfolio-quality-gate).*
+
 I rebuilt my portfolio with Claude Design and Claude Code. What made it work was writing every prompt the way I run a design review, grounded in the same UX laws I use on client work. This post is for designers who use AI tools and keep getting results that look fine but generic. By the end you will have a four-stage workflow and a prompt formula you can use on your next build.
 
 ## The problem
@@ -54,7 +56,7 @@ I used Claude Design for the early thinking: who the site is for, how it is orga
 
 **One creative concept instead of a checklist.** The prompt now opens with an idea, "Order from intelligence". A Three.js field of loosely connected nodes stands for raw AI. As you scroll, the nodes settle into a clear structure, which stands for design bringing order. The constraints are all still there, but they come after the idea, as a short contract.
 
-### 2. Set up the Aleem Design System and made the model prove it had read it
+#### Set up the Aleem Design System and made the model prove it had read it
 
 My first prompt invented its own colours and fonts. A portfolio built on generic tokens says "I can make a nice page". One built on my own system says "I build systems that hold up in real products". So I set up the Aleem Design System in Claude Design and changed the prompt from defining tokens to obeying them:
 
@@ -77,11 +79,11 @@ Stop after the brief so I can review it.
 
 It is much harder for a model to drift from rules it has already written back in its own words, and I could correct any misreading before a single page existed.
 
-### 3. Copied the project to my local drive
+### 2. Copied the project to my local drive
 
 Claude Design was the right place to explore. A production website needs code I can open file by file, keep under version control and deploy wherever I want. Once the direction was settled, I copied the project to my local drive, and the design system tokens became the single source of truth for every change after that.
 
-### 4. Fixed it one issue at a time in Claude Code
+### 3. Fixed it one issue at a time in Claude Code
 
 This is where a strong first draft became a fully working website. I opened the project in Claude Code and worked through it like a design review: one issue per prompt, checked before moving on. Bundled requests produce bundled mistakes. Single requests produce changes you can verify.
 
@@ -113,7 +115,7 @@ The laws I leaned on most:
 
 The same approach handled the harder layout work. I'm targeting roles and clients in Saudi Arabia and the UAE, so the site was planned for Arabic and right-to-left layouts. Layout rules use start and end instead of left and right, so a single dir="rtl" attribute mirrors the page, and animations read the page direction so nothing slides in from the wrong side. Theme and direction are two attributes on the root html element, and no component checks either one, so light, dark, left-to-right and right-to-left all come from the same components.
 
-### 5. Shipped it with a real backend
+### 4. Shipped it with a real backend
 
 The code lives in a GitHub repo, and the site is published on GitHub Pages and deployed on Vercel. The last step made it dynamic: a WordPress database as the backend, and an admin area for the site. Projects, case studies, blog posts, videos, LinkedIn posts and articles, UX resources, the about page and images are all managed from there, without touching code.
 
@@ -121,7 +123,7 @@ The code lives in a GitHub repo, and the site is published on GitHub Pages and d
 
 The site is live at [aiuxaleem-portfolio-app.vercel.app](https://aiuxaleem-portfolio-app.vercel.app/), and it runs as a working product with its own admin.
 
-The admin dashboard currently holds:
+On 23 October, when I wrote this, the admin dashboard held:
 
 - 5 projects and 4 case studies
 - 2 blog posts before this one

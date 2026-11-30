@@ -2,9 +2,18 @@
 /* Arabic case studies. Only the Colaberry Design System snapshot exists so far; the other two are added with their snapshots. */
 import SnapshotPage from '../../../layouts/snapshot-page.astro';
 import snapshot from '../../../snapshots/case-colaberry-design-system-ar.json';
+/* The project page, as the English case study links it under the facts (IA judge, round 5, L-106). It is English only, so the
+   layout's markEnglishLinks adds hreflang and "(بالإنجليزية)". */
+const toProject = (html: string) => {
+  const at = html.indexOf('</dl>', html.indexOf('data-hero-title'));
+  if (at < 0) throw new Error('ar case study: the hero facts were not found');
+  const link = '<p data-hero-el="" style="margin: 0;"><a data-link class="post-back" href="/work/colaberry-design-system"><span>عرض المشروع: نظام تصميم Colaberry</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></p>';
+  return html.slice(0, at + 5) + link + html.slice(at + 5);
+};
 
 export function getStaticPaths() {
   return [{ params: { slug: 'colaberry-design-system' } }];
 }
 ---
-<SnapshotPage snapshot={snapshot} />
+{/* An Arabic title and description that name the page (heuristic review, L-105): it was "Case study · Aleem | AIUX" in English. */}
+<SnapshotPage snapshot={snapshot} hideCta rewrite={toProject} title="نظام تصميم Colaberry · دراسة حالة · Aleem | AIUX" description="العلامة الجديدة ملف رموز، لا إعادة بناء: أساس واحد سهل الوصول تحت كل منتجات Colaberry. دراسة حالة من محمد عبد العليم." />

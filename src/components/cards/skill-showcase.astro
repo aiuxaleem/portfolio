@@ -51,8 +51,8 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
           </div>
           <div class="skill-show-steps">
             <h4>In Claude Code</h4>
-            <ol><li>Unzip it into your skills folder:</li></ol>
-            <CodeBlock><code>{`~/.claude/skills/${d.name}/SKILL.md`}</code></CodeBlock>
+            <ol><li>Unzip it into your skills folder, so the file ends up at:</li></ol>
+            <CodeBlock copy what={`the path for ${d.title}`}><code>{`~/.claude/skills/${d.name}/SKILL.md`}</code></CodeBlock>
             <ol start="2"><li>Start a new session and ask, or type <code dir="ltr">/{d.name}</code>.</li></ol>
           </div>
         </>
@@ -86,10 +86,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
   .skill-show h4 { margin: 0; font-size: var(--text-caption); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-subtle); }
   .skill-show-part > p { margin: 0; line-height: var(--leading-relaxed); color: var(--text-body); max-inline-size: var(--measure-body); }
-  .skill-show-prompts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .skill-show-prompts { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
   /* A line to say, set as a quotation: as a blue pill it read as a button that did nothing when tapped (mobile review,
-     16 November 2026, L-74). */
-  .skill-show-prompts q { display: inline-block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); border-inline-start: 2px solid var(--border-strong); background: var(--surface-sunken); color: var(--text-body); font-weight: var(--weight-medium); font-size: var(--text-body-sm); quotes: '\201C' '\201D'; overflow-wrap: anywhere; }
+     16 November 2026, L-74), and as a grey pill still as a filter chip (heuristics judge, round 5, L-106). Now a quoted line
+     under a rule, with no fill, one to a line. */
+  .skill-show-prompts q { display: block; padding: var(--space-1) 0 var(--space-1) var(--space-3); border-inline-start: 2px solid var(--border-strong); color: var(--text-body); font-weight: var(--weight-medium); font-size: var(--text-body-sm); quotes: '\201C' '\201D'; overflow-wrap: anywhere; }
   .skill-show-needs { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-1); list-style: disc; color: var(--text-body); line-height: var(--leading-relaxed); }
   .skill-show-note { margin: 0; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--border-default); font-size: var(--text-body-sm); line-height: var(--leading-relaxed); color: var(--text-muted); }
   .skill-show-get { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }

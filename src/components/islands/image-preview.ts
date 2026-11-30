@@ -37,6 +37,9 @@ if (dialog) {
     level.textContent = zoom === 1 ? 'Fit' : `${Math.round(zoom * 100)}%`;
     zoomOut.disabled = zoom <= 1; fitBtn.disabled = zoom <= 1; zoomIn.disabled = zoom >= STEPS[STEPS.length - 1];
     if (frame.dataset.state !== 'loading' && frame.dataset.state !== 'error') frame.dataset.state = zoom > 1 ? 'zoomed' : 'open';
+    /* The stage is a stop on the way only when there is something to move around, and its name says which it is (L-99). */
+    stage.tabIndex = zoom > 1 ? 0 : -1;
+    stage.setAttribute('aria-label', zoom > 1 ? 'The picture, zoomed in. Move around it with the arrow keys, by scrolling or by dragging.' : 'The picture, fitted to the screen.');
     /* The point under the pointer, or the middle of the view, stays where it was. */
     const fx = focal?.x ?? stage.clientWidth / 2, fy = focal?.y ?? stage.clientHeight / 2;
     stage.scrollLeft = (before.sl + fx) * (w / before.w) - fx;

@@ -44,7 +44,7 @@ const widths = image ? [...new Set([400, 800, 1200].filter(w => w < image.src.wi
         </div>
         {image && <div class="li-post-picture" style={`aspect-ratio: ${image.src.width} / ${image.src.height};`}><PreviewLink src={image.src} alt={image.alt}><Image src={image.src} alt={image.alt} widths={widths} sizes="(min-width: 1024px) 420px, (min-width: 600px) 50vw, 100vw" loading="lazy" decoding="async" /></PreviewLink></div>}
         <div class="embed-actions">
-          <a data-link class="embed-card-link" href={url} target="_blank" rel="noopener"><span>View on LinkedIn<span class="cory-visually-hidden">: {title} (opens in a new tab)</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg></a>
+          <a data-link class="embed-card-link" href={url} target="_blank" rel="noopener"><span>Read on LinkedIn<span class="cory-visually-hidden">: {title} (opens in a new tab)</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg></a>
         </div>
       </div>
     </figure>

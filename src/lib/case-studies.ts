@@ -34,8 +34,10 @@ export function sections(d: CaseStudy['data'], hasBody: boolean) {
     { id: 'research', label: 'Research and insights', show: has(d.research) },
     { id: 'process', label: 'Process', show: has(d.process) },
     { id: 'ai', label: 'Designing the AI', show: has(d.ai) },
-    { id: 'decisions', label: 'Key decisions', show: d.decisions.length > 0 },
-    { id: 'outcomes', label: 'Outcomes', show: !!d.outcomes.summary || verified.length > 0 || !!d.quote },
+    /* Each label is its section's heading word for word, so the contents match what they point to (heuristics judge,
+       round 5, L-106: "Key decisions" led to "Key decisions and trade-offs", "Outcomes" to "What was delivered"). */
+    { id: 'decisions', label: 'Key decisions and trade-offs', show: d.decisions.length > 0 },
+    { id: 'outcomes', label: verified.some(m => m.kind === 'outcome') ? 'Outcomes and impact' : 'What was delivered', show: !!d.outcomes.summary || verified.length > 0 || !!d.quote },
     { id: 'reflection', label: 'Reflection', show: has(d.reflection) },
     { id: 'notes', label: 'Notes', show: hasBody },
   ].filter(s => s.show);

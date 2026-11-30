@@ -30,6 +30,7 @@ if (bar && list) {
   const heading = section?.querySelector<HTMLElement>('h2');
   const pressed = (chips: HTMLButtonElement[]) => chips.filter(c => c.getAttribute('aria-pressed') === 'true');
   const details = bar.querySelector<HTMLDetailsElement>('[data-filter-disclosure]');
+  const moreFolds = bar.querySelector<HTMLDetailsElement>('[data-filter-disclosure-more]');
   const disclosure = details?.querySelector<HTMLElement>('[data-disclosure-state]') || null;
   const categoryChips = groups.find(g => g.key === 'category')?.chips || [];
   /* The closed disclosure still says which categories are chosen. */
@@ -46,7 +47,7 @@ if (bar && list) {
     const current = list.children;
     if (sorted.some((item, i) => current[i] !== item.row)) sorted.forEach(item => list.append(item.row));
     const matching = sorted.filter(item => chosen.every(g => g.values.length === 0 || g.values.includes(item.values[g.key])) && words.every(w => item.text.includes(w)));
-    const visible = matching.slice(0, limit);
+    const visible = matching.slice(0, matching.length - limit <= 3 ? matching.length : limit); /* three or fewer left over show at once, not behind "Show 1 more" (L-102) */
     let firstNew: HTMLElement | undefined;
     for (const item of items) { const show = visible.includes(item); if (show && item.row.hidden && !firstNew && focusFirstNew) firstNew = item.row; item.row.hidden = !show; }
     const shown = matching.length;
@@ -71,13 +72,14 @@ if (bar && list) {
     groups.forEach(g => { const wanted = (params.get(g.key) || '').split(',').filter(Boolean); g.chips.forEach(c => c.setAttribute('aria-pressed', String(wanted.includes(c.dataset.filterValue!)))); });
     if (params.has('sort')) sorts.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.sort === params.get('sort'))));
     if (search && params.has('q')) search.value = params.get('q') || '';
-    /* Category is the list's main way in: open from the start where there is room for it (a laptop and up), and
-       whenever a category is chosen. */
-    if (details) details.open = pressed(categoryChips).length > 0 || matchMedia('(min-width: 1024px)').matches;
+    /* The folds open when they hold a choice, and are closed otherwise, on every screen: open from 1024 px, Category's sixteen
+       chips put the results below a laptop's screen after a search (usability test, L-100). */
+    if (details) details.open = pressed(categoryChips).length > 0;
+    if (moreFolds) moreFolds.open = params.has('sort') || groups.some(g => g.key !== 'category' && pressed(g.chips).length > 0);
     limit = PAGE;
   };
   const smooth = (fn: () => void) => smoothList('rl', () => items.map(i => i.row), fn);
-  const clear = () => { groups.forEach(g => g.chips.forEach(c => c.setAttribute('aria-pressed', 'false'))); if (search) search.value = ''; if (details) details.open = matchMedia('(min-width: 1024px)').matches; limit = PAGE; smooth(() => apply(true)); (search || groups[0]?.chips[0])?.focus(); };
+  const clear = () => { groups.forEach(g => g.chips.forEach(c => c.setAttribute('aria-pressed', 'false'))); if (search) search.value = ''; if (details) details.open = false; if (moreFolds) moreFolds.open = false; limit = PAGE; smooth(() => apply(true)); (search || groups[0]?.chips[0])?.focus(); };
 
   groups.forEach(g => g.chips.forEach(chip => chip.addEventListener('click', () => { chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true')); limit = PAGE; smooth(() => apply(true)); })));
   sorts.forEach(chip => chip.addEventListener('click', () => { sorts.forEach(s => s.setAttribute('aria-pressed', String(s === chip))); limit = PAGE; smooth(() => apply(true)); }));

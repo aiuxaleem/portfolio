@@ -12,7 +12,7 @@ import { freshenInPublic } from '../../lib/home-tiles';
    public (src/content/design-systems/freight-platform.yaml), so it says one is (QA 15 Nov 2026). */
 const main = (await freshenInPublic(snapshot.main)).replace('نظاما تصميم، كلاهما مفتوح المصدر.', 'نظاما تصميم: أحدهما مفتوح المصدر.');
 ---
-<SnapshotPage snapshot={{ ...snapshot, main }} title={`${site.brand} · ${profile.headline}`} description={site.positioning} lazyImages={HOME_BELOW_FOLD} />
+<SnapshotPage snapshot={{ ...snapshot, main }} title={`أصمّم منتجات ذكاء اصطناعي يثق بها الناس · ${site.brand}`} description="محمد عبد العليم، مصمّم منتجات قائد. أصمّم منتجات ذكاء اصطناعي يثق بها الناس فعلًا، وأنظمة التصميم التي تقوم عليها." lazyImages={HOME_BELOW_FOLD} />
 <script>
   import '../../components/islands/page-behaviours.ts';
 </script>

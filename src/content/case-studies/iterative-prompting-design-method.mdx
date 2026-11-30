@@ -2,14 +2,14 @@
 title: Redesigning a live product by iterative prompting
 index: "11"
 category: AI workflow · Design process
-lead: "Over three weeks I improved this portfolio and its admin with plain-language prompts to Claude Code. A written design lock, an automated quality gate and independent reviewers turned each prompt into a measured change, not a guess."
+lead: Over three weeks I improved this portfolio and its admin with plain-language prompts to Claude Code. A written design lock, an automated quality gate and independent reviewers turned each prompt into a measured change, not a guess.
 cover:
   src: ../../assets/cases/case-study-11.png
   alt: "Cover: Redesigning by iterative prompting. Six of my prompts as typed, each tagged with its pattern (role and scope, the bar, symptom, a check, delegate, check-in), and the ratings: Home process 7 to 9, admin dashboard 6 to 8, mobile test failures 499 to 0."
 role: Product designer and design lead, prompting an AI coding agent
-company: Personal project (aiuxaleem.com)
+company: Personal project (this portfolio)
 timeline: 3 to 25 Nov 2026
-team: "Me, Claude Code as the builder, and fresh Claude reviewers who saw only screenshots and the built site"
+team: Me, Claude Code as the builder, and fresh Claude reviewers who saw only screenshots and the built site
 platform: Web, public site and admin, light and dark themes, phone to 1920 px
 stack:
   - Claude Code
@@ -19,14 +19,24 @@ stack:
   - axe-core
   - Lighthouse
 tldr:
-  - "163 messages from me over 23 days, most of them one line. 89 were check-ins or one-word replies such as \"status?\"; 10 handed a decision over with \"you decide\"."
-  - "Every prompt landed on top of three fixed things: a design lock, a quality gate that tests every page at ten sizes in both themes, and an evidence rule (no \"done\" without a measured value)."
-  - "When I asked for a rating, a fresh reviewer gave it, not the agent that did the work. The admin dashboard went from 6 to 8 of 10, and Home's design process section from 7 to 9."
+  - 163 messages from me over 23 days, most of them one line. 89 were check-ins or one-word replies such as "status?"; 10 handed a decision over with "you decide".
+  - 'Every prompt landed on top of three fixed things: a design lock, a quality gate that tests every page at ten sizes in both themes, and an evidence rule (no "done" without a measured value).'
+  - When I asked for a rating, a fresh reviewer gave it, not the agent that did the work. The admin dashboard went from 6 to 8 of 10, and Home's design process section from 7 to 9.
   - "Corrections were short and precise: one sentence naming what I saw, never a specification of the fix."
   - "One design system is the single source of truth for the look: every token comes from it, and a change made there reaches every page."
   - The method is written below as a loop, ten prompt patterns, a copyable prompt template and a checklist an agent can follow.
+  - "PROMPTS:"
+  - I'm going to give you a bunch of tasks that you need to complete one after the other. After every task is completed, rate your work on a scale of 1 to 10. If the rating is below 9, try your best to improve it.
+  - "- Do heuristic analysis of the entire project and fix issues."
+  - "- Improve information architecture and information hierarchy. Negative page: resolve negative spacing issues."
+  - "- Think from the senior UX writer perspective. Do a complete and thorough review of the entire content and improve the writing."
+  - "- Do responsive testing. The application should be capable of running on all devices and in all browsers without any issues."
+  - "- Do, in the end, usability testing. Think out of the box from every angle. Report honestly and improve the overall experience."
+  - "- Do improvements on the sitemap. Make sure the links don't break Linking structure is maintained in the entire project without any issues in future."
+  - "- Do improvements on metadata and SEO on-page optimization. Make sure the project is search engine friendly"
+  - "- In the end this website should be LLMs-compatible. Create LLM.txt or something such that all the LLMs can recognize the website and don't ignore it."
 ownership:
-  owned: "The brief, every design decision the agent asked me to make, the brand kit and design system it built from, and the final yes before anything went live."
+  owned: The brief, every design decision the agent asked me to make, the brand kit and design system it built from, and the final yes before anything went live.
   workedWith:
     - Claude Code, which built, tested and wrote the records
     - Independent Claude reviewers, given screenshots and the built site, never my opinion
@@ -35,38 +45,51 @@ ownership:
     - Publishing anything without a passing gate and my approval
     - Inventing metrics or client names to make a page look finished
 context:
-  problem: "A portfolio for Senior and Lead AI product design roles has to show the craft it claims. Mine had grown page by page: motion that did not run on my own laptop, buttons in several styles, an admin dashboard that was hard to read, empty columns beside headings, and swipe-deck previews that showed a sliver of each cover."
-  business: "The site is how hiring managers meet my work. It also argues a position, that I design for two users, the person and the AI agent acting for them, so the way I build it is part of the proof."
+  problem: "A portfolio for Lead and Principal AI product design roles has to show the craft it claims. Mine had grown page by page: motion that did not run on my own laptop, buttons in several styles, an admin dashboard that was hard to read, empty columns beside headings, and swipe-deck previews that showed a sliver of each cover."
+  business: The site is how hiring managers meet my work. It also argues a position, that I design for two users, the person and the AI agent acting for them, so the way I build it is part of the proof.
   constraints:
-    - "The design language was locked: existing colour, type, spacing and motion tokens only, a new token needed my approval."
-    - "WCAG 2.2 AA in both themes, every state, every width from 320 px."
+    - "The design language was locked: existing colour, type, spacing and motion tokens only; a new token needed my approval."
+    - WCAG 2.2 AA in both themes, every state, every width from 320 px.
     - "Nothing invented: unknown facts stay as marked placeholders, and a built page that still shows one fails the gate."
     - "Four copies kept in step: my folder, the private repository, the live site and the public copy."
     - "My laptop: full test runs take hours and the machine slowed while they ran."
 research:
-  summary: "Before changing anything, each request was read against the written rules in the project's CLAUDE.md and the audit log, and the cause was measured rather than assumed."
+  summary: Before changing anything, each request was read against the written rules in the project's CLAUDE.md and the audit log, and the cause was measured rather than assumed.
   insights:
     - "\"The animations are not working\" was not a code bug. Windows' Animation effects setting was off on my PC, so the browser asked for reduced motion and the site obeyed. The fix was a decision about what reduced motion should still show."
-    - "Most visual debt sits in a few shared pieces. The first run of the strengthened mobile test found 499 failures; most came from five shared components."
-    - "An agent grading its own work is optimistic. In the illustrations round, a fresh reviewer scored my second pass lower than my first (7, then 6.5) and named why, which is what made the third pass better."
-    - "Short prompts work when the rules are written down. The long instruction lives once in the project file; the daily prompt only has to say what changed."
+    - Most visual debt sits in a few shared pieces. The first run of the strengthened mobile test found 499 failures; most came from five shared components.
+    - An agent grading its own work is optimistic. In the illustrations round, a fresh reviewer scored my second pass lower than my first (7, then 6.5) and named why, which is what made the third pass better.
+    - Short prompts work when the rules are written down. The long instruction lives once in the project file; the daily prompt only has to say what changed.
 process:
   summary: "One loop, repeated for every request: cast a role and a scope, let the agent read the rules, measure, change, gate, have it reviewed by someone else, then decide."
   steps:
     - title: Write the rules down once
-      body: "The project's CLAUDE.md holds the design lock, the accessibility and contrast bars, the 2.3 text-overflow rules, the states every component needs, the performance budgets, and the evidence rule. My audit prompts ended with \"make a rule in this project, so that if we create new pages this rule should apply alltimes\", and each became a numbered rule there."
+      body: The project's CLAUDE.md holds the design lock, the accessibility and contrast bars, the text-overflow rules, the states every component needs, the performance budgets, and the evidence rule. My audit prompts ended with "make a rule in this project, so that if we create new pages this rule should apply alltimes", and each became a numbered rule there.
     - title: Ask in one line, with a role and a scope
-      body: "\"you are an interaction designer and UI developer, i need you to review all the front end pages and improve the animation\". The role sets the lens, \"all the front end pages\" sets the scope, and the rules file supplies the rest."
+      body: '"you are an interaction designer and UI developer, i need you to review all the front end pages and improve the animation". The role sets the lens, "all the front end pages" sets the scope, and the rules file supplies the rest.'
     - title: Make the agent measure before it changes
       body: "Every fix starts from a number: a contrast ratio, a width at which text overflows, the share of a card a picture fills, a count of failures. A finding that cannot be measured is checked in the code before anyone acts on it."
     - title: Gate every change
-      body: "npm run quality type-checks, builds and runs every route at ten screen sizes in both themes with axe, contrast in every state, zoom and text spacing, the first view, and a mobile test on emulated phones. A page is not done until it ends with PASSED. Checks are never weakened to pass."
+      body: npm run quality type-checks, builds and runs every route at ten screen sizes in both themes with axe, contrast in every state, zoom and text spacing, the first view, and a mobile test on emulated phones. A page is not done until it ends with PASSED. Checks are never weakened to pass.
     - title: Have someone else rate it
-      body: "When I asked for a rating, a fresh reviewer that had not done the work got screenshots and the built site, scored it, and listed what held it back. The agent fixed what the reviewer found and asked a new reviewer. My bar was 8, later 9."
+      body: When I asked for a rating, a fresh reviewer that had not done the work got screenshots and the built site, scored it, and listed what held it back. The agent fixed what the reviewer found and asked a new reviewer. My bar was 8, later 9.
     - title: Record every decision and its reason
-      body: "Each change of look became a row in docs/AUDIT_FINDINGS.md (about forty rows in this period) with the rule that forced it; each phase a section in docs/VERIFICATION_REPORT.md with the measured evidence. When I said \"you decide\", the decision and its reason went there too, so I could overrule it later."
+      body: Each change of look became a row in docs/AUDIT_FINDINGS.md (about forty rows in this period) with the rule that forced it; each phase a section in docs/VERIFICATION_REPORT.md with the measured evidence. When I said "you decide", the decision and its reason went there too, so I could overrule it later.
     - title: Approve before it goes live
-      body: "Work happened on a branch. I saw the report, the ratings and the screenshots, said yes, and only then did a sync publish all four copies and confirm they matched."
+      body: Work happened on a branch. I saw the report, the ratings and the screenshots, said yes, and only then did a sync publish all four copies and confirm they matched.
+    - title: In the End Prompt
+      body: |-
+        I'm going to give you a bunch of tasks that you need to complete one after the other. After every task is completed, rate your work on a scale of 1 to 10. If the rating is below 9, try your best to improve it. 
+
+        Do heuristic analysis of the entire project and fix issues. 
+
+        Improve information architecture and information hierarchy. Negative page: resolve negative spacing issues. 
+
+        Think from the senior UX writer perspective. Do a complete and thorough review of the entire content and improve the writing. 
+
+        Do responsive testing. The application should be capable of running on all devices and in all browsers without any issues. 
+
+        Do, in the end, usability testing. Think out of the box from every angle. Report honestly and improve the overall experience.
   beforeAfter:
     before:
       src: ../../assets/cases/iterative-prompting-home-before.png
@@ -76,13 +99,13 @@ process:
       alt: "After: the same first screen today, same size and theme. A bar to switch between the full portfolio and the sites for hiring managers and clients, the Aleem logo, a header with menus for Work, Writing and Resources, a two-line headline, I design AI products people can trust, Read the case studies and View resume buttons, four facts (now, based in, open to, focus) and a larger deck whose picture fills its card."
     caption: "Home's first screen at 1440 by 900 in the dark theme. Before: as exported from Claude Design on 4 October 2026, where the build in Claude Code began. After: on 29 November 2026. The comparison spans the whole build, the three weeks of this case study included."
 ai:
-  summary: "The agent is the builder and the tester; the reviewers are separate agents; I am the designer who sets the bar and makes the calls."
+  summary: The agent is the builder and the tester; the reviewers are separate agents; I am the designer who sets the bar and makes the calls.
   behaviour:
-    - "Claude Code reads the rules file and audit log at the start of each task, works on a branch, measures, changes code, runs the gate and writes the record."
-    - "Reviewers are fresh agents given only screenshots and the built site. They score against the request and list findings; each finding is checked in the code before it is acted on."
+    - Claude Code reads the rules file and audit log at the start of each task, works on a branch, measures, changes code, runs the gate and writes the record.
+    - Reviewers are fresh agents given only screenshots and the built site. They score against the request and list findings; each finding is checked in the code before it is acted on.
   trust:
     - Every claim of done carries its evidence, a measured value, a passing check or a screenshot path.
-    - "Ratings come from reviewers who did not do the work, and their scores are recorded even when they go down."
+    - Ratings come from reviewers who did not do the work, and their scores are recorded even when they go down.
     - Every change of look is a row with its reason, so any of them can be reversed.
   humanInLoop: |-
     I write the brief, supply the brand kit, design system and real content, and answer the questions only I can answer.
@@ -91,28 +114,28 @@ ai:
   guardrails:
     - "Design lock: existing tokens and components only."
     - "Never invent content: placeholders for unknown facts, and the gate fails a page that still shows one."
-    - "Never weaken, skip or delete a check to make it pass."
-    - "No force-push or history rewrite; work on a branch; nothing live without my word."
-    - "Client names under NDA stay off the site."
+    - Never weaken, skip or delete a check to make it pass.
+    - No force-push or history rewrite; work on a branch; nothing live without my word.
+    - Client names under NDA stay off the site.
   failureStates:
-    - "A test machine under load gives noisy timing; responsiveness is gated on the fastest of five taps, and a failure seen before a change is recorded as pre-existing rather than hidden."
+    - A test machine under load gives noisy timing; responsiveness is gated on the fastest of five taps, and a failure seen before a change is recorded as pre-existing rather than hidden.
     - "Long runs: a full gate took 13,590 s before the mobile step was added, so work is split into lanes on the changed routes and the full run is kept for the end of a phase."
-    - "A temporary-folder cleanup once deleted helper scripts mid-task. Committing to the branch early protected the real work."
+    - A temporary-folder cleanup once deleted helper scripts mid-task. Committing to the branch early protected the real work.
   evaluation: |-
     The gate: npm run quality and its mobile step must end with PASSED.
     Independent review: a 1 to 10 score from a fresh reviewer, repeated after each round of fixes, with the bar set in the prompt.
     Visual diff against the approved baseline, so a change to an existing page is either approved or a bug.
 decisions:
-  - decision: "Keep the long instructions in one rules file and the prompts short."
-    tradeoff: "Writing the rules took time up front. After that, a one-line prompt carries the full standard, and new pages inherit it."
-  - decision: "Rate with a fresh reviewer, not the agent that did the work."
-    tradeoff: "Scores came out lower and the work took more rounds. They were also believable, and they named what to fix."
-  - decision: "Delegate reversible decisions with \"you decide\", and record each one."
-    tradeoff: "I see some decisions after the fact. Every one is logged with its reason, so I can overrule it."
-  - decision: "Correct with one sentence about what I saw, not a specification."
-    tradeoff: "The agent has to find the cause itself, which costs a round. It found causes I would not have specified, such as the Windows motion setting."
+  - decision: Keep the long instructions in one rules file and the prompts short.
+    tradeoff: Writing the rules took time up front. After that, a one-line prompt carries the full standard, and new pages inherit it.
+  - decision: Rate with a fresh reviewer, not the agent that did the work.
+    tradeoff: Scores came out lower and the work took more rounds. They were also believable, and they named what to fix.
+  - decision: Delegate reversible decisions with "you decide", and record each one.
+    tradeoff: I see some decisions after the fact. Every one is logged with its reason, so I can overrule it.
+  - decision: Correct with one sentence about what I saw, not a specification.
+    tradeoff: The agent has to find the cause itself, which costs a round. It found causes I would not have specified, such as the Windows motion setting.
 outcomes:
-  summary: "Ratings are from independent reviewers, recorded in the project's verification report; the swipe-deck figure was measured on the illustrations branch on 25 November 2026, which ten independent reviewers rated in turn (the last four between 7.8 and 8.7 of 10)."
+  summary: In independent ratings the admin dashboard rose from 6 to 8 of 10 and Home's design process section from 7 to 9, and the strengthened mobile test went from 499 failures to 0. Ratings are from reviewers who did not do the work, recorded in the project's verification report; the swipe-deck figure was measured on the illustrations branch on 25 November 2026, which ten independent reviewers rated in turn (the last four between 7.8 and 8.7 of 10).
   metrics:
     - value: 8/10
       label: Admin dashboard, independent rating, up from 6 in three rounds
@@ -130,23 +153,25 @@ outcomes:
       source: The project's verification report, section 34, 16 Nov 2026
       verified: true
     - value: 70%
-      label: "Of the Home swipe-deck card's width, at least, filled by its picture at every laptop size measured, up from 27–44%"
+      label: Minimum share of the Home swipe-deck card's width filled by its picture, at every laptop size measured (was 27 to 44%)
       kind: outcome
       source: Deck measurement on the illustrations branch, 25 Nov 2026
       verified: true
-quote: "The long prompt lives once, in the rules. The daily prompt only has to say what changed."
+quote: The long prompt lives once, in the rules. The daily prompt only has to say what changed.
 reflection:
-  summary: "Iterative prompting worked because nothing about quality was left to the prompt. The rules, the gate and the reviewers held the standard; the prompts only steered."
+  summary: Iterative prompting worked because nothing about quality was left to the prompt. The rules, the gate and the reviewers held the standard; the prompts only steered.
   learnings:
-    - "A rating I asked for was only useful when someone else gave it."
-    - "Name the symptom and let the agent find the cause; it often finds a better one."
-    - "Every repeated complaint should become a check, so it cannot come back."
-    - "\"you decide\" is a good prompt when every decision is written down with its reason."
-    - "Next time I would ask for the work in smaller phases. Long gates on a laptop cost hours, and most of my 89 check-ins were waiting on them."
+    - A rating I asked for was only useful when someone else gave it.
+    - Name the symptom and let the agent find the cause; it often finds a better one.
+    - Every repeated complaint should become a check, so it cannot come back.
+    - '"you decide" is a good prompt when every decision is written down with its reason.'
+    - Next time I would ask for the work in smaller phases. Long gates on a laptop cost hours, and most of my 89 check-ins were waiting on them.
 order: 9
+featured: true
+heroStack: true
 seo:
   title: Redesigning a live product by iterative prompting
-  description: "How plain-language prompts to Claude Code, a written design lock, a quality gate and independent reviewers improved a live portfolio, with the actual prompts."
+  description: How plain-language prompts to Claude Code, a written design lock, a quality gate and independent reviewers improved a live portfolio, with the actual prompts.
 ---
 
 ## How to read this
@@ -363,7 +388,7 @@ For an agent improving the UI and UX of an application on a designer's behalf:
 
 ## What did not work
 
-- **Self-rating.** My first "rate your work" answers were generous. Independent reviewers were stricter, and their scores are the ones in this case study.
+- **Self-rating.** The first answers to "rate your work" came from the agent that did the work, and they were generous. Independent reviewers were stricter, and their scores are the ones in this case study.
 - **Long runs on a laptop.** A full gate took hours and slowed the machine ("my system keep getting hanged while these running"). Splitting the checks into lanes on the changed routes, at low priority, made it usable.
 - **Waiting.** Most of my 89 check-ins were waiting on those runs. Smaller phases would have meant fewer of them.
 - **Temporary files.** A cleanup of the temporary folder deleted helper scripts mid-task. Committing the work to the branch early is what protected it.

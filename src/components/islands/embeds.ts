@@ -13,7 +13,16 @@ document.querySelectorAll<HTMLElement>('[data-embed]:not([data-static])').forEac
   const fail = (reason: 'offline' | 'network' = 'network') => {
     clearTimeout(timer); figure.dataset.reason = reason;
     frame.querySelector('iframe')?.remove();
-    figure.dataset.state = 'failed'; say('');
+    /* The failure is said in the status line, as loading was, and the button that loads again says so (heuristic judge, L-101:
+       the message was silent to a screen reader and the button still read "Load the post here"). */
+    /* Only the reason that applies is said (the card holds an "offline" and a "network" line and shows one; reading both told a
+       visitor on a blocked network that they were offline: heuristic judge, L-101). */
+    figure.dataset.state = 'failed';
+    const message = figure.querySelector('.embed-card-failed, .embed-failed')?.cloneNode(true) as HTMLElement | undefined;
+    message?.querySelectorAll(`[data-why]:not([data-why="${reason}"])`).forEach(n => n.remove());
+    say((message?.textContent || '').replace(/\s+/g, ' ').trim());
+    const again = figure.querySelector<HTMLElement>('[data-embed-load] .ui-button-label');
+    if (again?.firstChild?.nodeType === Node.TEXT_NODE && !figure.querySelector('[data-embed-retry]')) again.firstChild.textContent = 'Try again';
     (figure.querySelector<HTMLElement>('[data-embed-retry]') || figure.querySelector<HTMLElement>('[data-embed-load]'))?.focus();
   };
   const load = () => {
@@ -27,6 +36,11 @@ document.querySelectorAll<HTMLElement>('[data-embed]:not([data-static])').forEac
     iframe.addEventListener('load', () => { if (figure.dataset.state !== 'loading') return; clearTimeout(timer); figure.dataset.state = 'loaded'; say(''); iframe.focus(); });
     iframe.src = src;
     timer = window.setTimeout(() => { if (figure.dataset.state === 'loading') fail(); }, TIMEOUT);
+    /* A blocked site (an ad blocker, a company filter, no route) still fires the frame's load event, on the browser's own
+       error page, which then showed in the card (heuristic judge, L-101). The same address, asked once without reading
+       the answer, fails outright when the site is blocked: the card then shows its own message and Try again. Only on
+       the visitor's press, which already contacts that site. */
+    fetch(src, { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).catch(() => { if (figure.dataset.state !== 'failed') fail(); });
     frame.appendChild(iframe);
     /* The control that was pressed is hidden while loading, so keyboard focus moves to the frame instead of being lost. */
     frame.tabIndex = -1; frame.focus({ preventScroll: true });

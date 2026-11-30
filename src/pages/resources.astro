@@ -14,7 +14,6 @@ import ResourceCard from '../components/cards/resource-card.astro';
 import ResourceFilters from '../components/resources/resource-filters.astro';
 import SuggestForm from '../components/resources/suggest-form.astro';
 import CategoryBento from '../components/resources/category-bento.astro';
-import CategoryIcon from '../components/resources/category-icon.astro';
 import { listedResources, categoryCounts, madeByMe } from '../lib/resources';
 import { listedAiTools } from '../lib/ai-tools';
 import { site } from '../content/site';
@@ -32,11 +31,17 @@ const canSuggest = import.meta.env.COUNT_VISITS === '1';
 const notes = [
   { id: 'suggest-sent', ok: true, title: 'Suggestion received.', body: 'Thank you. I look at every suggestion before it goes on the page, so it will not appear straight away.' },
   { id: 'suggest-refused', ok: false, title: 'The suggestion was not accepted.', body: 'The name, a full link starting with https:// and a category are required. Fill them in and send it again.' },
-  { id: 'suggest-later', ok: false, title: 'That is enough for one hour.', body: 'Five suggestions from one place within an hour is the limit. Thank you; send the rest later or by email.' },
+  { id: 'suggest-later', ok: false, title: 'You have reached the hourly limit.', body: 'The limit is five suggestions an hour from one place. Send the rest later, or by email.' },
   { id: 'suggest-failed', ok: false, title: 'The suggestion was not saved.', body: 'The site could not save it. Nothing was kept. Try again in a minute, or send it by email.' },
 ];
-/* The hero panel: the counts, and the six fullest categories as a way in. "Updated" is the newest entry's date. */
-const fullest = [...filled].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).slice(0, 6);
+/* The hero panel: the counts, and the ways into the page. Until 29 November 2026 it listed the six fullest categories, the
+   same links as the "By category" tiles below; a keyboard user crossed both, 62 tab stops, before the list (usability test,
+   L-100). Now three jumps: to the search and the list, to the categories, to my own. "Updated" is the newest entry's date. */
+const ways = [
+  { label: 'Search and filter the list', href: '#resources-list', count: real.length },
+  { label: 'Browse by category', href: '#categories', count: filled.length },
+  { label: 'Made by me', href: '#made-by-me', count: mine.length },
+].filter(w => w.count > 0);
 const updated = real.length ? real.reduce((d, r) => (r.data.added > d ? r.data.added : d), real[0].data.added) : undefined;
 const stat = 'margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight); color: var(--on-ink-strong); font-variant-numeric: tabular-nums;';
 const inkLink = 'display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: var(--tap-target); padding-block: var(--space-2); color: var(--on-ink-strong); text-decoration: none; font-weight: var(--weight-semibold); font-size: var(--text-body-md); border-block-start: 1px solid var(--on-ink-border);';
@@ -64,13 +69,13 @@ const inkLink = 'display: flex; align-items: center; justify-content: space-betw
             {counts.map(([n, label]) => <li style="display: grid; gap: var(--space-1);"><strong style={stat}>{n}</strong><span style="font-size: var(--text-body-sm); color: var(--on-ink-muted);">{label}</span></li>)}
           </ul>
           <div style="display: grid; gap: 0;">
-            <p style="margin: 0 0 var(--space-2); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--on-ink-muted);">Fullest categories</p>
-            <ul aria-label="Fullest categories" class="ink-rows">
-              {fullest.map(c => <li><a class="ink-row" href={`/resources?category=${c.slug}#resources-list`} style={inkLink}><span style="display: inline-flex; align-items: center; gap: var(--space-3); min-inline-size: 0;"><CategoryIcon category={c.slug} size={18} style="flex-shrink: 0; color: var(--on-ink-link);" /><span style="min-inline-size: 0; overflow-wrap: anywhere;">{c.label}</span></span><span style="display: inline-flex; align-items: center; gap: var(--space-2); flex-shrink: 0; font-family: var(--font-mono); font-size: var(--text-mono-sm); color: var(--on-ink-muted); font-variant-numeric: tabular-nums;">{c.count}<svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--on-ink-link);"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></li>)}
+            <p id="library-ways" style="margin: 0 0 var(--space-2); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--on-ink-muted);">On this page</p>
+            <ul aria-labelledby="library-ways" class="ink-rows">
+              {ways.map(w => <li><a class="ink-row" href={w.href} style={inkLink}><span style="min-inline-size: 0; overflow-wrap: anywhere;">{w.label}</span><span style="display: inline-flex; align-items: center; gap: var(--space-2); flex-shrink: 0; font-family: var(--font-mono); font-size: var(--text-mono-sm); color: var(--on-ink-muted); font-variant-numeric: tabular-nums;">{w.count}<svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--on-ink-link);"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></li>)}
             </ul>
           </div>
           {aiToolCount > 0 && (
-            <a class="ink-row" href="/ai-tools" style={inkLink + ' border-block-start: 1px solid var(--on-ink-border); padding-block-start: var(--space-4);'}><span style="display: grid; gap: 2px; min-inline-size: 0;"><span>AI Tools</span><span style="font-size: var(--text-caption); font-weight: var(--weight-regular); color: var(--on-ink-muted);">{aiToolCount} AI tools, by what they help you do</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            <a class="ink-row" href="/ai-tools" style={inkLink + ' border-block-start: 1px solid var(--on-ink-border); padding-block-start: var(--space-4);'}><span style="display: grid; gap: 2px; min-inline-size: 0;"><span>AI tools</span><span style="font-size: var(--text-caption); font-weight: var(--weight-regular); color: var(--on-ink-muted);">{aiToolCount} AI tools, by what they help you do</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           )}
         </div>
       )}
@@ -78,11 +83,22 @@ const inkLink = 'display: flex; align-items: center; justify-content: space-betw
   </section>
 
   {real.length === 0 && (
-    <section class="cory-container" aria-label="Nothing listed" style="padding-block-end: var(--section-y);"><div class="project-empty"><p class="project-empty-title">Nothing is listed yet.</p><p class="project-empty-body">Resources are added as they earn a place. Until then, the AI Tools directory lists the AI tools worth knowing.</p><div><Button variant="secondary" href="/ai-tools">Open AI Tools</Button></div></div></section>
+    <section class="cory-container" aria-label="Nothing listed" style="padding-block-end: var(--section-y);"><div class="project-empty"><p class="project-empty-title">Nothing is listed yet.</p><p class="project-empty-body">Resources are added as they earn a place. Until then, the AI tools page lists the AI tools worth knowing.</p><div><Button variant="secondary" href="/ai-tools">See the AI tools</Button></div></div></section>
+  )}
+
+  {resources.length > 0 && (
+    <section id="resources-list" class="page-section paged-section" aria-labelledby="list-title">
+      <div class="cory-container">
+        <div class="page-section-head"><p class="cory-overline" style="margin: 0;">All resources</p><h2 id="list-title" class="page-h2">Filter and sort</h2><p class="project-filter-count">Each card opens the resource on its own site, in a new tab.</p></div>
+        <ResourceFilters resources={resources} />
+        <div data-cq><ul data-resource-list data-cq-balance style="display: grid; gap: var(--grid-gap);">{resources.map(r => <li><ResourceCard resource={r} level={3} /></li>)}</ul></div>
+        <p data-resource-more hidden style="margin: var(--space-6) 0 0;"><Button variant="secondary" data-show-more>Show more</Button></p>
+      </div>
+    </section>
   )}
 
   {mine.length > 0 && (
-    <section id="made-by-me" class="page-section paged-section" aria-labelledby="mine-title">
+    <section id="made-by-me" class="page-section paged-section" data-surface="card" aria-labelledby="mine-title">
       <div class="cory-container">
         <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Made by me</p><h2 id="mine-title" class="page-h2">My AI workflows, skills and artifacts</h2><p class="project-filter-count" style="max-inline-size: var(--measure-lead);">Things I built for my own design work and use every week. Each opens where it lives, to read or to copy.</p><SectionArt name="madeByMe" /></div>
         <div data-cq><ul data-cq-balance style="display: grid; gap: var(--grid-gap);">{mine.map(r => <li><ResourceCard resource={r} level={3} /></li>)}</ul></div>
@@ -91,21 +107,10 @@ const inkLink = 'display: flex; align-items: center; justify-content: space-betw
   )}
 
   {filled.length > 0 && (
-    <section id="categories" class="page-section paged-section" data-surface="card" aria-labelledby="categories-title">
+    <section id="categories" class="page-section paged-section" aria-labelledby="categories-title">
       <div class="cory-container">
         <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Browse</p><h2 id="categories-title" class="page-h2">By category</h2><p class="project-filter-count">The fullest categories are the wide tiles. Each tile opens the list below, filtered to it.</p><SectionArt name="categories" /></div>
         <CategoryBento categories={categories} />
-      </div>
-    </section>
-  )}
-
-  {resources.length > 0 && (
-    <section id="resources-list" class="page-section paged-section" aria-labelledby="list-title">
-      <div class="cory-container">
-        <div class="page-section-head"><p class="cory-overline" style="margin: 0;">All resources</p><h2 id="list-title" class="page-h2">Filter and sort</h2><p class="project-filter-count">Each card opens the resource on its own site, in a new tab.</p><SectionArt name="filterSort" /></div>
-        <ResourceFilters resources={resources} />
-        <div data-cq><ul data-resource-list data-cq-balance style="display: grid; gap: var(--grid-gap);">{resources.map(r => <li><ResourceCard resource={r} level={3} /></li>)}</ul></div>
-        <p data-resource-more hidden style="margin: var(--space-6) 0 0;"><Button variant="secondary" data-show-more>Show more</Button></p>
       </div>
     </section>
   )}

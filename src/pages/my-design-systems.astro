@@ -44,26 +44,26 @@ const steps = [
     </div>
     <dl class="mds-stats">
       <div><dt>Design systems</dt><dd style={stat}>{real.length}</dd></div>
-      <div><dt>Open to build with now</dt><dd style={stat}>{usable}</dd></div>
+      <div><dt>Ready to build with</dt><dd style={stat}>{usable}</dd></div>
       <div><dt>Made with</dt><dd class="mds-stat-words">Claude Design and Claude Code</dd></div>
     </dl>
     </div>
     <HeroStack id="systems-stack" label="Design systems" noun="design system" cards={stack} />
   </section>
 
-  <section class="page-section" data-surface="card" aria-labelledby="how-title">
-    <div class="cory-container" style="display: grid; gap: var(--space-8);">
-      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">How I build one</p><h2 id="how-title" class="page-h2">From brand to a system agents can read</h2><p class="project-filter-count">The same four steps behind every system below. The case studies show each step with its numbers.</p><SectionArt name="brandToAgents" /></div>
-      <div data-cq><ol data-cq-balance style="display: grid; gap: var(--grid-gap);">{steps.map((s, i) => <li><div class="tile"><div class="tile-top"><TileIcon name={tileIcon(s.title)} /><bdi class="tile-num" aria-hidden="true">{num(i)}</bdi></div><h3>{s.title}</h3><p>{s.body}</p></div></li>)}</ol></div>
-    </div>
-  </section>
-
   <section id="systems" class="page-section" aria-labelledby="systems-title">
     <div class="cory-container" style="display: grid; gap: var(--space-8);">
-      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Made by me</p><h2 id="systems-title" class="page-h2">The systems</h2><p class="project-filter-count">The counts are taken from each system itself. For a public system, copy its line into a Claude chat that can read the web and change the last part to what you need. One built inside a company or for a client is shown through its project and case study.</p><SectionArt name="systems" pictures={inside} /></div>
+      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Made by me</p><h2 id="systems-title" class="page-h2">The systems</h2><p class="project-filter-count">The counts are taken from each system itself. For a public system, copy its line into a Claude chat that can read the web and change the last part to what you need. One built inside a company or for a client is shown through its project and case study.</p></div>
       {mine.length === 0
         ? <div class="project-empty"><p class="project-empty-title">No design systems of mine are listed yet.</p><p class="project-empty-body">Meanwhile, Design Systems lists the public ones worth studying.</p><div><Button variant="secondary" href="/design-systems">See Design Systems</Button></div></div>
         : <div data-cq><ul class="mds-list" data-stack-scroll>{mine.map((s, i) => <li><DesignSystemShowcase system={s} id={`system-${i + 1}`} first={i === 0} /></li>)}</ul></div>}
+    </div>
+  </section>
+
+  <section class="page-section" data-surface="card" aria-labelledby="how-title">
+    <div class="cory-container" style="display: grid; gap: var(--space-8);">
+      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">How I build one</p><h2 id="how-title" class="page-h2">From brand to a system agents can read</h2><p class="project-filter-count">The same four steps behind every system above. The case studies show each step with its numbers.</p><SectionArt name="brandToAgents" /></div>
+      <div data-cq><ol data-cq-balance style="display: grid; gap: var(--grid-gap);">{steps.map((s, i) => <li><div class="tile"><div class="tile-top"><TileIcon name={tileIcon(s.title)} /><bdi class="tile-num" aria-hidden="true">{num(i)}</bdi></div><h3>{s.title}</h3><p>{s.body}</p></div></li>)}</ol></div>
     </div>
   </section>
 

@@ -25,6 +25,12 @@ for (const FB of modes) for (const route of routesArg.split(',')) for (const siz
   await p.goto(`${origin}${route}?theme=${theme}`, { waitUntil: 'load' });
   if (!FB) await p.waitForFunction(() => document.querySelector('[data-lp-field][data-ready]'), null, { timeout: 15000 });
   await p.waitForTimeout(1600);
+  /* The text boxes are read where the text will be photographed: after every entrance animation in the hero has ended (the
+     words, the kicker and the foot rising in; scroll-driven effects, which never end, aside). Read at a fixed 1.6 s, ten
+     animations were often still running and a box stood up to 53 px below its word, so the test measured light the field
+     never meant to hold under text; whether it then failed depended on where the drift, which starts at a random point,
+     happened to be (L-106, the /clients failures of 30 November 2026). */
+  await p.waitForFunction(() => { const hero = document.querySelector('.lp-hero-inner'); return !!hero && !document.getAnimations().some(a => hero.contains(a.effect?.target) && a.playState === 'running' && a.timeline === document.timeline && a.effect.getComputedTiming().endTime !== Infinity); }, null, { timeout: 15000 });
   const items = await p.evaluate(keepGrid => {
     const out = [];
     const hero = document.querySelector('.lp-hero-inner');

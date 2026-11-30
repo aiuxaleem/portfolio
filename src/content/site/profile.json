@@ -2,7 +2,7 @@
   "headline": "Lead AI Product Designer",
   "positioning": "I design AI products and the design systems behind them, so that what a model produces is something a person can check, trust and act on.",
   "summary": [
-    "I'm Mohammad Abdul Aleem, a Lead AI Product Designer in Hyderabad. Thirteen-plus years in enterprise UX taught me that trust is a design outcome: it comes from clear states, honest copy, accessible components and systems that behave the same way every time.",
+    "I'm Mohammad Abdul Aleem, a Lead AI Product Designer in Hyderabad. Twelve-plus years in enterprise UX taught me that trust is a design outcome: it comes from clear states, honest copy, accessible components and systems that behave the same way every time.",
     "Today I spend most of my time on design systems that engineers and AI agents can both build from, and on the product flows where a model’s output meets a person who has to act on it. More and more, the first user of those flows is an agent acting for a person, so I design for both, and for the handoff between them.",
     "Where I am heading: product and AI leadership, owning the roadmap, the priorities and the outcomes as well as the screens. My design, enterprise and fintech work is the foundation for it, not something I leave behind."
   ],
@@ -29,9 +29,9 @@
       "location": "Hyderabad",
       "summary": "Design across product, marketing, AI research and AI agent teams: enterprise products, web experiences, multi-brand design systems and AI-assisted workflows.",
       "highlights": [
-        "Cut text below WCAG AA contrast on an AI freight platform’s console from 1,646 nodes to 7 in light mode across 97 screens in testing, by re-theming it on its own design system and building an audit skill that checks every screen in both themes.",
+        "Cut text below WCAG AA contrast on an AI freight platform’s console from 1,646 text elements to 7 in light mode across 97 screens in testing, by re-theming it on its own design system and building an audit skill that checks every screen in both themes.",
         "Made five brands’ colours accessible, with all 80 measured colour pairs meeting WCAG 2.1 AA in light and dark, by building every brand on one component library.",
-        "Gave developers, coding agents and the sales and marketing team one source for on-brand work, built out to 20 typed React components, 15 templates and 231 token values, by creating and maintaining the Colaberry Design System.",
+        "Gave developers, coding agents and the sales and marketing team one source for on-brand work, built out to 20 typed React components, 26 templates (15 at the first release) and 231 token values, by creating and maintaining the Colaberry Design System.",
         "Made IT access requests ready for an ISO 27001 audit, with 10 of 14 IT action items completed, by generating the access log from Basecamp instead of typing it into Excel.",
         "Redesigned the AI Systems Architect Accelerator homepage and three audience landing pages, by designing them in Claude Design and leading QA across the site.",
         "Brought gamification, presence and chat to the learner portal, all three now in production, by designing the features.",
@@ -188,7 +188,7 @@
     }
   ],
   "now": {
-    "updated": "2026-10",
+    "updated": "2026-11",
     "building": [
       {
         "title": "Learner portal: gamification, presence and chat",
@@ -208,7 +208,8 @@
       {
         "title": "AI Systems Architect Accelerator",
         "status": "Shipped",
-        "body": "Homepage and three audience landing pages, designed with Claude."
+        "href": "/work/aixcelerator-landing",
+        "body": "Homepage and three audience landing pages, designed with Claude, are shipped. The 14‑page school website that follows them is in progress (see Projects)."
       }
     ],
     "verify": ""

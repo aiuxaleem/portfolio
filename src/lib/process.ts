@@ -101,7 +101,7 @@ export const processSteps: ProcessStep[] = [
     phase: 'Test',
     title: 'Audit, score and refine',
     art: 'audit',
-    body: 'I audit the system and its templates against a fixed checklist: heuristics, spacing and overflow, every screen width, every state, contrast in both themes, motion and page speed. Each round is scored out of 10, and I keep refining until it reaches at least 9.',
+    body: 'I audit the system and its templates against a fixed checklist: heuristics, spacing and overflow, every screen width, every state, contrast in both themes, motion and page speed. Each round is scored out of 10, and I keep refining until it reaches the bar I set, usually 8 or 9.',
     terms: [
       { term: 'Usability heuristic', meaning: 'Nielsen’s ten rules of thumb, checked in every audit round.' },
       { term: 'Quality gate', meaning: 'A checklist every page passes before release. On this site it runs as automated checks.' },
@@ -124,7 +124,7 @@ export const processSteps: ProcessStep[] = [
     phase: 'Implement',
     title: 'Handoff and build review',
     art: 'handoff',
-    body: 'Specs are written so an engineer, or an AI agent, can build without guessing. Then I review the build by hand and with UI audit skills, and make the UI fixes on the production branch myself. The work is done when the live product matches the design.',
+    body: 'Specs are written so an engineer, or an AI agent, can build without guessing. Then I review the build by hand and with UI audit skills, and make the UI fixes on a branch, for the team to review and merge. The work is done when the live product matches the design.',
     terms: [
       { term: 'Component spec', meaning: 'A file listing each component’s parts, states and rules, readable by people and by AI agents.' },
       { term: 'Design QA', meaning: 'The built product checked against the approved design, screen by screen.' },

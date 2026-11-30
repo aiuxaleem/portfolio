@@ -18,7 +18,7 @@ const W = {
   badge: 'التسجيل قريبًا', fallback: 'تصميم منتجات ذكاء اصطناعي يثق بها الناس · 24 دقيقة', heading: 'تصميم منتجات ذكاء اصطناعي يثق بها الناس · 24 دقيقة', videoLabel: 'فيديو على YouTube', suffix: ' (بالإنجليزية)',
   postOverline: 'أحدث منشور على LinkedIn', postBody: '8 كتب أنصح بها أي مصمّم ينتقل إلى تصميم منتجات الذكاء الاصطناعي.',
   /* The design's Arabic headline named the old title; the footer's own Arabic words for the current one replace it. */
-  postHeadline: 'مصمّم منتجات أول يضع الذكاء الاصطناعي أولًا',
+  postHeadline: 'مصمّم منتجات قائد يضع الذكاء الاصطناعي أولًا',
   guideOverline: 'أحدث دليل', guideOverlineNew: 'أحدث تدوينة', guideTitle: 'ملفات مواصفات المكوّنات: قالب من ثمانية أقسام',
   guideExcerpt: 'صيغة المواصفات المتدرّجة التي أستخدمها ليقرأ المصمّمون والمهندسون ووكلاء الذكاء الاصطناعي مصدر الحقيقة نفسه.', guideCta: 'اقرأ الدليل (بالإنجليزية)', postCta: 'اقرأ المنشور (بالإنجليزية)',
 };

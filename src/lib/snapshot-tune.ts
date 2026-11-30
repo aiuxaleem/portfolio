@@ -5,7 +5,7 @@
    - Images named by the page as below its first view on every screen size, and with no loading attribute, become lazy.
    Owner facts (decided 5 October 2026) replace what the legacy pages had hard-coded:
    - the job title, the contact email and the resume link all come from site settings and the profile file. */
-import { site, resumeExternal } from '../content/site';
+import { site } from '../content/site';
 import { profile } from '../content/profile';
 
 /** The three home-page images that sit far below the first view (portrait, reel thumbnail, author avatar). */
@@ -20,16 +20,37 @@ const LEGACY_RESUME = 'https://drive.google.com/uc?export=download&amp;id=1cmkje
 const TITLES: [string, string][] = [
   ['an AI-first Senior Product Designer', `${/^[aeiou]/i.test(profile.headline) ? 'an' : 'a'} ${profile.headline}`], // the article follows the headline's first letter
   ['AI-first Senior Product Designer', profile.headline],
-  ['Lead product designer with 13+ years', `${profile.headline} with 13+ years`],
+  ['Lead product designer with 12+ years', `${profile.headline} with 12+ years`],
   ['Lead product designer', profile.headline],
   /* Services spoke of hiring a senior product designer; it names the job title from the profile instead. */
   ['hiring a senior product designer', `hiring a ${profile.headline}`],
   ['Hiring a senior product designer?', `Hiring a ${profile.headline}?`],
   /* One place on the Arabic Home said "senior"; it takes the "lead" wording the Arabic case study already uses. */
-  ['مصمّم منتجات أول', 'مصمّم منتجات رئيسي'],
+  ['مصمّم منتجات أول', 'مصمّم منتجات قائد'],
+  /* One title in Arabic, as in English (usability round 2, L-107): the Arabic hero says قائد (lead), the footer, the case card
+     and the case study said رئيسي (principal) and one tile أول (senior). */
+  ['مصمّم منتجات رئيسي', 'مصمّم منتجات قائد'],
 ];
 
 const RESUME_LABELS: [string, string][] = [['Download resume', 'View resume'], ['Resume (PDF)', 'View resume'], ['تحميل السيرة الذاتية', 'عرض السيرة الذاتية'], ['السيرة الذاتية (PDF)', 'عرض السيرة الذاتية']];
+
+/** On an Arabic page, every link to a page that exists only in English says so: hreflang="en" and "(بالإنجليزية)" in text a
+    screen reader reads (or in its aria-label). A card's second, unfocusable link is left as it is: its visible twin says it.
+    Before L-106 only the cards carried it, so "View resume" and the Services card did not (both judges, round 5). */
+export function markEnglishLinks(html: string): string {
+  const MARK = ' (بالإنجليزية)';
+  return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, link => {
+    const tag = link.match(/^<a\b[^>]*>/)![0];
+    const href = tag.match(/\shref="([^"]*)"/)?.[1];
+    if (!href || !href.startsWith('/') || /^\/ar(?=[/#?]|$)/.test(href) || /^\/(assets|og|_astro|fonts)\//.test(href)) return link;
+    if (/\shreflang=/.test(tag) || /tabindex="-1"/.test(tag)) return link;
+    const marked = tag.replace(/^<a\b/, '<a hreflang="en"');
+    if (link.includes('بالإنجليزية')) return link.replace(tag, marked); /* it says so in its words already: the attribute only */
+    const label = tag.match(/\saria-label="([^"]*)"/);
+    if (label) return link.replace(tag, marked.replace(`aria-label="${label[1]}"`, `aria-label="${label[1]}${MARK}"`));
+    return link.replace(tag, marked).replace(/<\/a>$/, `<span class="cory-visually-hidden">${MARK}</span></a>`);
+  });
+}
 
 export function tuneSnapshot(html: string, lazy: string[] = [], newTab = '(opens in a new tab)', subject = 'subject'): string {
   /* The design's old channel: the address, then the short form shown as a link's words (youtube.com/@…), which the
@@ -40,13 +61,16 @@ export function tuneSnapshot(html: string, lazy: string[] = [], newTab = '(opens
   for (const [from, to] of TITLES) out = out.split(from).join(to);
   /* The resume link: the legacy pages linked a direct download. A link to another site cannot be a download, so it opens in a new tab. */
   /* Its label says what it does: "View resume" for a link to another site, "Download resume" for a file on this one. */
-  if (resumeExternal) out = out.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, link => (link.includes(LEGACY_RESUME) ? RESUME_LABELS.reduce((l, [from, to]) => l.split(from).join(to), link) : link));
+  /* Since L-99 the link opens the resume page on this site: always "View resume", never a download or a new tab. */
+  out = out.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, link => (link.includes(LEGACY_RESUME)
+    /* A page on this site: no "(opens in a new tab)" and the forward arrow, not the out-of-site one (writing judge, L-104: the
+       Services link told a screen reader it opened a tab, and it did not). */
+    ? RESUME_LABELS.reduce((l, [from, to]) => l.split(from).join(to), link).replace(/<span class="cory-visually-hidden">\s*\(opens in a new tab\)<\/span>/g, '').replace('d="M7 17L17 7M8 7h9v9"', 'd="M5 12h14M12 5l7 7-7 7"').replace('<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>', '<path d="M5 12h14M12 5l7 7-7 7"></path>') /* the Arabic hero's tile drew the out-of-site arrow too (heuristics judge, round 5, L-106) */
+    : link));
   out = out.replace(/<a\b[^>]*>/g, tag => {
     if (!tag.includes(LEGACY_RESUME)) return tag;
     const next = tag.replace(LEGACY_RESUME, site.resumeUrl.replace(/&/g, '&amp;'));
-    if (!resumeExternal) return next;
-    const plain = next.replace(/\sdownload(="[^"]*")?/, '');
-    return /\btarget=/.test(plain) ? plain : plain.replace(/>$/, ' target="_blank" rel="noopener">');
+    return next.replace(/\sdownload(="[^"]*")?/, '').replace(/\starget="_blank"/, '').replace(/\srel="noopener"/, '');
   });
   return out
     .replace(/https:\/\/cdn\.simpleicons\.org\/([\w-]+)\/([0-9A-Fa-f]{6})/g, (_, slug, colour) => `/assets/tools/${slug}-${colour.toLowerCase()}.svg`)

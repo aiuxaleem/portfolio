@@ -32,7 +32,15 @@ function setTheme(next: 'light' | 'dark', store: boolean) {
     doc.startViewTransition(apply).finished.finally(() => { if (root.dataset.vt === 'theme') delete root.dataset.vt; });
   } else apply();
 }
-document.querySelectorAll('[data-theme-toggle]').forEach(btn => btn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true)));
+/* After a press, a screen reader hears what changed, not only the button's new name (usability test, 29 November 2026,
+   L-99): one polite status, made when first needed. */
+let themeStatus: HTMLElement | null = null;
+const announceTheme = (next: 'light' | 'dark') => {
+  if (!themeStatus) { themeStatus = document.createElement('p'); themeStatus.className = 'cory-visually-hidden'; themeStatus.setAttribute('role', 'status'); document.body.append(themeStatus); }
+  const ar = root.lang === 'ar';
+  themeStatus.textContent = next === 'light' ? (ar ? 'الوضع الفاتح مفعّل' : 'Light theme on') : (ar ? 'الوضع الداكن مفعّل' : 'Dark theme on');
+};
+document.querySelectorAll('[data-theme-toggle]').forEach(btn => btn.addEventListener('click', () => { const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; setTheme(next, true); announceTheme(next); }));
 paintTheme();
 
 /* ---------- The bar of the three websites (layout/site-switch.astro): the header carries it at the top of the page; from
@@ -122,10 +130,14 @@ document.querySelectorAll<HTMLElement>('[data-email-copy], [data-copy]').forEach
   const link = wrap.querySelector<HTMLElement>('[data-email], [data-copy-text]'), button = wrap.querySelector('button'), status = wrap.querySelector('[role="status"]');
   if (!link || !button || !status) return;
   let timer = 0;
+  /* Only the words on screen are copied: the link also carries words for screen readers (" (opens your email app)", the
+     subject), and those went onto the clipboard with the address (usability round 2, L-107). */
+  const hidden = link.querySelector('.cory-visually-hidden');
+  const shown = () => { const c = link.cloneNode(true) as HTMLElement; c.querySelectorAll('.cory-visually-hidden').forEach(n => n.remove()); return (c.textContent || '').trim(); };
   button.addEventListener('click', async () => {
     const say = (text: string, ms: number) => { status.textContent = text; clearTimeout(timer); timer = window.setTimeout(() => { status.textContent = ''; delete wrap.dataset.state; }, ms); };
-    try { await navigator.clipboard.writeText(link.textContent || ''); wrap.dataset.state = 'copied'; say(wrap.dataset.copied || '', 2200); }
-    catch { const range = document.createRange(); range.selectNodeContents(link); const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(range); say(wrap.dataset.fallback || '', 5000); }
+    try { await navigator.clipboard.writeText(shown()); wrap.dataset.state = 'copied'; say(wrap.dataset.copied || '', 2200); }
+    catch { const range = document.createRange(); range.selectNodeContents(link); if (hidden) range.setEndBefore(hidden); const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(range); say(wrap.dataset.fallback || '', 5000); }
   });
 });
 
@@ -139,4 +151,25 @@ document.querySelectorAll<HTMLElement>('[data-scroll-row]').forEach(row => {
   /* A card that peeks in from the edge counts as visible to the browser, so focusing its link would not scroll the row: bring the
      whole card to the start when anything in it takes focus (smoothly when motion is allowed). */
   row.addEventListener('focusin', e => { const item = (e.target as HTMLElement).closest('li'); if (item && row.scrollWidth > row.clientWidth + 2) item.scrollIntoView({ block: 'nearest', inline: 'start', behavior: root.getAttribute('data-motion') === 'on' ? 'smooth' : 'auto' }); });
+});
+
+/* ---------- Balanced card rows (site.css, [data-cq-balance]) by the cards that show (task 2, 29 November 2026, L-100) ----------
+   The stylesheet balances rows by counting children, hidden ones too, so a list paged by "Show more" or narrowed by a filter
+   left a lone card under a full row (the AI tools: 7 of 11 showing, the seventh alone). The script marks the cards that end
+   the list: from 960 px of container, the last two of 3n + 2 and the last four of 3n + 1 (and all of exactly four) take
+   halves, so the last rows read 3, 2, 2 and no card stands alone (this replaces L-59 n's lone third); from 600 to 959 px a
+   last odd card spans the row. Without the script the stylesheet's own rule stands. */
+const balance = (list: HTMLElement) => {
+  const shown = [...list.children].filter((c): c is HTMLElement => c instanceof HTMLElement && !c.hidden);
+  [...list.children].forEach(c => { if (c instanceof HTMLElement) { c.removeAttribute('data-half'); c.removeAttribute('data-wide'); } });
+  const n = shown.length;
+  const halves = n === 4 ? 4 : n % 3 === 2 ? 2 : n % 3 === 1 && n > 4 ? 4 : 0;
+  shown.slice(n - halves).forEach(c => c.setAttribute('data-half', ''));
+  if (n % 2 === 1) shown[n - 1]?.setAttribute('data-wide', '');
+  list.setAttribute('data-js-balance', '');
+};
+document.querySelectorAll<HTMLElement>('[data-cq-balance]').forEach(list => {
+  balance(list);
+  const watch = new MutationObserver(() => balance(list));
+  watch.observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 });

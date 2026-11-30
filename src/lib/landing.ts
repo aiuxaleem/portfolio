@@ -13,8 +13,8 @@ export const twoUsers = {
 };
 
 export const landingFigures: Figure[] = [
-  { value: 13, suffix: '+', spoken: '13 or more years', label: 'Years in product design, from enterprise UX to AI products.' },
-  { value: 7, from: 1646, spoken: 'From 1,646 to 7', label: 'Text nodes below WCAG AA contrast on an AI freight platform’s console, in light mode across 97 screens in testing.', href: '/case-studies/design-system-audit-skill' },
-  { value: 80, suffix: ' of 80', spoken: '80 of 80', label: 'Measured colour pairs meeting WCAG AA in light and dark, across five brands on one component library.', href: '/case-studies/multi-brand-component-system' },
-  { value: 231, spoken: '231', label: 'Token values in the Colaberry Design System, behind 20 React components and 15 templates.', href: '/case-studies/colaberry-design-system' },
+  { value: 12, suffix: '+', spoken: '12 or more years', label: 'Years in design, from enterprise UX to AI products.' },
+  { value: 7, from: 1646, spoken: 'From 1,646 to 7', label: 'Text elements below WCAG AA contrast on an AI freight platform’s console, in light mode across 97 screens in testing.', href: '/case-studies/design-system-audit-skill' },
+  { value: 80, suffix: ' of 80', spoken: '80 of 80', label: 'Measured colour pairs meeting WCAG 2.1 AA in light and dark, across five brands on one component library.', href: '/case-studies/multi-brand-component-system' },
+  { value: 231, spoken: '231', label: 'Token values in the Colaberry Design System, behind 20 React components and 26 templates.', href: '/case-studies/colaberry-design-system' },
 ];

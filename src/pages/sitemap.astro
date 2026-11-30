@@ -1,5 +1,5 @@
 ---
-/* /sitemap: every page of the site on one page, in the header's groups (My recent work, My resources, Resources, About),
+/* /sitemap: every page of the site on one page, in the header's groups (Work, Writing, Resources, About; L-100),
    with each project, case study and blog post listed under its section. Linked from the foot of every page. The XML
    sitemap for search engines is /sitemap-index.xml. */
 import PageLayout from '../layouts/page-layout.astro';
@@ -7,6 +7,7 @@ import { site, isGroup } from '../content/site';
 import { listedProjects } from '../lib/projects';
 import { listedCaseStudies } from '../lib/case-studies';
 import { listedPosts, postUrl } from '../lib/posts';
+import { SUB_SITES } from '../lib/sites';
 
 const [projects, cases, posts] = await Promise.all([listedProjects(), listedCaseStudies(), listedPosts()]);
 /* The pages under each header page: the entries it lists. */
@@ -22,19 +23,34 @@ for (const n of site.nav) {
   if (isGroup(n)) groups.push({ title: n.label, links: n.children });
   else loose.push(n);
 }
+/* Each long list of entries is a card of its own after the groups, so the columns balance: inside Work they made one card as
+   tall as the page and left two thirds of the lower page empty (negative-space survey, 29 November 2026, L-100). */
+/* Each follows the group its page is in, so in the columns "Every case study" sits under Work, not beside About (IA judge,
+   round 5, L-106). */
+const entryGroups = [
+  { title: 'Every case study', parent: '/case-studies', links: under['/case-studies'] },
+  { title: 'Every project', parent: '/work', links: under['/work'] },
+  { title: 'Every blog post', parent: '/blog', links: under['/blog'] },
+].filter(g => g.links.length > 0);
+const entriesOf = (g: { links: Link[] }) => entryGroups.filter(e => g.links.some(l => l.href === e.parent));
+/* Since L-100 Resume, Now and Services are in the header's About menu, so they come with its group above; what is left is
+   the way in, the other languages and the two websites for an audience (the heuristic review found the Arabic case study and
+   the audience websites missing here). */
 const more: Link[] = [
   ...loose,
-  { label: 'Services', href: '/services' },
-  { label: 'Now', href: '/now', blurb: 'What I am working on and learning now' },
-  { label: 'Resume', href: '/resume' },
   { label: "Let's talk", href: '/contact' },
+  { label: 'For hiring managers', href: SUB_SITES.job.live, blurb: 'The short version for a hiring decision' },
+  { label: 'For clients', href: SUB_SITES.clients.live, blurb: 'What I take on as a project' },
+];
+const arabic: Link[] = [
   { label: 'الصفحة الرئيسية بالعربية', href: '/ar' },
+  { label: 'دراسة حالة: نظام تصميم Colaberry', href: '/ar/case-studies/colaberry-design-system' },
 ];
 const feeds: Link[] = [{ label: 'Blog feed (RSS)', href: '/rss.xml' }, { label: 'Sitemap for search engines (XML)', href: '/sitemap-index.xml' }];
 const arrow = 'M5 12h14M12 5l7 7-7 7';
 import HeroArt from '../components/art/hero-art.astro';
 ---
-<PageLayout title="Sitemap · Aleem | AIUX" description="Every page on aiuxaleem.com in one place: projects, case studies, Claude skills, the blog, LinkedIn posts and articles, videos, the UX Library, AI tools and contact." page="sitemap" bg="grid" mainStyle="outline: none; overflow: clip;">
+<PageLayout title="Sitemap · Aleem | AIUX" description="Every page in one place: projects, case studies, Claude skills, the blog, LinkedIn posts and articles, videos, the UX Library, AI tools and contact." page="sitemap" bg="grid" mainStyle="outline: none; overflow: clip;">
   <section class="cory-container hero-split" aria-labelledby="sitemap-title" style="display: grid; gap: var(--space-6); padding-block: var(--section-y) var(--space-10);">
     <div class="hero-split-words">
       <p class="cory-overline" style="margin: 0px;">Sitemap</p>
@@ -45,7 +61,7 @@ import HeroArt from '../components/art/hero-art.astro';
   </section>
 
   <div class="cory-container sitemap-grid" style="padding-block-end: var(--section-y);">
-    {groups.map(g => (
+    {groups.map(g => (<>
       <section class="sitemap-group" aria-labelledby={`sm-${g.title.replace(/\W+/g, '-').toLowerCase()}`}>
         <h2 id={`sm-${g.title.replace(/\W+/g, '-').toLowerCase()}`} class="sitemap-h2">{g.title}</h2>
         <ul class="sitemap-list">
@@ -53,16 +69,25 @@ import HeroArt from '../components/art/hero-art.astro';
             <li>
               <a class="sitemap-link" href={l.href}><span>{l.label}</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}></path></svg></a>
               {l.blurb && <p class="sitemap-blurb">{l.blurb}</p>}
-              {(under[l.href]?.length ?? 0) > 0 && <ul class="sitemap-sub" aria-label={`In ${l.label}`}>{under[l.href].map(s => <li><a data-link href={s.href}>{s.label}</a></li>)}</ul>}
             </li>
           ))}
         </ul>
       </section>
-    ))}
+      {entriesOf(g).map(e => (
+        <section class="sitemap-group" aria-labelledby={`sm-entries-${e.parent.slice(1)}`}>
+          <h2 id={`sm-entries-${e.parent.slice(1)}`} class="sitemap-h2">{e.title}</h2>
+          <ul class="sitemap-sub">{e.links.map(s => <li><a data-link href={s.href}>{s.label}</a></li>)}</ul>
+        </section>
+      ))}
+    </>))}
     <section class="sitemap-group" aria-labelledby="sm-more">
-      <h2 id="sm-more" class="sitemap-h2">About and more</h2>
+      <h2 id="sm-more" class="sitemap-h2">Contact and other websites</h2>
       <ul class="sitemap-list">
-        {more.map(l => <li><a class="sitemap-link" href={l.href}><span lang={l.href === '/ar' ? 'ar' : undefined} dir={l.href === '/ar' ? 'rtl' : undefined}>{l.label}</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}></path></svg></a>{l.blurb && <p class="sitemap-blurb">{l.blurb}</p>}</li>)}
+        {more.map(l => <li><a class="sitemap-link" href={l.href}><span>{l.label}</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}></path></svg></a>{l.blurb && <p class="sitemap-blurb">{l.blurb}</p>}</li>)}
+      </ul>
+      <h2 class="sitemap-h2" id="sm-arabic" style="margin-block-start: var(--space-6);">In Arabic</h2>
+      <ul class="sitemap-list" aria-labelledby="sm-arabic">
+        {arabic.map(l => <li><a class="sitemap-link" href={l.href}><span lang="ar" dir="rtl">{l.label}</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}></path></svg></a>{l.blurb && <p class="sitemap-blurb">{l.blurb}</p>}</li>)}
       </ul>
       <h2 class="sitemap-h2" id="sm-feeds" style="margin-block-start: var(--space-6);">Feeds</h2>
       <ul class="sitemap-list" aria-labelledby="sm-feeds">
@@ -76,7 +101,7 @@ import HeroArt from '../components/art/hero-art.astro';
   /* Columns, not a grid: the groups differ a lot in length, so each column fills down without gaps. */
   .sitemap-grid { columns: 3 300px; column-gap: var(--grid-gap); }
   .sitemap-group { break-inside: avoid; margin-block-end: var(--grid-gap); display: grid; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); min-inline-size: 0; }
-  .sitemap-h2 { margin: 0; font-size: var(--text-overline); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-subtle); }
+  .sitemap-h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-h4); font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--text-strong); } /* a group heading reads above the links it holds (IA judge, L-102: it was a 12 px overline under 18 px links) */
   .sitemap-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
   .sitemap-list > li { display: grid; gap: var(--space-1); min-inline-size: 0; }
   .sitemap-link { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: var(--tap-target); font-family: var(--font-display); font-size: var(--text-h4); font-weight: var(--weight-bold); color: var(--text-strong); text-decoration: none; overflow-wrap: anywhere; }

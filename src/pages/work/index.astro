@@ -1,4 +1,5 @@
 ---
+import { collectionLd } from '../../lib/seo';
 /* /work: projects from the content collection, grouped by status (shipped, in progress, concepts), with filters by topic
    and status. A status group with nothing left after filtering is hidden with its heading. */
 import HeroStack from '../../components/sites/hero-stack.astro';
@@ -13,7 +14,7 @@ const projects = await listedProjects();
 /* The order a visitor reads the work in: what has shipped, what is being built, ideas. */
 const groups = [
   { status: 'shipped', title: 'Shipped', blurb: 'Live, in use, and linked to where you can see it.' },
-  { status: 'in-progress', title: 'In progress', blurb: 'Being designed and built now, with updates as it moves.' },
+  { status: 'in-progress', title: 'In progress', blurb: 'Being designed and built now, or handed off and not yet launched, with updates as it moves.' },
   { status: 'concept', title: 'Concepts', blurb: 'Ideas explored far enough to show the thinking.' },
 ] as const;
 const ordered = groups.map(g => ({ ...g, list: projects.filter(p => p.data.status === g.status) })).filter(g => g.list.length > 0);
@@ -21,19 +22,22 @@ const firstCard = ordered[0]?.list[0];
 const tags = [...new Set(projects.filter(p => !p.data.fixture).flatMap(p => p.data.tags))].sort();
 const stack = await projectCards();
 ---
-<PageLayout title="Projects · Aleem | AIUX" description="Projects by Mohammad Abdul Aleem: design systems and AI product work, with status, tools and links to the full case studies." page="work" bg="grid" mainStyle="outline: none; overflow: clip;">
+<PageLayout title="Projects · Aleem | AIUX" description="Projects by Mohammad Abdul Aleem: design systems and AI product work, with status, tools and links to the full case studies." page="work" bg="grid" mainStyle="outline: none; overflow: clip;" jsonLd={[collectionLd('Projects by Mohammad Abdul Aleem', '/work', projects.filter(p => !p.data.fixture).map(p => ({ name: p.data.title, url: `/work/${p.id}` })))]}>
   <section class="cory-container hero-split" aria-labelledby="work-title" style="position: relative; display: grid; gap: var(--space-6); padding-block: var(--section-y) var(--space-10);">
     <div class="hero-split-words">
       <p class="cory-overline" style="margin: 0px;">Work · Projects</p>
       <h1 id="work-title" style="margin: 0px; max-inline-size: 16ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong);">Projects</h1>
-      <p style="margin: 0px; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">What I am building and what has shipped. Each project links to its live site, its repository and, where there is one, the full case study.</p>
+      <p style="margin: 0px; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">What I am building and what has shipped. Each project links to its live site and repository where they are public, and to the full case study where there is one.</p>
       <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
-        <Button variant="primary" size="lg" href="/case-studies">Read the case studies</Button>
+        {/* The page's own list is the main action, one tap from the first view: on a phone the first card sat 2.6 screens down
+            under the hero deck (heuristic judge, L-101). The case studies are the second action. */}
+        <Button variant="primary" size="lg" href="#project-list">See the projects</Button>
+        <Button variant="secondary" size="lg" href="/case-studies">Read the case studies</Button>
       </div>
     </div>
     <HeroStack id="projects-stack" label="Projects" noun="project" cards={stack} />
   </section>
-  <section class="cory-container" aria-label="Project list" style="display: grid; gap: var(--space-8); padding-block-end: var(--section-y);">
+  <section id="project-list" class="cory-container" aria-label="Project list" style="scroll-margin-block-start: calc(var(--header-height) + var(--space-4)); display: grid; gap: var(--space-8); padding-block-end: var(--section-y);">
     <ProjectFilters tags={tags} total={projects.length} items={projects.map(p => ({ tags: p.data.tags, status: p.data.status }))} />
     {projects.length === 0
       ? <div class="project-empty"><p class="project-empty-title">No projects are published yet.</p><p class="project-empty-body">The case studies cover the work in depth.</p><div><Button variant="secondary" href="/case-studies">Read the case studies</Button></div></div>
@@ -44,7 +48,7 @@ const stack = await projectCards();
                 <h2 id={`work-${g.status}`} class="project-h2">{g.title} <span class="work-group-count">{g.list.length}</span></h2>
                 <p class="project-filter-count">{g.blurb}</p>
               </div>
-              <div data-cq><ul data-cq-balance data-stack-scroll style="display: grid; gap: var(--grid-gap);">{g.list.map(p => <li><ProjectCard project={p} first={p === firstCard} /></li>)}</ul></div>
+              <div data-cq><ul data-cq-balance data-stack-scroll style="display: grid; gap: var(--grid-gap);">{g.list.map(p => <li><ProjectCard project={p} level={3} first={p === firstCard} /></li>)}</ul></div>
             </section>
           ))}
         </div>}
@@ -55,6 +59,7 @@ const stack = await projectCards();
     .work-group-count { font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-medium); color: var(--text-subtle); vertical-align: middle; }
     /* A status group with no project left after filtering is hidden with its heading. */
     .work-group:not(:has(li:not([hidden]))) { display: none; }
+    .work-groups[hidden], .work-group[hidden] { display: none; } /* the hidden attribute wins over display: grid; the rule above missed an empty group because a card's own tag list counted as a visible li (heuristic judge, L-101) */
   </style>
   <script>
     import '../../components/islands/stack-scroll.ts';

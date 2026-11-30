@@ -19,8 +19,8 @@ export interface SubSiteConfig {
 }
 
 export const MAIN_LIVE = 'https://aiuxaleem-portfolio-app.vercel.app';
-const JOB_LIVE = 'https://aiuxaleem-job.vercel.app';
-const CLIENTS_LIVE = 'https://aiuxaleem-clients.vercel.app';
+export const JOB_LIVE = 'https://aiuxaleem-job.vercel.app';
+export const CLIENTS_LIVE = 'https://aiuxaleem-clients.vercel.app';
 
 export const SUB_SITES: Record<SubSite, SubSiteConfig> = {
   job: {

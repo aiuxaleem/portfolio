@@ -3,6 +3,7 @@
    what you get and the proof links; the four moves of the process; the questions before you write. The build stops with a
    plain message if the page has changed shape, so the client page can never lose a part silently. */
 import snapshot from '../snapshots/services.json';
+import { rewriteHref } from './routes';
 
 const html = snapshot.main;
 const text = (s: string) => s.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/&#8288;/g, '⁠').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, '’').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
@@ -19,7 +20,7 @@ export const offers: Offer[] = ['offer-ai', 'offer-ds', 'offer-audit'].map(id =>
   const fit = text(block.match(/Good fit when<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/)?.[1] ?? '');
   const getsAt = block.indexOf('What you get');
   const gets = [...block.slice(getsAt, block.indexOf('</ul>', getsAt)).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => text(m[1]));
-  const links = [...block.slice(block.indexOf('</ul>', getsAt)).matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => ({ href: m[1], label: text(m[2]) }));
+  const links = [...block.slice(block.indexOf('</ul>', getsAt)).matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => ({ href: rewriteHref(m[1].replace(/&amp;/g, '&')), label: text(m[2]) })); /* the snapshot keeps the export's file names (Case Study.dc.html?case=...): map them to the routes, as the Services page does, or the client page's proof links end on a 404 (usability test, 29 November 2026, L-99) */
   if (!title || !line || !fit || gets.length === 0) fail(`a part of the service ${id}`);
   return { id, title, line, fit, gets, links };
 });

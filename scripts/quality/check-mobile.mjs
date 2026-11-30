@@ -48,6 +48,10 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-
 if (!LIVE && !fs.existsSync('dist/_states.html')) { console.error('dist/ is not a quality build (no /_states): run QUALITY_BUILD=1 npm run build first.'); process.exit(1); }
 const server = LIVE ? null : await serve('dist', PORT);
 const browser = await launch();
+/* Against a live site the test's own page views are not counted (29 November 2026): the emulated phones send an ordinary
+   phone's user agent, which the counter cannot tell from a person, so every context answers the page-view beacon itself,
+   as check-admin.mjs does, and the owner's dashboard holds people only. Nothing the checks measure goes through /api/hit. */
+if (LIVE) { const make = browser.newContext.bind(browser); browser.newContext = async o => { const c = await make(o); await c.route('**/api/hit', r => r.fulfill({ status: 204 })); return c; }; }
 /* What this run tested, recorded in its report so a result is tied to its code and build: the commit, a hash of the uncommitted
    changes, the build's time, the browser, this script, and the start and end. */
 const started = new Date().toISOString();
@@ -223,7 +227,10 @@ const visibleOne = (page, sel) => page.locator(sel).filter({ visible: true }).fi
 async function headerBottom(page) { return page.evaluate(() => { const h = document.querySelector('[data-site-header], body > header'); if (!h) return 0; const r = h.getBoundingClientRect(); const pos = getComputedStyle(h).position; return (pos === 'sticky' || pos === 'fixed') && r.bottom > 0 ? r.bottom : 0; }); }
 
 /* One test that throws must not take the others and the report with it: each test runs as a step, and an error is a failure. */
+/* --tests=10,25 runs only those touch tests, for the working loop; the gate passes no --tests, so it runs every one. */
+const ONLY_TESTS = arg('tests', '') ? String(arg('tests')).split(',') : null;
 async function step(name, fn) {
+  if (ONLY_TESTS && !ONLY_TESTS.includes(name)) return;
   try { await fn(); } catch (e) { fail(`touch test ${name} stopped with an error: ${String(e.message).split('\n')[0].slice(0, 200)}`); }
 }
 
@@ -286,6 +293,11 @@ async function touchTests() {
         await ctx.close(); continue;
       }
       await visibleOne(page, '[data-menu-open]').tap(); await pause(page, 500);
+      /* The groups start closed (L-106): each is opened by a tap on its name, as a reader would, so the menu is measured at
+         its longest, with every link in it. */
+      for (const s of await page.locator('[data-menu] details > summary').all()) { if (!(await s.evaluate(e => e.parentElement.open))) { await s.tap(); await pause(page, 150); } }
+      const shut = await page.evaluate(() => [...document.querySelectorAll('[data-menu] details:not([open]) > summary')].map(s => s.textContent.trim()));
+      if (shut.length) fail(`menu ${dev}: a tap did not open the group(s) ${shut.join(', ')}`);
       const res = await page.evaluate(async () => {
         const m = document.querySelector('[data-menu]'); const links = [...m.querySelectorAll('a[href], button')].filter(a => a.offsetParent !== null);
         const blocked = [];
@@ -524,6 +536,10 @@ async function touchTests() {
         const st = await page.evaluate(() => [...document.querySelectorAll('[data-email-copy]')].find(w => w.dataset.state)?.dataset.state || '');
         out.touch['copy email Galaxy S9+'] = st;
         if (st !== 'copied') fail(`copy email Galaxy S9+: a tap on Copy left the state "${st}"`);
+        /* What reaches the clipboard is the address alone: the screen-reader words in the link went with it until L-107. */
+        const clip = await page.evaluate(() => navigator.clipboard.readText().catch(e => `(unreadable: ${e.message})`));
+        out.touch['copy email Galaxy S9+ clipboard'] = clip;
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(clip)) fail(`copy email Galaxy S9+: the clipboard holds "${clip.slice(0, 80)}", not an email address alone`);
       } else fail('copy email Galaxy S9+: no copy-email button on /contact');
       const videoPage = LIVE ? '/videos' : '/blog/rich-content-fixture';
       await go(page, videoPage, 'light');
@@ -589,6 +605,22 @@ async function touchTests() {
       const dev = 'iPhone 15 Pro'; const k = `motion ${dev}`; const ctx = await ctxOf(dev, 'dark', { reducedMotion: 'no-preference' }); const page = await ctx.newPage();
       await go(page, '/', 'dark'); await pause(page, 2500);
       const motion = await page.evaluate(() => document.documentElement.getAttribute('data-motion'));
+      /* While the hero scrolls away, its words and the deck under them never meet (29 November 2026, L-99: the depth effect
+         drifted the words down and lifted the deck up into the last fact on a phone; the gate's reduced-motion runs could not
+         see it). Measured at seven scroll positions. */
+      for (const y of [0, 100, 200, 300, 400, 500, 600]) {
+        await page.evaluate(v => scrollTo(0, v), y); await pause(page, 400);
+        const hit = await page.evaluate(() => {
+          const deck = document.querySelector('[data-hero] [data-hero-el]:has(> [data-hero-stack])'); if (!deck) return null;
+          const d = deck.getBoundingClientRect();
+          const words = [...document.querySelectorAll('[data-hero] *')].filter(e => !deck.contains(e) && !e.contains(deck) && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getBoundingClientRect().height); /* every element with text of its own in the hero, outside the deck */
+          const w = words.find(e => { const r = e.getBoundingClientRect(); return r.bottom > d.top + 1 && r.top < d.bottom - 1 && r.right > d.left + 1 && r.left < d.right - 1; });
+          return w ? `"${w.textContent.trim().slice(0, 40)}" (${Math.round(w.getBoundingClientRect().top)}-${Math.round(w.getBoundingClientRect().bottom)}) under the deck from ${Math.round(d.top)}` : '';
+        });
+        if (hit === null) { fail(`${k}: Home has no hero deck to measure`); break; }
+        if (hit) fail(`${k}: scrolled ${y} px, the hero's words and its deck overlap: ${hit}`);
+      }
+      await page.evaluate(() => scrollTo(0, 0)); await pause(page, 400);
       const cdp = await ctx.newCDPSession(page);
       for (let i = 0; i < 80; i++) {
         const atEnd = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 4);
@@ -1035,10 +1067,21 @@ async function touchTests() {
     const res = {};
     for (const [label, make] of [['iPhone 15 Pro', () => ctxOf('iPhone 15 Pro', 'dark', { reducedMotion: 'no-preference' })], ['laptop 1280 x 800', () => browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark', reducedMotion: 'no-preference' })]]) {
       const ctx = await make(); const page = await ctx.newPage();
-      for (const p of ['/case-studies', '/my-design-systems', '/skills']) {
+      for (const p of ['/case-studies', '/my-design-systems', '/skills', '/posts']) { /* /posts: short cards, so a list that must stack (L-99) */
         await go(page, p, 'dark'); await pause(page, 1500);
         const marked = await page.evaluate(() => document.querySelectorAll('[data-stacking]').length);
-        if (!marked) { const n = await page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('[data-stack-scroll]')].map(l => [...l.children].filter(li => !li.hidden).length))); if (n >= 4) fail(`stack on scroll ${label} ${p}: a list of ${n} cards is not stacking`); else note(`stack on scroll ${label} ${p}: no list of four or more`); continue; }
+        /* Since L-99 (29 November 2026) a list stacks only while its tallest row is at most 45% of the room under the header;
+           a list with a taller row reads as a plain list, and stacking it anyway is a failure, as not stacking a short one is. */
+        const fit = await page.evaluate(() => {
+          /* The room as stack-scroll.ts measures it: under the header's foot once the page has scrolled, when the bar of websites
+             has slid away. */
+          const h = document.querySelector('[data-site-header]');
+          let foot = 0; if (h) { const t = getComputedStyle(h).transform; foot = h.getBoundingClientRect().bottom - (t && t !== 'none' ? new DOMMatrixReadOnly(t).m42 : 0); if (h.querySelector('[data-site-switch]')) foot -= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap-target')) || 0; }
+          const room = innerHeight - foot;
+          return [...document.querySelectorAll('[data-stack-scroll]')].map(l => { const lis = [...l.children].filter(li => !li.hidden && li.offsetParent); const rows = new Map(); for (const li of lis) { const r = li.getBoundingClientRect(); const k = Math.round(r.top + scrollY); const key = [...rows.keys()].find(x => Math.abs(x - k) < 4) ?? k; rows.set(key, Math.max(rows.get(key) || 0, r.height)); } return { n: lis.length, tallest: Math.round(Math.max(0, ...rows.values())), room: Math.round(room), stacking: l.hasAttribute('data-stacking') }; });
+        });
+        for (const l of fit) if (l.stacking && l.tallest > l.room * 0.45 + 2) fail(`stack on scroll ${label} ${p}: a list stacks with a row ${l.tallest} px tall, over 45% of the ${l.room} px under the header`);
+        if (!marked) { const short = fit.filter(l => l.n >= 4 && l.tallest <= l.room * 0.45); if (short.length) fail(`stack on scroll ${label} ${p}: a list of ${short[0].n} cards with short rows (${short[0].tallest} of ${short[0].room} px) is not stacking`); else note(`stack on scroll ${label} ${p}: no list of four or more short cards (${fit.map(l => `${l.n} cards, tallest row ${l.tallest} of ${l.room} px`).join('; ') || 'none'}): read as a plain list`); continue; }
         const head = await headerBottom(page);
         let worst = 0, covered = 0, wide = false;
         for (let i = 0; i < 60; i++) {

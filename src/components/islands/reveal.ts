@@ -43,7 +43,7 @@ if ((mode === 'on' || mode === 'fade') && 'IntersectionObserver' in window) {
       const i = grouped.has(el) ? step.get(el.parentElement) ?? 0 : 0; if (grouped.has(el)) step.set(el.parentElement, i + 1);
       reveal(el, i);
     }
-  }, { rootMargin: '0px 0px -10% 0px' });
+  }, { rootMargin: '0px' }); /* as the block enters (L-101) */
   /* The safety net (L-61): an observer reports a block only when it crosses into the screen between two frames, so a fast
      scroll can carry a hidden block from below the screen to above it unseen, and it would stay hidden. While any block is
      pending, each scroll checks that small set once a frame: a block on screen fades in, a block already above is shown. */

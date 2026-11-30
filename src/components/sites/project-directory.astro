@@ -10,7 +10,7 @@ import { listedProjects } from '../../lib/projects';
 const projects = await listedProjects();
 const groups = [
   { status: 'shipped', title: 'Shipped', blurb: 'Live, in use, and linked to where you can see it.' },
-  { status: 'in-progress', title: 'In progress', blurb: 'Being designed and built now, with updates as it moves.' },
+  { status: 'in-progress', title: 'In progress', blurb: 'Being designed and built now, or handed off and not yet launched, with updates as it moves.' },
   { status: 'concept', title: 'Concepts', blurb: 'Ideas explored far enough to show the thinking.' },
 ] as const;
 const ordered = groups.map(g => ({ ...g, list: projects.filter(p => p.data.status === g.status) })).filter(g => g.list.length > 0);
@@ -27,7 +27,7 @@ const tags = [...new Set(projects.filter(p => !p.data.fixture).flatMap(p => p.da
               <h2 id={`dir-${g.status}`} class="project-h2">{g.title} <span class="dir-count">{g.list.length}</span></h2>
               <p class="project-filter-count">{g.blurb}</p>
             </div>
-            <div data-cq><ul data-cq-balance data-stack-scroll style="display: grid; gap: var(--grid-gap);">{g.list.map(p => <li><ProjectCard project={p} /></li>)}</ul></div>
+            <div data-cq><ul data-cq-balance data-stack-scroll style="display: grid; gap: var(--grid-gap);">{g.list.map(p => <li><ProjectCard project={p} level={3} /></li>)}</ul></div>
           </section>
         ))}
       </div>}
@@ -38,6 +38,7 @@ const tags = [...new Set(projects.filter(p => !p.data.fixture).flatMap(p => p.da
   .dir-group { display: grid; gap: var(--space-5); }
   .dir-count { font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-medium); color: var(--text-subtle); vertical-align: middle; }
   .dir-group:not(:has(li:not([hidden]))) { display: none; }
+  .dir-groups[hidden], .dir-group[hidden] { display: none; } /* as on /work (L-101) */
 </style>
 
 <script>

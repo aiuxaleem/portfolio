@@ -55,7 +55,7 @@ const mail = `mailto:${email}?subject=${encodeURIComponent('Access to your priva
 
   <form method="post" action={action} hidden={state === 'success'} aria-labelledby={landmark ? `${id}-form-title` : undefined} data-access-request>
     <h2 id={`${id}-form-title`} class="form-title">Ask for access</h2>
-    <p class="form-note">Every field is needed except the last one.</p>
+    <p class="form-note">Every field is required except the one marked optional.</p>
 
     <div class="form-panel form-summary" data-form-summary tabindex="-1" role="alert" hidden={problems.length === 0}>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d={alertIcon}></path></svg>

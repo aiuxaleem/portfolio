@@ -167,9 +167,13 @@
        cards fan out. */
     /* The hero is cut at its own foot while it moves, so its words never run into the next section. */
     :is(.site-hero, .hero-split) { clip-path: inset(-100vh -100vw 0 -100vw); }
+    /* Only side by side (from 1024 px, where the hero splits in two columns): stacked on a phone, the words drifting down and the
+       deck lifting up ran into each other, the deck's head over the last fact (usability test, 29 November 2026, L-99). */
+    @media (min-width: 1024px) {
     :is(.site-hero-words, .hero-split-words, [data-hero] .cory-split > div:first-child) { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
     @keyframes drift { to { translate: 0 16vh; } }
     :is(.hero-stack, [data-hero] [data-hero-el]:has(> [data-hero-stack])) { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    }
     @keyframes lift { to { translate: 0 -6vh; scale: 0.96; } }
     [data-stack-card][data-pos="1"] { animation: fan-1 linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
     [data-stack-card][data-pos="2"] { animation: fan-2 linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }

@@ -3,8 +3,16 @@
    The box around it draws a fade at the end edge while there is more to the right (blog.css, .post-code-box).
    A plain-text block (```text) wraps, so it is not a focus stop (heuristic review, 28 November 2026, L-94: 22 unnamed focus
    stops on one page); a code block that scrolls stays one. Not a named region: several blocks named "Code" on one page broke
-   axe's landmark-unique (the quality run's mobile step, 28 November 2026). */
+   axe's landmark-unique (the quality run's mobile step, 28 November 2026).
+   `copy`: a command or a path to type somewhere else gets a Copy button that says "Copied" (heuristic judge, 30 November 2026,
+   L-101: the install lines had to be selected by hand while the prompts on My Design Systems had a button). */
+interface Props { copy?: boolean; /** What is copied, in the button's hidden name: "the command", "the path". */ what?: string }
+const { copy = false, what = 'the command' } = Astro.props;
 const html = await Astro.slots.render('default');
 const prose = html.includes('class="language-text"');
 ---
-<div class="post-code-box"><pre class="post-code" tabindex={prose ? undefined : 0} dir="ltr" lang="en" set:html={html} /></div>
+<div class="post-code-box" data-code-copy-box={copy ? '' : undefined}>
+  <pre class="post-code" tabindex={prose ? undefined : 0} dir="ltr" lang="en" set:html={html} />
+  {copy && <div class="post-code-copy"><button type="button" class="ui-chip" data-code-copy>Copy<span class="cory-visually-hidden"> {what}</span></button><span class="post-code-copied" role="status" aria-live="polite"></span></div>}
+</div>
+{copy && <script>import '../islands/code-copy.ts';</script>}

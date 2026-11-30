@@ -15,15 +15,17 @@ import Career from '../components/profile/career.astro';
 import Certifications from '../components/profile/certifications.astro';
 import Testimonials from '../components/profile/testimonials.astro';
 import { profile } from '../content/profile';
-import { personLd } from '../lib/seo';
+import { personLd, profilePageLd } from '../lib/seo';
 /* Certifications in progress lead the Learning section on an ink panel; the earned ones follow as the usual list. */
 const certs = (await getCollection('certifications', ({ data }) => !data.draft && !data.fixture)).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const studying = certs.filter(c => c.data.status === 'in-progress');
 const earned = certs.length - studying.length;
 const completed = certs.filter(c => c.data.status === 'completed').length;
+/* Verified (a public link proves it), completed and in progress, each counted for what it is: '10 earned' mixed courses with certificates (writing judge, L-104). */
+const verifiedCount = certs.filter(c => c.data.status === 'verified').length;
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<PageLayout title="About Mohammad Abdul Aleem · Aleem | AIUX" description="About Mohammad Abdul Aleem, Lead AI Product Designer in Hyderabad: career, expertise, how he works with AI, tools and certifications." page="about" ogType="profile" jsonLd={[personLd()]} hideCta bg="grid" mainStyle="outline: none; overflow: clip;">
+<PageLayout title="About Mohammad Abdul Aleem · Aleem | AIUX" description="About Mohammad Abdul Aleem, Lead AI Product Designer in Hyderabad: career, expertise, how he works with AI, tools and certifications." page="about" ogType="profile" jsonLd={[personLd(), profilePageLd()]} hideCta bg="grid" mainStyle="outline: none; overflow: clip;">
   <DesignSection name="about-hero" />
 
   <section class="page-section" aria-labelledby="career-title">
@@ -38,7 +40,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
   <section class="page-section" data-surface="card" aria-labelledby="certs-title">
     <div class="cory-container">
-      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Learning</p><h2 id="certs-title" class="page-h2">Certifications</h2>{earned > 0 && <p class="project-filter-count">{earned} earned{studying.length > 0 && `, ${studying.length} in progress`}.</p>}<SectionArt name="certs" /></div>
+      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Learning</p><h2 id="certs-title" class="page-h2">Certifications</h2>{earned > 0 && <p class="project-filter-count">{[verifiedCount > 0 && `${verifiedCount} verified`, completed > 0 && `${completed} completed`, studying.length > 0 && `${studying.length} in progress`].filter(Boolean).join(', ')}.</p>}<SectionArt name="certs" /></div>
       {studying.length > 0 && (
         <div class="project-cta about-studying" role="region" aria-labelledby="studying-title">
           <div style="display: grid; gap: var(--space-2);">

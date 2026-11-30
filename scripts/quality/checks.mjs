@@ -9,6 +9,16 @@ export function pageChecks() {
   const label = el => ((el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 40)) || '<' + el.tagName.toLowerCase() + '>';
   const where = el => { const s = el.closest('section[id], header, footer, nav, dialog'); return s ? (s.id ? '#' + s.id : s.tagName.toLowerCase()) : 'main'; };
 
+  // 2.7 / L-59 / L-100: in a balanced card row of four or more showing cards, no card stands alone in its row under a fuller
+  //     row (the AI tools showed 7 of 11 cards and the seventh stood alone, two thirds of a row empty).
+  for (const list of document.querySelectorAll('[data-cq-balance]')) {
+    const cards = [...list.children].filter(visible);
+    if (cards.length < 4) continue;
+    const rows = []; for (const c of cards) { const t = Math.round(c.getBoundingClientRect().top); const row = rows.find(r => Math.abs(r.top - t) < 4); if (row) row.n++; else rows.push({ top: t, n: 1, el: c }); }
+    const last = rows[rows.length - 1], before = rows[rows.length - 2];
+    if (before && last.n === 1 && before.n > 1 && last.el.getBoundingClientRect().width < list.getBoundingClientRect().width * 0.9) fails.push({ check: 'lone-card', detail: `the last of ${cards.length} cards stands alone in its row under a row of ${before.n}, in ${where(list)}` });
+  }
+
   // 2.4 No horizontal scroll
   if (de.scrollWidth > iw + 1) fails.push({ check: 'horizontal-scroll', detail: `document is ${de.scrollWidth}px wide in a ${iw}px viewport` });
 

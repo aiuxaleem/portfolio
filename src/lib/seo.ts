@@ -111,10 +111,38 @@ export const breadcrumbLd = (items: [string, string][]) => ({ '@context': 'https
 
 /* Pages that exist in English and Arabic. Each gets hreflang links to both, so search engines treat them as one page in
    two languages. Add a path here when its Arabic page is added under src/pages/ar/. */
-const BILINGUAL = ['/', '/case-studies/colaberry-design-system'];
+/** The pages that exist in English and Arabic: the language switch and the hreflang links both read this (L-99). */
+export const BILINGUAL = ['/', '/case-studies/colaberry-design-system'];
+/** The same page in the other language, when there is one. */
+export function languageCounterpart(pathname: string): string | undefined {
+  const page = pathname.replace(/\.html$/, ''); /* the build writes /ar.html: test the path without it (IA judge, L-102: /ar's switch pointed at /ar) */
+  const isAr = /^\/ar(?=\/|$)/.test(page);
+  const en = page.replace(/^\/ar(?=\/|$)/, '').replace(/\/$/, '') || '/';
+  if (!BILINGUAL.includes(en)) return undefined;
+  return isAr ? en : en === '/' ? '/ar' : `/ar${en}`;
+}
 export function languageAlternates(pathname: string): { lang: string; href: string }[] {
   const en = pathname.replace(/\.html$/, '').replace(/^\/ar(?=\/|$)/, '').replace(/\/$/, '') || '/';
   if (!BILINGUAL.includes(en)) return [];
   const ar = en === '/' ? '/ar' : `/ar${en}`;
   return [{ lang: 'en', href: abs(en) }, { lang: 'ar', href: abs(ar) }, { lang: 'x-default', href: abs(en) }];
+}
+
+/** A page title that fits a search result (about 60 characters; task 7, 29 November 2026, L-105): the page's own title,
+    then the section and the brand, dropping the section word and then the brand's second half before cutting into the
+    page's own title. */
+export function searchTitle(main: string, section?: string): string {
+  const tries = [section ? `${main} · ${section} · Aleem | AIUX` : '', `${main} · Aleem | AIUX`, `${main} · Aleem`].filter(Boolean);
+  return tries.find(t => t.length <= 60) ?? main;
+}
+
+/** About as a profile page for search engines: the page is about the person (task 7, 30 November 2026, L-105). */
+export const profilePageLd = () => ({ '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'), mainEntity: { '@id': PERSON_ID }, inLanguage: 'en' });
+
+/** A list page as a collection whose items are its entries, in the order shown (task 7, L-105). */
+export function collectionLd(name: string, path: string, items: { name: string; url: string }[]) {
+  return {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name, url: abs(path), inLanguage: 'en', author: { '@id': PERSON_ID },
+    mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: abs(it.url) })) },
+  };
 }

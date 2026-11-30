@@ -23,14 +23,14 @@ import HeroArt from '../art/hero-art.astro';
   <section class="cory-container hero-split" aria-labelledby="blog-title" style="position: relative; display: grid; gap: var(--space-6); padding-block: var(--section-y) var(--space-10);">
     <div class="hero-split-words">
       {tag
-        ? <a data-link href="/blog" class="post-back"><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: scaleX(calc(-1 * var(--dir-x)));"><path d="M5 12h14M12 5l7 7-7 7"></path></svg><span>All posts</span></a>
+        ? <a data-link href="/blog" class="post-back"><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: scaleX(calc(-1 * var(--dir-x)));"><path d="M5 12h14M12 5l7 7-7 7"></path></svg><span>All blog posts</span></a>
         : <p class="cory-overline" style="margin: 0;">Writing · Blog</p>}
       <h1 id="blog-title" style="margin: 0; max-inline-size: 20ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); overflow-wrap: anywhere;">{heading}</h1>
       {!tag && <p style="margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">Guides and articles on design systems and designing AI products.</p>}
       {!tag && newest && (
         <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
           <Button variant="primary" size="lg" href={postUrl(newest)}>Read the latest post</Button>
-          <Button variant="secondary" size="lg" href="/posts">Posts on LinkedIn</Button>
+          <Button variant="secondary" size="lg" href="/posts">Read the LinkedIn posts</Button>
         </div>
       )}
       {tags.length > 0 && tags.length <= 6 && (
@@ -56,7 +56,7 @@ import HeroArt from '../art/hero-art.astro';
   <section class="cory-container" aria-label="Posts" style="display: grid; gap: var(--space-8); padding-block-end: var(--section-y);">
     {posts.length === 0
       ? (tag
-        ? <div class="project-empty"><p class="project-empty-title">No posts with this tag are published yet.</p><p class="project-empty-body">Posts on this topic are still being written. The other posts are on the blog.</p><div><Button variant="secondary" href="/blog">See all posts</Button></div></div>
+        ? <div class="project-empty"><p class="project-empty-title">No posts with this tag are published yet.</p><p class="project-empty-body">The blog lists every published post.</p><div><Button variant="secondary" href="/blog">See all posts</Button></div></div>
         : <div class="project-empty"><p class="project-empty-title">No posts are published yet.</p><p class="project-empty-body">The case studies cover the work in depth.</p><div><Button variant="secondary" href="/case-studies">Read the case studies</Button></div></div>)
       : <Fragment>
           {page === 1 && !tag && posts.length > 2 && <PostCard post={posts[0]} wide />}

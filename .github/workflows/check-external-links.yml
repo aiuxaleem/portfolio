@@ -1,0 +1,26 @@
+# Checks every link from the site to another site, every Monday (task 6 of the owner's programme, 30 November 2026, L-103).
+# The site's own links are checked by every build (scripts/quality/check-links.mjs); outside sites move or close on their own
+# schedule, so this run builds the site and asks each one. A broken link fails the run, and GitHub emails the owner. It only
+# reads: nothing is committed or published. It runs only in the private repository, and can be started from the Actions tab.
+name: Check outside links
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    if: github.repository == 'aiuxaleem/portfolio-private'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the site
+        run: npm run build
+      - name: Check every outside link
+        run: node scripts/quality/check-external-links.mjs

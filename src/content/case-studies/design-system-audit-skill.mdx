@@ -2,12 +2,12 @@
 title: A design system that audits its own product
 index: "06"
 category: AI workflow · Accessibility
-lead: The freight platform's design system became a reusable audit skill that found and fixed contrast, state and layout issues across 97 UAT screens, without touching behaviour.
+lead: I turned an AI freight platform's design system into a Claude Code audit skill. In testing, it cut the text elements failing WCAG AA contrast in light mode from 1,646 to 7 across 97 screens, without changing behaviour.
 cover:
   src: ../../assets/cases/case-study-6.png
   alt: An operations dashboard for a freight platform shown in light and dark themes, with audit labels marking contrast and focus fixes. Placeholder data.
 role: Product designer and UI/UX reviewer
-company: Colaberry Inc
+company: Colaberry
 timeline: Sep to Oct 2026
 team: Me, plus the client's development team, who reviewed and merged
 platform: Web app, light and dark themes, laptop, tablet and mobile
@@ -19,11 +19,11 @@ ndaNote: The client and its partners are not named. Screens shown use placeholde
 tldr:
   - Turned the freight platform's design system into a Claude Code skill that audits a build and fixes it to the system.
   - Reviewed 97 screens in light and dark, at desktop, tablet and mobile widths.
-  - Cut text below WCAG AA contrast from 1,646 nodes to 7 in light mode, mostly by fixing one token.
+  - Cut text below WCAG AA contrast from 1,646 text elements to 7 in light mode, mostly by fixing one token.
   - Kept every change presentational. Anything touching logic became a to-do for the dev team.
-  - Nothing merged by me. The dev team reviews and merges every fix.
+  - "I merged nothing myself: the dev team reviews and merges every fix."
 context:
-  problem: The platform's UAT build had drifted from its design system. Text failed contrast in both themes, some states had no design at all, and nobody had a full picture of how many screens were affected. A manual pass across every page, popup, theme and width would have taken weeks and been hard to repeat on the next build.
+  problem: The platform's UAT (user acceptance testing) build had drifted from its design system. Text failed contrast in both themes, some states had no design at all, and nobody had a full picture of how many screens were affected. A manual pass across every page, popup, theme and width would have taken weeks and been hard to repeat on the next build.
   business: "The product is an AI platform for freight brokerage, built by Colaberry for a client. I had already designed its logo and its design system: tokens, components, accessibility rules and theming. The UAT review was the point where that system had to prove it could hold the shipped product to the same standard."
   constraints:
     - Screens only. Every left-menu page and popup, but no campaign or call could be started, because the product runs live AI outreach.
@@ -114,7 +114,7 @@ reflection:
     - A merge gate owned by engineering is what makes AI-made fixes acceptable.
     - Next time I would run the contrast check inside the system before UAT, so a failing token never ships.
     - I would also get product and backend owners into the review earlier, so the 8 open issues don't wait on a separate decision.
-project: freight-platform-rebrand
+project: freight-design-system
 order: 2
 featured: true
 seo:

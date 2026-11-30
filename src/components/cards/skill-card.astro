@@ -35,7 +35,7 @@ import { cardIcon, SKILL_ICONS, SKILL_ITEM_ICONS, CARD_ICON_PATHS } from './card
         {d.download
           ? <span class="skill-download"><Button variant="secondary" href={d.download} download={`${d.name}.zip`}><Fragment set:html={down} />Download<span class="cory-visually-hidden"> {d.title}, a zip file{d.size && <>, {d.size}</>}</span></Button><span class="skill-size" aria-hidden="true">.zip{d.size && <>{'\u00A0·\u00A0'}{d.size}</>}</span></span>
           : <span class="skill-unavailable">Download coming soon</span>}
-        {d.readme && <a class="skill-link" href={d.readme} target="_blank" rel="noopener">Read the SKILL.md first<span class="cory-visually-hidden"> of {d.title} (opens in a new tab)</span> <Fragment set:html={arrow} /></a>}
+        {d.readme && <a class="skill-link" href={d.readme} target="_blank" rel="noopener">Read the SKILL.md first<span class="cory-visually-hidden">: {d.title} (opens in a new tab)</span> <Fragment set:html={arrow} /></a>}
         {d.caseStudy && <a class="skill-link" href={d.caseStudy}>Read the case study<span class="cory-visually-hidden"> about {d.title}</span></a>}
       </div>
     </article>

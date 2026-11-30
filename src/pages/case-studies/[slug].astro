@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import FittedImage from '../../components/ui/fitted-image.astro';
 import PreviewLink from '../../components/ui/preview-link.astro';
 import { coverFrame } from '../../lib/images';
-import { render } from 'astro:content';
+import { render, getEntry } from 'astro:content';
 import PageLayout from '../../layouts/page-layout.astro';
 import ReadProgress from '../../components/content/read-progress.astro';
 import Button from '../../components/ui/button.astro';
@@ -16,7 +16,7 @@ import { privateWorkHref } from '../../lib/private-work';
 import { listedCaseStudies, sections, readingTime, caseNumber } from '../../lib/case-studies';
 import { mdxComponents } from '../../components/content/mdx-components';
 import { site } from '../../content/site';
-import { caseStudyLd, breadcrumbLd, ogImageFor } from '../../lib/seo';
+import { caseStudyLd, breadcrumbLd, ogImageFor, searchTitle } from '../../lib/seo';
 import { chrome } from '../../i18n/chrome';
 
 export async function getStaticPaths() {
@@ -26,10 +26,16 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const d = entry.data;
 const c = chrome.en;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const hasBody = !!(entry.body && entry.body.trim());
-const toc = sections(d, hasBody);
-const shown = new Set(toc.map(s => s.id));
+/* The body's own sections are listed by name in place of one "Notes" entry, so the contents name what is below (heuristic
+   review, 29 November 2026, L-100: on the iterative-prompting study "Notes" held eight sections, the back half of the page). */
+const bodyHeads = headings.filter(h => h.depth === 2).map(h => ({ id: h.slug, label: h.text }));
+/* The project behind the study, linked from its header: a project page linked to its study, not the other way (IA judge, L-102). */
+const projectEntry = d.project ? await getEntry('projects', d.project) : undefined;
+const project = projectEntry && !projectEntry.data.draft && !projectEntry.data.fixture ? projectEntry : undefined;
+const toc = sections(d, hasBody).flatMap(s => (s.id === 'notes' && bodyHeads.length > 1 ? bodyHeads : [s]));
+const shown = new Set([...sections(d, hasBody).map(s => s.id)]);
 const num = (id: string) => String(toc.findIndex(s => s.id === id) + 1).padStart(2, '0');
 const meta = [['Role', d.role], ['Company', d.confidential ? 'Confidential' : d.company], ['Timeline', d.timeline], ['Team', d.team], ['Tools', d.stack.join('\u00A0· ') || undefined], ['Platform', d.platform]].filter(([, v]) => v) as [string, string][];
 const verified = d.outcomes.metrics.filter(m => m.verified);
@@ -42,13 +48,13 @@ const measured = verified.some(m => m.kind === 'outcome');
 const jsonLd = [caseStudyLd(entry, await ogImageFor(`/case-studies/${entry.id}`)), breadcrumbLd([['Case studies', '/case-studies'], [d.title, `/case-studies/${entry.id}`]])];
 const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
 ---
-<PageLayout hideCta title={`${d.seo.title || d.title} · Case study · Aleem | AIUX`} description={(d.seo.description || d.lead).slice(0, 165)} page="case" ogType="article" jsonLd={jsonLd} noindex={d.fixture} bg="grid" mainStyle="outline: none; overflow: clip;">
+<PageLayout hideCta title={searchTitle(d.seo.title || d.title, 'Case study')} description={(d.seo.description || d.lead).slice(0, 165)} page="case" ogType="article" jsonLd={jsonLd} noindex={d.fixture} bg="grid" mainStyle="outline: none; overflow: clip;">
   <ReadProgress />
   <article>
     <header data-article-head class="cory-container project-head" style="position: relative; display: grid; gap: var(--space-6); padding-block: var(--space-12) var(--space-10);">
       <div class="project-head-words">
       <a data-link href="/case-studies" style="display: inline-flex; align-items: center; gap: var(--space-2); inline-size: fit-content; min-block-size: var(--tap-target); font-size: var(--text-body-sm); font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: scaleX(calc(-1 * var(--dir-x)));"><path d="M5 12h14M12 5l7 7-7 7"></path></svg><span>All case studies</span></a>
-      <p class="case-kicker">{[await caseNumber(entry), d.category].filter(Boolean).join('\u00A0· ') || 'Case study'}<span>{'\u00A0· '}{readingTime(d, entry.body)}</span></p>
+      <p class="case-kicker">{[await caseNumber(entry).then(n => (n ? `Case ${n}` : '')), d.category] /* "Case 10", not a bare "10" (heuristic review, L-99) */.filter(Boolean).join('\u00A0· ') || 'Case study'}<span>{'\u00A0· '}{readingTime(d, entry.body)}</span></p>
       <h1 style="margin: 0; max-inline-size: 20ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong);">{d.title}</h1>
       <p style="margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">{d.lead}</p>
       {d.nda && <NdaNotice note={d.ndaNote} access={privateWorkHref(`case-studies/${entry.id}`)} />}
@@ -59,6 +65,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
           : <div data-cover-fallback="label" aria-hidden="true"><span>{['Case study', d.category].filter(Boolean).join(' · ')}</span></div>}
       </div>
       {meta.length > 0 && <dl class="project-meta">{meta.map(([k, v]) => <div data-wide={String(v).length > 40 ? '' : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+      {project && <p style="margin: 0;"><a data-link class="post-back" href={`/work/${project.id}`}><span>See the project: {project.data.title}</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></p>}
     </header>
 
     {toc.length > 0 && (
@@ -135,8 +142,8 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
           )}
           {shown.has('outcomes') && (
             <section id="outcomes" class="case-section" aria-labelledby="outcomes-title">
-              <p class="cory-overline">{num('outcomes')} · {measured ? 'Outcomes' : 'Results'}</p>
-              <h2 id="outcomes-title" class="project-h2">{measured ? 'Outcomes and impact' : 'What shipped, and who uses it'}</h2>
+              <p class="cory-overline">{num('outcomes')} · Outcomes</p>
+              <h2 id="outcomes-title" class="project-h2">{measured ? 'Outcomes and impact' : 'What was delivered'}</h2>
               {!measured && paras(d.outcomes.summary).map(p => <p>{p}</p>)}
               {verified.length > 0 && <ul class="case-metrics">{verified.map(m => <li><bdi class="cory-metric">{m.value}</bdi><span>{m.label}</span>{m.source && <small>{keepDates(m.source)}</small>}</li>)}</ul>}
               {measured && paras(d.outcomes.summary).map(p => <p>{p}</p>)}

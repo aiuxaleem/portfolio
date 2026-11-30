@@ -46,7 +46,7 @@ const nouns = total === 1 ? noun : `${noun}s`;
   {statusChips.length > 0 && (
     <div role="group" aria-labelledby={`${id}-status`} class="project-filter-group">
       <span id={`${id}-status`} class="project-filter-label">{optionsLabel}</span>
-      {statusChips.map(c => <button type="button" class="ui-chip" aria-pressed="false" data-filter-status={c.value}>{c.label}{c.n !== undefined && <Fragment><span class="cory-visually-hidden">, </span><span class="chip-n">{c.n}</span></Fragment>}</button>)}
+      {statusChips.map(c => <button type="button" class="ui-chip" aria-pressed="false" data-filter-status={c.value} data-filter-label={c.label}>{c.label}{c.n !== undefined && <Fragment><span class="cory-visually-hidden">, </span><span class="chip-n">{c.n}</span></Fragment>}</button>)}
     </div>
   )}
   <div class="project-filter-group">
@@ -56,6 +56,6 @@ const nouns = total === 1 ? noun : `${noun}s`;
 </div>
 <div class="project-empty" data-project-empty hidden={!showEmpty}>
   <p class="project-empty-title">No {noun}s match these filters.</p>
-  <p class="project-empty-body">Try removing a filter, or clear them all to see every {noun}.</p>
+  <p class="project-empty-body" data-empty-body>Try removing a filter, or clear them all to see every {noun}.</p>
   <div><Button variant="secondary" data-clear-filters>Clear filters</Button></div>
 </div>

@@ -41,6 +41,8 @@ a.ui-chip[aria-current="page"] { background: var(--action-ink); box-shadow: inse
    it appears only while there is more to the right and thins as the reader scrolls there. Nothing is hidden by it: the line
    under it is the one the reader is about to scroll to. Browsers without scroll-driven animations show the block as before. */
 .post-code-box { position: relative; min-inline-size: 0; }
+.post-code-copy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block-start: var(--space-2); } /* the Copy button under its code, never over it (L-101) */
+.post-code-copied { font-size: var(--text-body-sm); color: var(--text-muted); }
 @supports (animation-timeline: scroll()) {
   .post-code-box { timeline-scope: --code-scroll; }
   .post-code-box > .post-code { scroll-timeline: --code-scroll inline; }
@@ -87,6 +89,7 @@ a.ui-chip[aria-current="page"] { background: var(--action-ink); box-shadow: inse
 .embed-video[data-state="loading"] .embed-status, .embed-video[data-state="failed"] .embed-failed { display: grid; }
 .embed-video:not([data-state="facade"]) .embed-play, .embed-video[data-state="failed"] iframe { display: none; }
 .embed-video[data-state="loading"] iframe { visibility: hidden; }
+.embed-linkedin[data-state="loading"] iframe { visibility: hidden; } /* the skeleton shows until the post has loaded, not the browser's error page when LinkedIn is blocked (judge, L-101) */
 /* Loading (the design system's refreshing pattern, L-84): the poster stays, dimmed, and the status sits on it as a pill, as the
    image preview's does, instead of a solid cover that hid the video's picture. */
 .embed-video[data-state="loading"] .embed-poster { opacity: 0.6; }
@@ -99,6 +102,7 @@ a.ui-chip[aria-current="page"] { background: var(--action-ink); box-shadow: inse
 .embed-card-link { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); font-size: var(--text-body-sm); font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none; }
 .embed-linkedin .embed-status { font-size: var(--text-body-sm); font-weight: var(--weight-semibold); color: var(--text-muted); }
 .embed-linkedin .embed-status:empty { display: none; }
+.embed-linkedin[data-state="failed"] .embed-status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the failure is said, not shown twice: the card shows it (L-101) */
 .embed-card-failed { display: none; gap: var(--space-2); align-items: flex-start; font-size: var(--text-body-sm); line-height: var(--leading-relaxed); color: var(--text-body); }
 .embed-card-failed svg { flex-shrink: 0; margin-block-start: 2px; color: var(--text-danger); }
 .embed-linkedin[data-state="failed"] .embed-card-failed { display: flex; }

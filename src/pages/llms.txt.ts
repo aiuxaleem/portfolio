@@ -3,7 +3,7 @@
    form an agent can read in one request). The llms.txt convention: an H1 with the site's name, a short blockquote, then
    sections of links with a one-line description each. Drafts and fixtures never appear. Static, like the feeds. */
 import type { APIRoute } from 'astro';
-import { site } from '../content/site';
+import { site, availabilityLine } from '../content/site';
 import { profile } from '../content/profile';
 import { listedPosts, postUrl } from '../lib/posts';
 import { listedCaseStudies } from '../lib/case-studies';
@@ -23,7 +23,10 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     `${profile.summary.join(' ')}`,
     '',
-    `Contact: ${site.email}. Based in ${site.location}. ${site.availability.label}.`,
+    `Open to: ${site.hero.roles || site.hero.openTo}. ${availabilityLine}.`,
+    `Contact: ${site.email}. Book a call: ${site.calendarUrl}. Based in ${site.location}, on GCC hours.`,
+    '',
+    `The full text of About, Services, Now, the certifications, every case study, every project and every blog post, in one Markdown file: ${url('/llms-full.txt')}`,
     '',
     '## Start here',
     '',
@@ -63,9 +66,10 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '## Optional',
     '',
     line('Arabic Home', '/ar', 'the Home page in Arabic'),
+    line('Colaberry Design System, in Arabic', '/ar/case-studies/colaberry-design-system', 'the case study in Arabic'),
     line('Website for hiring managers', '/job', 'the same work, arranged for a hiring decision'),
     line('Website for clients', '/clients', 'the same work, arranged for a project'),
     '',
   ].join('\n');
-  return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  return new Response(text.replace(/\u2060/g, ''), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

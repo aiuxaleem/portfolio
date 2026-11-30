@@ -6,8 +6,8 @@ import BaseLayout from './base-layout.astro';
 import SiteHeader from '../components/layout/site-header.astro';
 import SiteFooter from '../components/layout/site-footer.astro';
 import { rewriteLinks } from '../lib/routes';
-import { tuneSnapshot, bentoTools } from '../lib/snapshot-tune';
-import { site, parity } from '../content/site';
+import { tuneSnapshot, bentoTools, markEnglishLinks } from '../lib/snapshot-tune';
+import { site, parity, availabilityLine } from '../content/site';
 import { chrome } from '../i18n/chrome';
 import { pipelineImages } from '../lib/snapshot-images';
 
@@ -17,9 +17,10 @@ const { snapshot: s, altLangHref } = Astro.props;
 const hideCta = Astro.props.hideCta ?? !s.footer.includes('data-cta-row');
 /* The availability line comes from site settings. The legacy English text is swapped for it; Arabic keeps its legacy text until a translation is supplied. */
 const LEGACY_AVAILABILITY = 'Open to Lead and Principal design or product roles · KSA, UAE, remote';
-const main = parity ? s.main : s.main.split(LEGACY_AVAILABILITY).join(site.availability.label);
+const main = parity ? s.main : s.main.split(LEGACY_AVAILABILITY).join(availabilityLine);
 const tuned = parity ? rewriteLinks(main) : tuneSnapshot(rewriteLinks(main), Astro.props.lazyImages, (s.lang === 'ar' ? chrome.ar : chrome.en).newTab, (s.lang === 'ar' ? chrome.ar : chrome.en).subject);
-const rewritten = Astro.props.rewrite ? Astro.props.rewrite(tuned) : tuned;
+const rewritten0 = Astro.props.rewrite ? Astro.props.rewrite(tuned) : tuned;
+const rewritten = !parity && s.lang === 'ar' ? markEnglishLinks(rewritten0) : rewritten0;
 /* Case pictures and the portrait come through the build pipeline where src/assets/ holds the file (src/lib/snapshot-images.ts). */
 const html = parity ? rewritten : bentoTools(await pipelineImages(rewritten));
 const at = Astro.props.slotBefore ? html.indexOf(Astro.props.slotBefore) : -1;

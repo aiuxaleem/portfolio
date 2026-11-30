@@ -65,7 +65,7 @@ export default config({
         name: fields.text({ label: 'Full name' }),
         positioning: fields.text({ label: 'Positioning line', multiline: true }),
         location: fields.text({ label: 'Location' }),
-        availability: fields.object({ open: fields.checkbox({ label: 'Open to roles' }), label: fields.text({ label: 'Availability line' }) }, { label: 'Availability' }),
+        availability: fields.object({ open: fields.checkbox({ label: 'Open to roles' }), label: fields.text({ label: 'Availability line' }), notice: fields.text({ label: 'Notice period' }) }, { label: 'Availability' }),
         email: fields.text({ label: 'Email' }),
         calendarUrl: fields.url({ label: 'Calendar link' }),
         resume: fields.object({ path: fields.text({ label: 'Resume PDF path', description: 'A file in public/, for example /resume.pdf' }), fallbackUrl: fields.url({ label: 'Fallback link while the PDF is missing' }) }, { label: 'Resume' }),
@@ -92,7 +92,7 @@ export default config({
         education: fields.array(fields.object({ school: fields.text({ label: 'School' }), qualification: fields.text({ label: 'Qualification' }), verify: fields.text({ label: 'Note to self', multiline: true }) }), { label: 'Education', itemLabel: p => p.fields.school.value }),
         now: fields.object({
           updated: fields.text({ label: 'Last updated (YYYY-MM)' }),
-          building: fields.array(fields.object({ title: fields.text({ label: 'Title' }), status: fields.text({ label: 'Status', description: 'For example In production, Ongoing, Shipped' }), body: fields.text({ label: 'Text', multiline: true }) }), { label: 'Building', itemLabel: p => p.fields.title.value }),
+          building: fields.array(fields.object({ title: fields.text({ label: 'Title' }), status: fields.text({ label: 'Status', description: 'For example In production, Ongoing, Shipped' }), body: fields.text({ label: 'Text', multiline: true }), href: fields.text({ label: 'Page of this work', description: 'Optional. For example /work/aixcelerator-landing' }) }), { label: 'Building', itemLabel: p => p.fields.title.value }),
           verify: fields.text({ label: 'Note to self', multiline: true }),
         }, { label: 'Now page' }),
         contactForm: fields.object({ formspreeId: fields.text({ label: 'Formspree form id', description: 'The part after formspree.io/f/. The contact form is hidden until this is set.' }), verify: fields.text({ label: 'Note to self', multiline: true }) }, { label: 'Contact form' }),

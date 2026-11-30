@@ -76,6 +76,13 @@ if (target === 'dist') {
   if (!run('node scripts/quality/check-landing-field.mjs')) fail('landing-field-contrast', '-', '-', 'see the list above');
 }
 
+// 2f. Every link and file a page points to on its own site resolves to a built file, the audience sites by their hosts' rules
+//     (29 November 2026, L-99: the usability test found two proof links on the client page ending on a 404).
+if (target === 'dist') {
+  console.log('\n[3f] links and files');
+  if (!run('node scripts/quality/check-links.mjs')) fail('links', '-', '-', 'see the list above');
+}
+
 // 3. Browser checks on every route x viewport x theme
 console.log(`\n[4/6] browser checks against ${target}/`);
 const server = await serve(target === 'legacy' ? 'legacy' : 'dist', PORT);

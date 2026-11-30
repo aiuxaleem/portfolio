@@ -29,6 +29,8 @@ const REQUIRED = {
   CreativeWork: ['name', 'description', 'author', 'url'],
   VideoObject: ['name', 'description', 'thumbnailUrl', 'uploadDate'],  // Google: all four required
   BreadcrumbList: ['itemListElement'],
+  ProfilePage: ['url', 'mainEntity'],                                  // /about (L-105): the page about the Person
+  CollectionPage: ['name', 'url', 'mainEntity'],                        // the list pages (L-105): mainEntity is an ItemList of the entries shown
 };
 const ld = { byType: {}, objects: [] };
 
@@ -64,6 +66,17 @@ for (const f of html) {
       if (t === 'Person') for (const host of ['linkedin.com', 'be.net', 'youtube.com']) if (!(o.sameAs || []).some(u => u.includes(host))) fail(r, 'json-ld', `Person: sameAs has no ${host} link`);
       if (t === 'BlogPosting') { if ((o.headline || '').length > 110) fail(r, 'json-ld', 'BlogPosting: headline over 110 characters'); if (!o.datePublished) warn(r, 'json-ld', 'BlogPosting: no datePublished (the entry has no date)'); if (!o.author?.name) fail(r, 'json-ld', 'BlogPosting: author.name missing'); }
       if (t === 'VideoObject' && Number.isNaN(Date.parse(o.uploadDate))) fail(r, 'json-ld', 'VideoObject: uploadDate is not a date');
+      if (t === 'ProfilePage' && !o.mainEntity?.['@id']) fail(r, 'json-ld', 'ProfilePage: mainEntity does not name the Person by @id');
+      if (t === 'CollectionPage') {
+        const list = o.mainEntity || {}, items = list.itemListElement || [];
+        if (list['@type'] !== 'ItemList') fail(r, 'json-ld', 'CollectionPage: mainEntity is not an ItemList');
+        if (list.numberOfItems !== items.length) fail(r, 'json-ld', `CollectionPage: numberOfItems ${list.numberOfItems}, ${items.length} items listed`);
+        items.forEach((it, i) => {
+          if (it.position !== i + 1) fail(r, 'json-ld', `CollectionPage: item ${i + 1} has position ${it.position}`);
+          if (!it.name) fail(r, 'json-ld', `CollectionPage: item ${i + 1} has no name`);
+          if (!/^https:\/\//.test(it.url || '')) fail(r, 'json-ld', `CollectionPage: item ${i + 1} url is not an absolute https URL`);
+        });
+      }
       for (const k of ['url', 'image', 'mainEntityOfPage', 'contentUrl', 'embedUrl']) if (typeof o[k] === 'string' && !/^https:\/\//.test(o[k])) fail(r, 'json-ld', `${t}: ${k} is not an absolute https URL`);
     }
   }
@@ -82,7 +95,7 @@ const SUB_ORIGINS = { job: 'https://job.aiuxaleem.com', clients: 'https://client
 for (const p of pages.filter(p => !p.noindex && siteOfRoute(p.route) !== 'main')) { const k = siteOfRoute(p.route); const want = SUB_ORIGINS[k] + (p.route.slice(k.length + 1) || '/'); if (p.canonical !== want) fail(p.route, 'canonical', `should be ${want}, is ${p.canonical}`); }
 
 // Expected structured data per template
-const expect = [[/^\/$/, ['Person', 'WebSite']], [/^\/about$/, ['Person']], [/^\/blog\/(?!page\/|tag\/)[^/]+$/, ['BlogPosting']], [/^\/case-studies\/[^/]+$/, ['CreativeWork']]];
+const expect = [[/^\/$/, ['Person', 'WebSite']], [/^\/about$/, ['Person', 'ProfilePage']], [/^\/(work|case-studies)$/, ['CollectionPage']], [/^\/blog\/(?!page\/|tag\/)[^/]+$/, ['BlogPosting']], [/^\/case-studies\/[^/]+$/, ['CreativeWork']]];
 for (const p of pages) for (const [re, types] of expect) if (re.test(p.route)) for (const t of types) if (!p.jsonLd.includes(t)) fail(p.route, 'json-ld', `expected ${t}`);
 
 // Sitemap, robots, feeds

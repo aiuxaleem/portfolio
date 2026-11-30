@@ -385,9 +385,9 @@ export const siteSchema = z.object({
   name: z.string(),
   positioning: z.string(),
   location: z.string(),
-  availability: z.object({ open: z.boolean(), label: z.string() }),
+  availability: z.object({ open: z.boolean(), label: z.string(), notice: z.string().optional() /* the notice period, owner 29 November 2026 (L-100) */ }),
   /* Two of the four facts under the Home hero's buttons (the other two come from the profile and the location). */
-  hero: z.object({ openTo: z.string().max(60), focus: z.string().max(60) }),
+  hero: z.object({ openTo: z.string().max(60), roles: z.string().max(160).optional() /* the full target-role line (owner, 30 Nov 2026) */, focus: z.string().max(60) }),
   email: z.string().email(),
   calendarUrl: z.string().url(),
   resume: z.object({ path: z.string(), fallbackUrl: z.string().url().optional() }),
@@ -407,6 +407,6 @@ export const profileSchema = z.object({
   aiWorkflow: z.array(item),
   tools: z.array(z.string()),
   education: z.array(z.object({ school: z.string(), qualification: z.string(), verify: z.string() })),
-  now: z.object({ updated: month, building: z.array(item.extend({ status: z.string() })), verify: z.string() }),
+  now: z.object({ updated: month, building: z.array(item.extend({ status: z.string(), href: z.string().optional() /* the page of the work, when it has one (IA judge, round 5, L-106) */ })), verify: z.string() }),
   contactForm: z.object({ formspreeId: z.string().regex(/^[a-z0-9]*$/i, 'Only the id, not the whole address'), verify: z.string() }),
 });

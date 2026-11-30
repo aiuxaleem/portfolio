@@ -2,14 +2,14 @@
 title: One kit, five brands
 index: "10"
 category: Design systems · Accessibility
-lead: Five public brands now render through one shared component library, with each brand's look stored as token data and its contrast measured live in light and dark.
+lead: I turned a brief for five brands into one shared component library. Each brand's look is token data, and all 80 contrast pairs, measured live in light and dark, pass WCAG 2.1 AA.
 cover:
   src: ../../assets/cases/case-study-10.png
   alt: The five-brand family lineup above the same sign-in screen rendered in three brands, with a card showing 80 contrast pairs measured, a lowest ratio of 4.5:1, and 8 systems in 2 modes.
 role: Design system lead, from brief to handoff
-company: Colaberry Inc
+company: Colaberry
 timeline: Aug to Sep 2026
-team: Me, my manager who wrote the brief, and the developers and AI tools that consume the system
+team: Me, my manager who wrote the brief, and the developers and AI tools that build from the system
 platform: Web and email, light and dark mode
 stack:
   - GitHub
@@ -20,11 +20,11 @@ tldr:
   - Turned a brief for five brand token sets into one shared component library that renders all five.
   - "Built 8 complete design systems: one each for the two Colaberry brands, and two options each for the three independent brands."
   - Derived 11 colour roles per system from the brand accent by rule, in light and dark.
-  - Measured 80 contrast pairs live from the token data. All pass WCAG AA, and the lowest is 4.5:1.
+  - Measured 80 contrast pairs live from the token data. All pass WCAG 2.1 AA, and the lowest is 4.5:1. The brief set 2.1; its contrast thresholds are the same in WCAG 2.2.
   - Packaged everything behind a registry with permanent system IDs, plus drop-in CSS, email skeletons and logo packs.
 context:
   problem: The company runs five public brands, from a parent platform to a nonprofit. Each needed its own look, but five separate component libraries would multiply every fix by five. The brief asked for one shared library with each brand stored as data, accessible in both modes, and with only the two Colaberry brands looking related.
-  business: "My manager's brief, dated 21 Aug 2026, set the rules: an 11-⁠role token set, light and dark, WCAG 2.1 AA on five named pairs and open-licence typefaces. I owned the system end to end, from reading the shipping repository to the handoff package that developers and AI tools consume."
+  business: "My manager's brief, dated 21 Aug 2026, set the rules: an 11-⁠role token set, light and dark, WCAG 2.1 AA on five named pairs and open-licence typefaces. I owned the system end to end, from reading the shipping repository to the handoff package that developers and AI tools build from."
   constraints:
     - Light and dark mode for every brand.
     - "WCAG 2.1 AA on five named pairs in both modes: text pairs at 4.5:1, accent on background at 3:1."
@@ -52,10 +52,14 @@ process:
       body: The specimen computes the five AA pairs from the token data for all eight systems in both modes, so any later edit re-audits itself. The measured ratios ship inside each brand's payload.
     - title: One kit, eight skins, packaged
       body: A small set of component classes reads only semantic variables, so swapping one stylesheet re-skins identical markup. A ten-view specimen proves it. Email skeletons, logo packs and a registry that maps every system ID to its files complete the handoff.
+  images:
+    - src: ../../assets/cases/multi-brand-family.jpg
+      alt: "Family check: the same card, button and input shown side by side in five brands"
+      caption: "Five brands, one component library: only the tokens change"
 ai:
   summary: The system is written for AI tools as well as people. Each brand ships a prompt block and a brand guide that tell a coding assistant which tokens and rules to build with.
   trust:
-    - Contrast is guaranteed by the tokens, so generated UI inherits AA without anyone checking each screen.
+    - Contrast on the five named pairs is guaranteed by the tokens, so generated UI inherits it without anyone checking each screen.
     - Every file carries the same system ID, so a tool can always tell which brand it is building.
   guardrails:
     - Use semantic tokens only, never raw hex values.
@@ -64,6 +68,8 @@ ai:
     - Respect reduced motion.
   evaluation: Contrast recomputed live from the token data for every system in both modes.
 decisions:
+  - decision: "Motion is a token, like colour."
+    tradeoff: "Each brand moves in character: Enterprise stays composed, Training springs a little, Career Pathways Network never startles. It costs one more thing to define per brand, and it keeps motion out of hand-written component code."
   - decision: Build the Colaberry baseline from the live repository, not a reconstruction.
     tradeoff: A slower start, and the shipping accent had to be adjusted to pass AA. In return the systems match what is already in production.
   - decision: Offer two full systems for each independent brand instead of one guess.

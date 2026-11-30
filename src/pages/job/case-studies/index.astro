@@ -6,13 +6,13 @@ import SiteHero from '../../../components/sites/site-hero.astro';
 import HeroStack from '../../../components/sites/hero-stack.astro';
 import { moreCases } from '../../../lib/site-stacks';
 import CaseGrid from '../../../components/sites/case-grid.astro';
-import { site, resumeExternal } from '../../../content/site';
+import { site } from '../../../content/site';
 import { chrome } from '../../../i18n/chrome';
 const c = chrome.en;
 const stack = await moreCases();
 ---
 <PageLayout title="Case studies · Aleem, for hiring managers" description="Case studies by Mohammad Abdul Aleem, Lead AI Product Designer: the problem, the constraints, the decisions with their trade-offs and what shipped." page="case-studies" bg="grid" mainStyle="outline: none; overflow: clip;">
-  <SiteHero id="job-cases" overline="The work" title="Case studies, with the decisions behind them." accent="decisions" lead="Each one gives the problem, the constraints, the decisions with their trade-offs, and what shipped: the way I work, applied to a different problem each time." primary={{ label: c.call, href: site.calendarUrl, newTab: true }} secondary={{ label: resumeExternal ? 'View resume' : 'Download resume', href: site.resumeUrl, newTab: resumeExternal }}>
+  <SiteHero id="job-cases" overline="The work" title="Case studies, with the decisions behind them." accent="decisions" lead="Each one gives the problem, the constraints, the decisions with their trade-offs, and what shipped: the way I work, applied to a different problem each time." primary={{ label: c.call, href: site.calendarUrl, newTab: true }} secondary={{ label: 'View resume', href: site.resumeUrl }}>
     <HeroStack slot="art" id="cases-stack" label="Case studies" noun="case study" cards={stack} />
   </SiteHero>
   <CaseGrid />

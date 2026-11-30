@@ -95,7 +95,21 @@ const postDates = (() => {
   }
   return out;
 })();
-const withDates = item => { const d = postDates[new URL(item.url).pathname.replace(/\/$/, '')]; return d ? { ...item, lastmod: new Date(`${d}T00:00:00Z`).toISOString() } : item; };
+/* The pages that exist in English and Arabic name each other in the sitemap too, as their hreflang links do (task 7 of the owner's
+   programme, 29 November 2026, L-105). The same list as BILINGUAL in src/lib/seo.ts. */
+const BILINGUAL = ['/', '/case-studies/colaberry-design-system'];
+const alternates = path => {
+  const en = path.replace(/^\/ar(?=\/|$)/, '').replace(/\/$/, '') || '/';
+  if (!BILINGUAL.includes(en)) return undefined;
+  const at = p => new URL(p, siteUrl).href;
+  return [{ lang: 'en', url: at(en) }, { lang: 'ar', url: at(en === '/' ? '/ar' : `/ar${en}`) }, { lang: 'x-default', url: at(en) }];
+};
+const withDates = item => {
+  const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
+  const d = postDates[path];
+  const links = alternates(path);
+  return { ...item, ...(d ? { lastmod: new Date(`${d}T00:00:00Z`).toISOString() } : {}), ...(links ? { links } : {}) };
+};
 /* Marks each link that is the only content of its paragraph (whitespace aside) with data-lone-link. */
 const markLoneLinks = () => tree => {
   const walk = node => {

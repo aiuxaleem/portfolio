@@ -11,7 +11,7 @@ The output is one post that works in two places: his portfolio admin (Markdown b
 
 ## Step 1: Ground it in real facts
 
-1. Read his project memory before drafting: topics/linkedin-profile.md, profile.md, areas/career-search.md and areas/personal-brand.md. Use his real roles, projects and numbers. Use "13+ years" for experience.
+1. Read his project memory before drafting: topics/linkedin-profile.md, profile.md, areas/career-search.md and areas/personal-brand.md. Use his real roles, projects and numbers. Use "12+ years" for experience.
 2. Gather the material from the conversation: what he built, the order it happened, the tools, what went wrong, what fixed it.
 3. Never invent facts, numbers, quotes, tools, features or outcomes. If something is unclear (for example, which backend he used, or whether a feature shipped), write it cautiously and list it under "Check before publishing" in the reply. If a section needs a figure he has not given, ask or leave the figure out.
 

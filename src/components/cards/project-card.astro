@@ -25,6 +25,6 @@ const pic = cardPicture(d.cover, d.gallery);
     <Heading class="project-card-title"><a class="project-card-link" href={`/work/${project.id}`}>{d.title}</a></Heading>
     <p class="project-card-summary">{d.summary}</p>
     {d.tags.length > 0 && <ul class="project-card-tags" aria-label="Tags">{d.tags.map(t => <li><span class="ui-badge">{t}</span></li>)}</ul>}
-    <span class="project-card-cta" aria-hidden="true">View project <svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+    <span class="project-card-cta" aria-hidden="true">See the project <svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
   </div>
 </article>

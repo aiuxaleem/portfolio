@@ -4,8 +4,9 @@
    Services snapshot with a new first screen; the offer is now read from that snapshot as data (lib/services-content.ts), so
    /services and this page still say the same thing. In order: the hero over the live field with the index of the three
    services, the idea (what a model produces, made something a person can check), the three services with their fit, what
-   you get and the proof, the numbers, the case studies, the four moves of the process, the questions before you write, the
-   way across to the website for hiring managers, then the call. */
+   you get and the proof, the numbers, the case studies, the four moves of the process, the questions before you write, then the call. The website for hiring managers is
+   named once, in the questions, besides the bar of websites at the top: a founder read three invitations to it as "he wants
+   a full-time job" (usability test, 29 November 2026, L-99). */
 import PageLayout from '../../layouts/page-layout.astro';
 import LandingHero from '../../components/landing/landing-hero.astro';
 import LandingStatement from '../../components/landing/landing-statement.astro';
@@ -19,8 +20,6 @@ import LandingSteps from '../../components/landing/landing-steps.astro';
 import LandingFaq from '../../components/landing/landing-faq.astro';
 import Button from '../../components/ui/button.astro';
 import ContactBlock from '../../components/profile/contact-block.astro';
-import DoorSwitch from '../../components/sites/door-switch.astro';
-import { SUB_SITES } from '../../lib/sites';
 import { site } from '../../content/site';
 import { profile } from '../../content/profile';
 import { listedCaseStudies } from '../../lib/case-studies';
@@ -28,7 +27,7 @@ import { offers, steps, processTitle, processLead, faq, unsure } from '../../lib
 import { landingFigures, twoUsers } from '../../lib/landing';
 
 /* The questions as on /services, with the first answer pointing a hiring company to its own website (as before). */
-const questions = faq.map(f => f.q === 'Full-time role or project work?' ? { ...f, a: 'Both. Companies hiring a Lead or Principal product designer in KSA or the UAE have a website of their own, for hiring managers. Teams with a product problem can bring me in for a scoped project, with me doing the work.' } : f);
+const questions = faq.map(f => f.q === 'Full-time role or project work?' ? { ...f, a: 'Both. For companies hiring a Lead or Principal product designer in KSA or the UAE, there is a separate website for hiring managers. Teams with a product problem can bring me in for a scoped project, and I do the work myself.' } : f);
 /* The proof: the featured case studies first, then the newest others, four in all. */
 const listed = (await listedCaseStudies()).filter(x => !x.data.fixture);
 const featured = listed.filter(x => x.data.featured);
@@ -36,10 +35,9 @@ const cases = [...featured, ...listed.filter(x => !featured.includes(x))].slice(
 const call = { label: 'Book a 15-⁠min call', href: site.calendarUrl, newTab: true };
 ---
 <PageLayout title="Services for product teams · Aleem, for clients" description="AI product design, design system builds and UX audits for product teams in the GCC and beyond: what you get, how it runs, and the proof." page="clients" hideCta bg="grid" mainStyle="outline: none; overflow: clip;">
-  <LandingHero id="services" overline="For clients" status="What I offer" title="Three things I can do for your team." accent="your team." lead={`I'm ${site.name}, a ${profile.headline} with 13+ years in enterprise UX and AI products. For teams with a product problem: what I do on a project, what you get, and the work that proves it.`} primary={call} secondary={{ label: 'How I work', href: '#process' }}>
+  <LandingHero id="services" overline="For clients" status="What I offer" title="Three things I can do for your team." accent="your team." lead={`I'm ${site.name}, a ${profile.headline} with 12+ years in enterprise UX and AI products. For teams with a product problem: what I do on a project, what you get, and the work that proves it.`} primary={call} secondary={{ label: 'How I work', href: '#process' }}>
     <nav slot="aside" class="services-index" aria-label="The three services">
       <ol role="list">{offers.map((o, i) => <li><a href={`#${o.id}`}><bdi aria-hidden="true">{String(i + 1).padStart(2, '0')}</bdi><span>{o.title}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a></li>)}</ol>
-      <p class="services-across"><a data-link href={SUB_SITES.job.live}>Hiring instead? Open the website for hiring managers</a></p>
     </nav>
   </LandingHero>
 
@@ -58,7 +56,7 @@ const call = { label: 'Book a 15-⁠min call', href: site.calendarUrl, newTab: t
     </div>
   </LandingSection>
 
-  <LandingSection id="services-numbers" art="measured" index="02" overline="Proof" title="What the work measured" lead="Each figure is from a case study, where the method and the before and after are shown." surface="card">
+  <LandingSection id="services-numbers" art="measured" index="02" overline="Proof" title="What the work measured" lead="Figures from the case studies, where the method and the before and after are shown, and my years in design." surface="card">
     <LandingFigures figures={landingFigures} />
   </LandingSection>
 
@@ -77,8 +75,6 @@ const call = { label: 'Book a 15-⁠min call', href: site.calendarUrl, newTab: t
     <LandingFaq items={questions} />
   </LandingSection>
 
-  <DoorSwitch to="hiring" id="services-switch" />
-
   <ContactBlock id="contact" overline="Next step" title="Tell me what you're building" lead={"A 15-⁠minute call is enough. I reply within 48 hours."} topic="project" />
 </PageLayout>
 
@@ -94,8 +90,6 @@ const call = { label: 'Book a 15-⁠min call', href: site.calendarUrl, newTab: t
   .services-index svg { color: var(--text-muted); transition: translate var(--duration-spring-soft) var(--ease-spring-soft), color var(--duration-base) var(--ease-out); }
   .services-index li a:focus-visible svg { translate: 0 3px; color: var(--text-link); }
   @media (hover: hover) { .services-index li a:hover svg { translate: 0 3px; color: var(--text-link); } .services-index li a:hover span { color: var(--text-link); } }
-  .services-across { margin: 0; font-size: var(--text-body-sm); }
-  .services-across a { display: inline-flex; align-items: center; min-block-size: var(--tap-target); color: var(--text-link); font-weight: var(--weight-semibold); }
   .services-unsure { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-6) var(--space-8); border-radius: var(--radius-xl); background: var(--surface-glass-strong); border: 1px solid var(--border-default); }
   .services-unsure > div:first-child { flex: 1 1 22rem; min-inline-size: 0; display: grid; gap: var(--space-1); }
   .services-unsure-title { margin: 0; font-weight: var(--weight-bold); color: var(--text-strong); }

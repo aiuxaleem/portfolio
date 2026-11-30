@@ -7,7 +7,7 @@
 import Button from '../ui/button.astro';
 import EmailCopy from '../layout/email-copy.astro';
 import ContactForm from '../forms/contact-form.astro';
-import { site } from '../../content/site';
+import { site, availabilityLine } from '../../content/site';
 import { formEndpoint } from '../../content/profile';
 import { chrome } from '../../i18n/chrome';
 import { SUB_SITES } from '../../lib/sites';
@@ -29,8 +29,11 @@ const Heading = `h${level}` as any;
 const endpoint = formEndpoint || (process.env.QUALITY_BUILD === '1' ? 'https://formspree.io/f/fixture' : undefined);
 const steps = [
   { title: 'Write or book', body: 'Send a message here, email me, or book a 15-\u2060minute call at a time that suits you.' },
-  { title: 'I reply within 48 hours', body: 'To the address you gave, on GCC working hours.' },
+  { title: 'I reply within 48 hours', body: 'To the address you gave, during GCC working hours.' },
   { title: 'A short first call', body: `Fifteen minutes to see whether ${topic === 'project' ? 'the project' : topic === 'role' ? 'the role' : 'the role or the project'} fits, before anyone commits more time.` }, /* by audience (L-95) */
+  /* How scope and price are agreed, for a client (the owner's words, 29 November 2026, L-99: the usability test's founder found
+     nothing on it). */
+  ...(topic === 'project' ? [{ title: 'A written scope and a fixed quote', body: 'After the first call, I send a written scope and a fixed quote for that scope.' }] : []),
 ];
 const elsewhere = [
   { label: 'LinkedIn', href: site.socials.linkedin },
@@ -58,7 +61,7 @@ const elsewhere = [
       </div>
       <dl class="facts">
         <div><dt>Based in</dt><dd>{site.location}</dd></div>
-        {topic !== 'project' && <div><dt>Availability</dt><dd>{site.availability.label}</dd></div>} {/* relocation is about a role, not a client's project (L-95) */}
+        {topic !== 'project' && <div><dt>Availability</dt><dd>{availabilityLine}</dd></div>} {/* relocation is about a role, not a client's project (L-95) */}
         {elsewhere.length > 0 && <div><dt>Elsewhere</dt><dd class="contact-block-links">{elsewhere.map(l => <a data-link href={l.href} target="_blank" rel="noopener">{l.label}<span class="cory-visually-hidden"> (opens in a new tab)</span></a>)}</dd></div>}
       </dl>
     </div>

@@ -359,8 +359,6 @@ html:not([data-admin-js]) [data-needs-js] { display: none; }
 .dash-tiles dt > span:not([data-icon-tile]) { min-inline-size: 0; }
 .dash-tiles .dash-tile-note { font-size: var(--text-body-sm); font-weight: var(--weight-regular); line-height: var(--leading-normal); color: var(--text-muted); }
 .dash-published { display: grid; gap: var(--space-2); }
-.dash-published-title { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 0; font-size: var(--text-body-md); font-weight: var(--weight-semibold); line-height: var(--leading-snug); color: var(--text-strong); overflow-wrap: anywhere; }
-.dash-published-title > svg { flex-shrink: 0; color: var(--text-link); }
 .dash-published > .form-note { margin: 0; }
 /* The rows beyond six sit inside the fold, after its control in the source, and above it on screen. */
 .dash-more { display: flex; flex-direction: column-reverse; }
@@ -425,9 +423,6 @@ html:not([data-admin-js]) [data-needs-js] { display: none; }
 .admin-preview { max-inline-size: 14rem; }
 .admin-preview[hidden] { display: none; }
 .admin-preview-fit { max-inline-size: 22rem; display: grid; gap: var(--space-3); }
-.admin-pick { position: relative; cursor: crosshair; }
-.admin-focus-mark { position: absolute; inline-size: 18px; block-size: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--text-link); border: 3px solid var(--surface-card); box-shadow: var(--shadow-md); pointer-events: none; }
-.admin-focus-mark[hidden] { display: none; }
 .admin-shape { display: grid; gap: var(--space-1); margin: 0; }
 .admin-shape figcaption { font-size: var(--text-caption); color: var(--text-subtle); }
 /* In a field the hint (2) and the error (3) come first; then the preview, the pictures link and the Markdown fold. */

@@ -90,7 +90,10 @@ const swatches = ['--action-solid', '--navy-800', '--blue-600', '--cyan-500', '-
     .ds-show-use { grid-area: use; }
   }
   .ds-show-media { border-radius: var(--radius-lg); min-inline-size: 0; }
-  .ds-show-media.project-card-media { aspect-ratio: 16 / 10; }
+  /* One grid cell for the picture: WebKit read the picture's 100% height against the whole frame, not the frame less its
+     24 px top padding, so the picture's foot lay outside the frame and was cut (cross-browser test, 30 November 2026, L-107).
+     In a grid cell the height is the cell's in every engine; Chromium draws it as before. */
+  .ds-show-media.project-card-media { aspect-ratio: 16 / 10; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
   .ds-specimen { display: grid; gap: var(--space-5); align-content: center; padding: var(--space-6); aspect-ratio: 16 / 10; background: var(--surface-sunken); border: 1px solid var(--border-subtle); }
   .ds-swatches { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: var(--space-3); }
   .ds-swatches li { display: grid; gap: var(--space-1); min-inline-size: 0; }

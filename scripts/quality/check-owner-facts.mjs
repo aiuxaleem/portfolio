@@ -20,7 +20,9 @@ for (const f of files) { const rel = path.relative(dir, f).replace(/\\/g, '/'); 
   if (text.includes(profile.headline)) seen.title++;
   for (const raw of text.matchAll(/[\w.+-]+@[\w-]+\.[\w.-]+/g)) { const m = [raw[0].replace(/\.$/, '')]; if (/^(name|test|fixture)@example\.com$/.test(m[0]) || m[0].endsWith('.png') || m[0].endsWith('.webp') || m[0].endsWith('.jpg')) continue; if (m[0] === site.email) seen.email++; else fails.push(`${rel}: an email address other than ${site.email}: ${m[0]}`); }
   for (const m of text.matchAll(/href="([^"]*drive\.google\.com[^"]*)"/g)) { const href = m[1].replace(/&amp;/g, '&'); if (href === site.resume.fallbackUrl) seen.resume++; else fails.push(`${rel}: a resume link other than the one in site settings: ${href.slice(0, 70)}`); }
-  const visible = text.replace(/<[^>]+>/g, ' ');
+  /* A UUID (8-4-4-4-12 hex digits, as in a certificate's verify address printed in /llms-full.txt) is not a phone number:
+     "…b457-4702-951a…" read as one (L-106). Only that exact shape is taken out; any other address, wa.me or tel: links included, is still read. */
+  const visible = text.replace(/<[^>]+>/g, ' ').replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, ' ');
   for (const m of visible.matchAll(PHONE)) { const digits = m[0].replace(/\D/g, ''); if (digits.length >= 10 && digits.length <= 13 && !/^(19|20)\d{2}/.test(digits) && !/^\d{4}\s*-\s*\d{2}/.test(m[0]) && !/U\+|^0{6,}/.test(m[0])) fails.push(`${rel}: looks like a phone number: "${m[0].trim()}"`); } }
 console.log(`${files.length} files in ${path.relative(ROOT, dir)}: title "${profile.headline}" on ${seen.title}; ${site.email} appears ${seen.email} times; resume link appears ${seen.resume} times`);
 if (fails.length) { for (const x of [...new Set(fails)].slice(0, 40)) console.log('  - ' + x); console.log(`FAILED: ${new Set(fails).size} finding(s)`); process.exit(1); }

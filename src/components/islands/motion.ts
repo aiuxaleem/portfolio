@@ -165,7 +165,7 @@ function run(main: El) {
       enter.unobserve(entry.target);
       targets.get(entry.target)?.play(entry.boundingClientRect.bottom < 0);
     }
-  }, { rootMargin: '400% 0px -10% 0px' });
+  }, { rootMargin: '400% 0px 0px 0px' }); /* plays as the block enters, not 10% in: a heading still hidden left an empty band at reading speed (IA judge, L-101) */
   /* Step 1: the block comes within three quarters of a screen below the fold and is hidden while still out of sight.
      A block already on screen (the first view, a jump) is left as it is. */
   const approach = new IntersectionObserver(entries => {

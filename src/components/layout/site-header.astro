@@ -6,9 +6,10 @@ import Button from '../ui/button.astro';
 import Logo from '../ui/logo.astro';
 import IconButton from '../ui/icon-button.astro';
 import SiteSwitch from './site-switch.astro';
-import { site, resumeAttrs, resumeExternal, legacyChrome, parity, currentKey, isGroup, type NavEntry } from '../../content/site';
+import { site, legacyChrome, parity, currentKey, isGroup, type NavEntry } from '../../content/site';
 import { siteOf, subCurrentKey, SUB_SITES } from '../../lib/sites';
 import { chrome, arNav } from '../../i18n/chrome';
+import { languageCounterpart } from '../../lib/seo';
 
 interface Props { lang?: string; langs?: string; altLangHref?: string; /** No "Let's talk" button: the page is Contact itself. */ hideCta?: boolean }
 const { lang = 'en', langs = 'en', altLangHref, hideCta = false } = Astro.props;
@@ -22,9 +23,13 @@ const chevron = '<svg data-chevron width="14" height="14" viewBox="0 0 24 24" fi
 const cta = ar ? { label: c.talk, href: '/ar#contact' } : parity ? legacyChrome.cta : subSite ? subSite.cta : site.cta;
 const current = ar ? (Astro.url.pathname.includes('/case-studies') ? 'work' : 'home') : subSite ? subCurrentKey(Astro.url.pathname) : currentKey(Astro.url.pathname);
 const home = ar ? '/ar' : '/';
-const hasOther = langs.split(' ').includes(ar ? 'en' : 'ar');
-const t = { ...c, langHint: hasOther ? c.langHint : c.langHintFallback, langTip: hasOther ? c.langTip : c.langTipFallback, resume: resumeExternal ? c.resumeView : c.resumeMenu };
-const langHref = altLangHref || (ar ? '/' : '/ar');
+/* The switch keeps the reader's place: the same page in the other language when there is one (heuristic review, 29 November 2026, L-99: the Arabic case study's switch went to the English Home and the English one said 'English only'). */
+const counterpart = languageCounterpart(Astro.url.pathname);
+const hasOther = !!counterpart || langs.split(' ').includes(ar ? 'en' : 'ar');
+const t = { ...c, langHint: hasOther ? c.langHint : c.langHintFallback, langTip: hasOther ? c.langTip : c.langTipFallback, resume: c.resumeView };
+/* The menu adds its own resume link only when its groups hold none (heuristic judge, L-101: Resume and View resume one above the other). */
+const menuHasResume = nav.some(n => (isGroup(n) ? n.children : [n]).some(c => /\/resume$/.test(c.href)));
+const langHref = altLangHref || counterpart || (ar ? '/' : '/ar');
 const linkStyle = 'display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--tap-target); min-inline-size: var(--tap-target); padding-inline: var(--space-2); white-space: nowrap; font-size: var(--text-body-sm); font-weight: var(--weight-medium); color: var(--text-body); text-decoration: none; transition: color var(--duration-base) var(--ease-out);';
 ---
 <a href="#main" class="skip-link" style="position: fixed; inset-block-start: var(--space-4); inset-inline-start: var(--space-4); z-index: var(--z-toast); padding: var(--space-3) var(--space-5); border-radius: var(--radius-pill); background: var(--action-ink); color: var(--surface-card); font-weight: var(--weight-semibold); font-size: var(--text-body-sm); text-decoration: none; transform: translateY(-200%); transition: transform var(--duration-fast) var(--ease-out);">{t.skip}</a>
@@ -37,7 +42,7 @@ const linkStyle = 'display: inline-flex; align-items: center; justify-content: c
       {/* The logo says AIUX in its tile since 20 November 2026 (L-84), so the main site shows it alone; an audience site names its audience. */}
       {subSite && <span class="site-audience" lang="en">{subSite.label}</span>}
     </a>
-    <nav data-hdr-desktop aria-label="Primary">
+    <nav data-hdr-desktop aria-label={ar ? 'التنقل الرئيسي' : 'Primary'}>
       <ul data-nav-list style="display: flex; gap: var(--space-1); align-items: center;">
         {nav.map(n => isGroup(n) ? (
           <li class="nav-group" data-nav-group>
@@ -60,7 +65,7 @@ const linkStyle = 'display: inline-flex; align-items: center; justify-content: c
           <svg data-icon-moon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
           <svg data-icon-sun width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         </IconButton>
-        {!sub && <a href={langHref} hreflang={t.langLabelLang} title={t.langTip} class="header-lang" style="min-inline-size: var(--tap-target); min-block-size: var(--tap-target); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); padding-inline: var(--space-3); border-radius: var(--radius-pill); border: 0px; background: transparent; color: var(--text-link); font-weight: var(--weight-semibold); font-size: var(--text-ui-sm); cursor: pointer; text-decoration: none; transition: background var(--duration-base) var(--ease-out);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span lang={t.langLabelLang}>{t.langLabel}</span><span class="cory-visually-hidden"> ({t.langHint})</span></a>}
+        {!sub && <a href={langHref} hreflang={t.langLabelLang} title={t.langTip} class="header-lang" style="min-inline-size: var(--tap-target); min-block-size: var(--tap-target); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); padding-inline: var(--space-3); border-radius: var(--radius-pill); border: 0px; background: transparent; color: var(--text-link); font-weight: var(--weight-semibold); font-size: var(--text-ui-sm); cursor: pointer; text-decoration: none; transition: background var(--duration-base) var(--ease-out);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span lang={t.langLabelLang}>{t.langLabel}{!hasOther && !ar && ' · الرئيسية'}</span><span class="cory-visually-hidden"> ({t.langHint})</span></a>}
       </div>
       {!hideCta && <span data-hdr-talk><Button variant="secondary" size="md" href={cta.href}>{cta.label}</Button></span>}
       <span data-hdr-mobile><IconButton variant="secondary" label={t.openMenu} data-menu-open aria-expanded="false" aria-controls="site-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></IconButton><a href={sub ? '#site-footer' : '/sitemap'} class="ui-icon-button ui-icon-button-secondary" data-menu-nojs aria-label={t.menu} title={t.menu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a></span>
@@ -73,14 +78,17 @@ const linkStyle = 'display: inline-flex; align-items: center; justify-content: c
     <span style="font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-h4); color: var(--text-strong);">{t.menu}</span>
     <IconButton variant="secondary" label={t.closeMenu} data-menu-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></IconButton>
   </div>
-  <nav aria-label="Primary" class="menu-nav" style="margin-block-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+  <nav aria-label={ar ? 'التنقل الرئيسي' : 'Primary'} class="menu-nav" style="margin-block-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
     {nav.map(n => isGroup(n) ? (
-      <div class="menu-group">
-        <p class="menu-group-label">{n.label}</p>
-        <ul class="menu-group-list">{n.children.map(c => <li><a data-nav-link href={c.href} aria-current={c.key === current ? 'page' : undefined} class="menu-nav-link menu-nav-child">{c.label}</a></li>)}</ul>
-      </div>
+      /* Each group folds, so the whole menu fits a phone's screen (task 2, L-100: 19 entries put About below the fold, behind
+         the pinned settings). Every group starts closed and the one holding this page is marked, not opened: opened, it pushed
+         the other sections behind the pinned settings with no sign the list went on (heuristics judge, round 5, L-106). */
+      <details class="menu-group" data-current={n.children.some(c => c.key === current) || undefined}>
+        <summary class="menu-group-summary"><span id={`menu-group-${n.key}`}>{n.label}{n.children.some(c => c.key === current) && <span class="cory-visually-hidden">{ar ? ' (القسم الحالي)' : ' (this section)'}</span>}</span><Fragment set:html={chevron} /></summary>
+        <ul class="menu-group-list" aria-labelledby={`menu-group-${n.key}`}>{n.children.map(c => <li><a data-nav-link href={c.href} aria-current={c.key === current ? 'page' : undefined} class="menu-nav-link menu-nav-child">{c.label}</a></li>)}</ul>
+      </details>
     ) : <a data-nav-link href={n.href} aria-current={n.key === current ? 'page' : undefined} class="menu-nav-link" style="display: flex; align-items: center; min-block-size: var(--tap-target); padding-block: var(--space-2); font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-decoration: none; inline-size: fit-content;">{n.label}</a>)}
-    {sub !== 'clients' && <a data-link href={site.resumeUrl} {...resumeAttrs} style="display: inline-flex; align-items: center; gap: var(--space-2); inline-size: fit-content; min-block-size: var(--tap-target); margin-block-start: var(--space-4); font-size: var(--text-body-md); font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none;">{t.resume}{resumeExternal && <span class="cory-visually-hidden"> {t.newTab}</span>}</a>}
+    {sub !== 'clients' && !menuHasResume && <a data-link href={site.resumeUrl} style="display: inline-flex; align-items: center; gap: var(--space-2); inline-size: fit-content; min-block-size: var(--tap-target); margin-block-start: var(--space-4); font-size: var(--text-body-md); font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none;">{t.resume}</a>}
   </nav>
   <div class="menu-foot" style="margin-block-start: auto; padding-block-start: var(--space-8); display: grid; gap: var(--space-4);">
     <div role="group" aria-label={t.display} style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);">
@@ -140,12 +148,19 @@ const linkStyle = 'display: inline-flex; align-items: center; justify-content: c
   /* A short fade above the foot says the list goes on under it (mobile review, 16 November 2026, L-74): with the foot in view
      the list was cut mid-word at its edge, with nothing to say that more links were below. */
   @media (min-height: 600px) { .menu-foot::before { content: ""; position: absolute; inset-inline: 0; inset-block-end: 100%; block-size: var(--space-6); background: linear-gradient(to bottom, transparent, var(--surface-page)); pointer-events: none; } }
-  .menu-group { display: grid; gap: var(--space-1); padding-block: var(--space-2); }
-  .menu-group-label { margin: 0; font-size: var(--text-overline); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-subtle); }
+  .menu-group { padding-block: var(--space-1); } /* a details element: block, which every engine lays out the same */
+  .menu-group > .menu-group-list { margin-block: var(--space-1) var(--space-2); }
+  .menu-group-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: var(--tap-target); padding-block: var(--space-2); font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); line-height: var(--leading-snug); color: var(--text-strong); cursor: pointer; list-style: none; }
+  .menu-group-summary::-webkit-details-marker { display: none; }
+  /* The group holding this page carries the current-page underline of the header's links (site.css). */
+  .menu-group[data-current] > .menu-group-summary > span { padding-block-end: var(--space-1); background: var(--gradient-brand) no-repeat left bottom / 100% 2px; }
+  @media (forced-colors: active) { .menu-group[data-current] > .menu-group-summary > span { text-decoration: underline 2px; } }
+  .menu-group-summary [data-chevron] { inline-size: 20px; block-size: 20px; flex-shrink: 0; color: var(--text-muted); }
+  .menu-group[open] > .menu-group-summary [data-chevron] { rotate: 180deg; }
   .menu-group-list { display: grid; gap: var(--space-1); margin: 0; padding: 0 0 0 var(--space-4); list-style: none; border-inline-start: 2px solid var(--border-subtle); }
   /* Every page link in the phone menu is one size, whether it sits in a group or not. */
   .menu-nav > .menu-nav-link { font-size: var(--text-h3) !important; font-weight: var(--weight-bold) !important; letter-spacing: normal !important; }
-  .menu-nav-child { display: flex; align-items: center; min-block-size: var(--tap-target); font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); color: var(--text-strong); text-decoration: none; inline-size: fit-content; }
+  .menu-nav-child { display: flex; align-items: center; min-block-size: var(--tap-target); font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-h4); color: var(--text-strong); /* a step under the group name it belongs to (L-100) */ text-decoration: none; inline-size: fit-content; }
   /* Theme icons: the moon shows in light theme (switch to dark), the sun in dark. In the header's round button both stay in
      one cell and the hidden one is turned away and faded, so motion.css can turn one out and the other in (the design
      system's ThemeToggle, 20 November 2026, L-84); the phone menu's row, where the icon sits beside its words, swaps them. */

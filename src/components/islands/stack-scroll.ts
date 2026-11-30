@@ -18,6 +18,7 @@ if (lists.length && root.dataset.motion === 'on') {
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   const EDGE = 10; /* each later row sticks this much lower, so the edges of the rows beneath show as a deck */
   const GAP = 16;
+  const SHORT = 0.45; /* the tallest row a stacking list may hold, as a share of the room under the header (L-99) */
 
   type Row = { items: HTMLElement[]; natural: number; height: number; top: number; recede: number };
   const state = new Map<HTMLElement, Row[]>();
@@ -52,8 +53,12 @@ if (lists.length && root.dataset.motion === 'on') {
       if (row) { row.items.push(li); row.height = Math.max(row.height, box.height); }
       else rows.push({ items: [li], natural, height: box.height, top: 0, recede: -1 });
     }
-    /* One row has nothing to stack on. */
-    if (rows.length < 2) { state.delete(list); items.forEach(li => li.style.removeProperty('--stack-top')); return; }
+    /* One row has nothing to stack on. And a row is covered from its foot up as soon as it sticks, which is where a reader
+       still is on a card that is tall for the screen: three of five usability testers lost the part they came for (Build with
+       it, the Claude Code steps, a loaded LinkedIn post; 29 November 2026, L-99). So a list stacks only while every row is at
+       most SHORT of the room under the header; a list with a taller row, on this screen, reads as a plain list. */
+    const room = window.innerHeight - (base - GAP);
+    if (rows.length < 2 || rows.some(r => r.height > room * SHORT)) { state.delete(list); items.forEach(li => { li.style.removeProperty('--stack-top'); li.style.removeProperty('--stack-recede'); }); return; }
     const edge = base - GAP; /* the header's foot */
     rows.forEach((r, i) => {
       r.top = Math.round(Math.min(base + Math.min(i, 3) * EDGE, window.innerHeight - r.height - GAP));

@@ -24,7 +24,7 @@ const ICONS = {
 };
 const status = state === 'loading' ? 'Loading the full picture…' : state === 'error' ? 'The full picture could not be loaded. This is the smaller copy.' : '';
 ---
-<Tag class:list={['image-preview', inline && 'image-preview-inline']} data-image-preview={inline ? undefined : ''} aria-labelledby={`${id}-caption`}>
+<Tag class:list={['image-preview', inline && 'image-preview-inline']} data-image-preview={inline ? undefined : ''} aria-labelledby={`${id}-caption`} aria-describedby={`${id}-hint`}>
   <div class="image-preview-frame" data-state={state ?? 'closed'}>
     <div class="image-preview-bar">
       <p id={`${id}-caption`} class="image-preview-caption">{caption}</p>
@@ -36,12 +36,12 @@ const status = state === 'loading' ? 'Loading the full picture…' : state === '
       </div>
       <button type="button" class="ui-icon-button ui-icon-button-secondary" data-close aria-label="Close the preview" title="Close (Esc)" set:html={icon(ICONS.close)} />
     </div>
-    <div class="image-preview-stage" tabindex="0" aria-label="The picture. Zoomed in, scroll or drag to move around it.">
+    <div class="image-preview-stage" role="group" tabindex={state === 'zoomed' ? 0 : -1} aria-label={state === 'zoomed' ? 'The picture, zoomed in. Move around it with the arrow keys, by scrolling or by dragging.' : 'The picture, fitted to the screen.'}>
       {image
         ? <img class="image-preview-image" src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" style={state === 'zoomed' ? 'inline-size: 200%; max-inline-size: none;' : undefined} />
         : <img class="image-preview-image" alt="" decoding="async" />}
       <p class="image-preview-status" role="status">{status}</p>
     </div>
-    <p class="image-preview-hint">Zoom with + and −, 0 fits the screen, Esc closes. Double-click the picture to zoom in there.</p>
+    <p id={`${id}-hint`} class="image-preview-hint">Zoom with + and −, move with the arrow keys, 0 fits the screen, Esc closes. Double-click the picture to zoom in there.</p>
   </div>
 </Tag>

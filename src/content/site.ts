@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import config from './site/config.json';
+import { JOB_LIVE, CLIENTS_LIVE } from '../lib/sites';
+const SITE_LINKS = { job: JOB_LIVE, clients: CLIENTS_LIVE };
 
 export interface NavItem { key: string; label: string; href: string; /** One line under the link in a menu. */ blurb?: string }
 /** A heading in the navigation that is not a page: it opens a menu of its pages. */
@@ -11,20 +13,27 @@ export interface NavGroup { key: string; label: string; children: NavItem[] }
 export type NavEntry = NavItem | NavGroup;
 export const isGroup = (n: NavEntry): n is NavGroup => 'children' in n;
 
-/* The resume link points at the PDF in public/ once that file exists; until then it uses the fallback URL from the config. */
+/* "View resume" everywhere opens the resume page on this site (owner, 29 November 2026, L-99: three usability testers met a
+   Google Drive folder, a second tap and a PDF that disagreed with the site). The page holds the same facts as the site and links
+   the file: the PDF in public/ once that file exists, until then the fallback URL from the config. */
 const resumeFile = path.join(process.cwd(), 'public', config.resume.path);
-const resumeUrl = fs.existsSync(resumeFile) ? config.resume.path : (config.resume.fallbackUrl || config.resume.path);
+const resumeUrl = '/resume';
+/** The resume file, linked from /resume only. */
+export const resumeFileUrl = fs.existsSync(resumeFile) ? config.resume.path : (config.resume.fallbackUrl || config.resume.path);
 
 /** The PDF path when the file exists in public/, otherwise nothing: /resume hides its download button. */
 export const resumePdf = fs.existsSync(resumeFile) ? config.resume.path : undefined;
 
-/** Attributes for a link to the resume: a file on this site downloads; a link to another site opens in a new tab. */
-export const resumeExternal = /^https?:/.test(resumeUrl);
+/** Attributes for a link to the resume file: a file on this site downloads; a link to another site opens in a new tab. */
+export const resumeExternal = /^https?:/.test(resumeFileUrl);
 export const resumeAttrs = resumeExternal ? { target: '_blank', rel: 'noopener' } : { download: true };
 
 /** The profiles elsewhere. Every one but LinkedIn may be missing from the settings (Instagram is added in L-69 while
     the owner sets up his handles), so the type says so and each use checks. */
 export interface Socials { linkedin: string; behance?: string; youtube?: string; instagram?: string; substack?: string; github?: string }
+
+/** The availability line with the notice period after it, where a recruiter reads facts (L-100). */
+export const availabilityLine = (config.availability as { label: string; notice?: string }).notice ? `${config.availability.label}. Notice period: ${(config.availability as { notice?: string }).notice}` : config.availability.label;
 
 export const site = {
   ...config,
@@ -38,28 +47,36 @@ export const site = {
       { key: 'case-studies', label: 'My Case Studies', href: '/case-studies', blurb: 'How the work was designed, and what changed' },
       { key: 'my-design-systems', label: 'My Design Systems', href: '/my-design-systems', blurb: 'The systems I built, and how to build with them' },
       { key: 'skills', label: 'My Claude Skills', href: '/skills', blurb: 'The skills I built, and how to use them' },
+      { key: 'services', label: 'Services', href: '/services', blurb: 'What I take on as a project, and how it runs' },
     ] },
     { key: 'my-resources', label: 'Writing', children: [
       { key: 'blog', label: 'Blog', href: '/blog', blurb: 'Guides and longer pieces written for this site' },
       { key: 'posts', label: 'Posts', href: '/posts', blurb: 'Short posts and series from LinkedIn' },
       { key: 'articles', label: 'Articles', href: '/articles', blurb: 'Longer pieces published on LinkedIn' },
+      { key: 'videos', label: 'Videos', href: '/videos', blurb: 'Talks and reviews on designing AI products' },
     ] },
-    { key: 'videos', label: 'Videos', href: '/videos' },
     { key: 'resources-group', label: 'Resources', children: [
       { key: 'resources', label: 'UX Library', href: '/resources', blurb: 'Tools, references and reading for AI product design' },
       { key: 'ai-tools', label: 'AI tools', href: '/ai-tools', blurb: 'AI tools for designers, by what they help with' },
-      { key: 'design-systems', label: 'Design Systems', href: '/design-systems', blurb: 'The public design systems worth studying' },
-      { key: 'claude-skills', label: 'Claude Skills', href: '/claude-skills', blurb: 'The best Claude skills for designers, kept up to date' },
+      { key: 'design-systems', label: 'Public Design Systems', href: '/design-systems', blurb: 'The public design systems worth studying' },
+      { key: 'claude-skills', label: 'Claude Skills Directory', href: '/claude-skills', blurb: 'The best Claude skills for designers, kept up to date' },
     ] },
-    { key: 'about', label: 'About', href: '/about' },
+    /* Every page has one place, the same in the header, the footer and the sitemap (task 2 of the owner's programme, 29 November
+       2026, L-100): Videos is writing in video; Resume, Now and Services sit under About, so the header shows them and its
+       underline on those pages points to a menu that holds them. */
+    { key: 'about-group', label: 'About', children: [
+      { key: 'about', label: 'About me', href: '/about', blurb: 'Career, expertise and how I work with AI' },
+      { key: 'resume', label: 'Resume', href: '/resume', blurb: 'Experience, skills and certifications on one page' },
+      { key: 'now', label: 'Now', href: '/now', blurb: 'What I am building and learning now' },
+    ] },
   ] as NavEntry[],
   cta: { label: "Let's talk", href: '/contact' },
   /** The footer's columns: every page a visitor may look for, grouped the way the header groups them. */
   footer: [
-    { label: 'Work', links: [{ label: 'My Projects', href: '/work' }, { label: 'My Case Studies', href: '/case-studies' }, { label: 'My Design Systems', href: '/my-design-systems' }, { label: 'My Claude Skills', href: '/skills' }] },
+    { label: 'Work', links: [{ label: 'My Projects', href: '/work' }, { label: 'My Case Studies', href: '/case-studies' }, { label: 'My Design Systems', href: '/my-design-systems' }, { label: 'My Claude Skills', href: '/skills' }, { label: 'Services', href: '/services' }] },
     { label: 'Writing', links: [{ label: 'Blog', href: '/blog' }, { label: 'Posts', href: '/posts' }, { label: 'Articles', href: '/articles' }, { label: 'Videos', href: '/videos' }] },
-    { label: 'Resources', links: [{ label: 'UX Library', href: '/resources' }, { label: 'AI tools', href: '/ai-tools' }, { label: 'Design Systems', href: '/design-systems' }, { label: 'Claude Skills', href: '/claude-skills' }] },
-    { label: 'About and more', links: [{ label: 'About', href: '/about' }, { label: 'Resume', href: '/resume' }, { label: 'Now', href: '/now' }, { label: 'Services', href: '/services' }, { label: "Let's talk", href: '/contact' }, { label: 'Sitemap', href: '/sitemap' }] },
+    { label: 'Resources', links: [{ label: 'UX Library', href: '/resources' }, { label: 'AI tools', href: '/ai-tools' }, { label: 'Public Design Systems', href: '/design-systems' }, { label: 'Claude Skills Directory', href: '/claude-skills' }] },
+    { label: 'About', links: [{ label: 'About me', href: '/about' }, { label: 'Resume', href: '/resume' }, { label: 'Now', href: '/now' }, { label: "Let's talk", href: '/contact' }, { label: 'Sitemap', href: '/sitemap' }, { label: 'For hiring managers', href: SITE_LINKS.job }, { label: 'For clients', href: SITE_LINKS.clients }] },
   ],
 };
 
@@ -86,8 +103,10 @@ export function currentKey(pathname: string, legacy = parity): string {
   if (p.startsWith('/blog')) return legacy ? 'guides' : 'blog';
   if (p === '/posts') return 'posts';
   if (p === '/articles') return 'articles';
-  if (p === '/services') return legacy ? 'services' : '';
-  if (p === '/about' || p === '/resume' || p === '/now') return 'about';
+  if (p === '/services') return 'services';
+  if (p === '/about') return 'about';
+  if (p === '/resume') return 'resume';
+  if (p === '/now') return 'now';
   if (p === '/videos') return 'videos';
   if (p === '/resources') return 'resources';
   if (p === '/ai-tools') return 'ai-tools';

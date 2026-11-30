@@ -334,7 +334,7 @@ export const SECTION_SCENES = {
 
   /* What I bring to a product team: the six areas as tiles in the order of the cards below, each with the same icon as its card (AI product design, enterprise UX, design systems, research, interaction, leadership), outlined as the cards draw them, the first, my lead area, edged in the link colour.  Each tile shows its icon over the area's name, not bars (L-89 proposal 8). */
   expertise: `
-    <rect class="pa-chip" ${p(0)} x="20" y="28" width="136" height="64" rx="14"/>${icon('sparkles', 77, 38, 22)}<text class="pa-mono" x="88" y="80" text-anchor="middle">AI product</text>
+    <rect class="pa-card" ${p(0)} x="20" y="28" width="136" height="64" rx="14"/>${icon('sparkles', 77, 38, 22)}<text class="pa-mono" x="88" y="80" text-anchor="middle">AI product</text>
     <rect class="pa-card" ${p(1)} x="172" y="28" width="136" height="64" rx="14"/>${icon('layout-dashboard', 229, 38, 22)}<text class="pa-mono" x="240" y="80" text-anchor="middle">Enterprise UX</text>
     <rect class="pa-card" ${p(2)} x="324" y="28" width="136" height="64" rx="14"/>${icon('swatch-book', 381, 38, 22)}<text class="pa-mono" x="392" y="80" text-anchor="middle">Design systems</text>
     <rect class="pa-card" ${p(3)} x="20" y="108" width="136" height="64" rx="14"/>${icon('target', 77, 118, 22)}<text class="pa-mono" x="88" y="160" text-anchor="middle">Research</text>
@@ -397,7 +397,7 @@ export const SECTION_SCENES = {
     <rect class="pa-card" ${p(3)} x="236" y="68" width="96" height="100" rx="10"/><circle class="pa-fill" cx="258" cy="88" r="10"/><text class="pa-mono pa-num" x="258" y="93" text-anchor="middle">3</text><path class="pa-line" d="M276 88h40M252 114h64M252 130h48"/>
     <rect class="pa-chip" ${p(4)} x="342" y="38" width="112" height="130" rx="10"/><circle class="pa-fill" cx="364" cy="58" r="10"/><text class="pa-mono pa-num" x="364" y="63" text-anchor="middle">4</text><path class="pa-line" d="M382 58h52M358 84h80M358 100h60"/>
     <path class="pa-accent" ${d(5)} d="M420 150V118"/><path class="pa-fill" ${p(6)} d="M420 118h22l-6 7 6 7h-22z"/>`,
-  /* The career in one span: 13+ years, the year each company began in its pill (profile.json), the pills of one width (eighth review, 27 November 2026), the newest lit, and what the role is now. */
+  /* The career in one span: 12+ years, the year each company began in its pill (profile.json), the pills of one width (eighth review, 27 November 2026), the newest lit, and what the role is now. */
   careerSpan: `
     <rect class="pa-chip" ${p(0)} x="300" y="24" width="156" height="78" rx="12"/><path class="pa-title pa-thin" d="M316 44h90"/>
     <path class="pa-ok" d="M316 64l4 4 8-8M316 84l4 4 8-8"/><path class="pa-line" d="M336 64h96M336 84h70"/>
@@ -407,7 +407,7 @@ export const SECTION_SCENES = {
     <rect class="pa-soft pa-edge" x="192" y="130" width="72" height="24" rx="12"/><text class="pa-mono" x="228" y="147" text-anchor="middle">2019</text>
     <rect class="pa-soft pa-edge" x="276" y="130" width="72" height="24" rx="12"/><text class="pa-mono" x="312" y="147" text-anchor="middle">2022</text>
     <rect class="pa-fill" ${p(2)} x="360" y="130" width="72" height="24" rx="12"/><text class="pa-mono pa-num" x="396" y="147" text-anchor="middle">2025</text>
-    <rect class="pa-card" ${p(3)} x="24" y="34" width="128" height="52" rx="12"/><text class="pa-mono" x="40" y="66">13+ years</text>
+    <rect class="pa-card" ${p(3)} x="24" y="34" width="128" height="52" rx="12"/><text class="pa-mono" x="40" y="66">12+ years</text>
     <path class="pa-accent" ${d(4)} d="M40 172h400M432 166l8 6-8 6"/>`,
   /* Education and training: a degree (a cap over a rolled diploma with its ribbon) and a course whose modules are ticked. */
   education: `

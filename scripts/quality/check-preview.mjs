@@ -7,6 +7,7 @@
 // on Home a certificate opens the same dialog; without JavaScript the link opens the file and the dialog is closed.
 import fs from 'node:fs';
 import http from 'node:http';
+import { PNG } from 'pngjs';
 import { serve, launch } from '../lib.mjs';
 
 const PORT = 4457; const origin = `http://127.0.0.1:${PORT}`;
@@ -59,6 +60,24 @@ for (const [w, h, theme] of [[1280, 720, 'light'], [390, 844, 'dark']]) {
   out[k].closed = closed;
   if (closed.open) fail(`${k}: Escape did not close the dialog`);
   if (!closed.focusOnLink) fail(`${k}: focus did not return to the picture's link`);
+  /* The focus on the cover is seen (WCAG 2.4.7; L-107: the ring sat under the picture, so a focused cover looked unfocused):
+     the cover focused and unfocused, photographed; the ring changes pixels along all four edges. */
+  if (closed.focusOnLink) {
+    const box = await link.boundingBox();
+    const shot = async () => PNG.sync.read(await page.screenshot({ clip: box }));
+    const on = await shot();
+    await page.evaluate(() => document.activeElement?.blur()); await page.waitForTimeout(150);
+    const off = await shot();
+    const differs = (x, y) => { const i = (y * on.width + x) * 4; return Math.abs(on.data[i] - off.data[i]) + Math.abs(on.data[i + 1] - off.data[i + 1]) + Math.abs(on.data[i + 2] - off.data[i + 2]) > 60; };
+    /* A point of the edge counts when any pixel across the ring's 4 px band changes: the ring has two tones (the focus colour,
+       then the page's surface), and over a picture as light as the surface only the outer tone shows, as intended. */
+    const edge = (pts) => pts.filter(pt => [0, 1, 2, 3].some(k => differs(...pt(k)))).length / pts.length;
+    const { width: W, height: H } = on, n = 40;
+    const sides = { top: [...Array(n)].map((_, i) => k => [Math.floor(W * (i + 0.5) / n), k]), bottom: [...Array(n)].map((_, i) => k => [Math.floor(W * (i + 0.5) / n), H - 1 - k]), left: [...Array(n)].map((_, i) => k => [k, Math.floor(H * (i + 0.5) / n)]), right: [...Array(n)].map((_, i) => k => [W - 1 - k, Math.floor(H * (i + 0.5) / n)]) };
+    const seen = Object.fromEntries(Object.entries(sides).map(([s, pts]) => [s, +edge(pts).toFixed(2)]));
+    out[k].focusRing = seen;
+    for (const [s, share] of Object.entries(seen)) if (share < 0.8) fail(`${k}: focus on the cover link is not visible on its ${s} edge (${Math.round(share * 100)}% of points change)`);
+  }
   await page.screenshot({ path: `reports/preview/project-${w}-${theme}.png` });
 
   await page.goto(`${origin}/?theme=${theme}`, { waitUntil: 'load' });

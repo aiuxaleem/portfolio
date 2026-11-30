@@ -5,10 +5,12 @@
   "location": "Hyderabad, India",
   "availability": {
     "open": true,
-    "label": "Open to relocation"
+    "label": "Open to relocation",
+    "notice": "30 days"
   },
   "hero": {
-    "openTo": "Product and AI leadership roles in KSA and the UAE",
+    "openTo": "Lead or Principal roles in KSA and the UAE, or remote",
+    "roles": "Lead or Principal AI Product Designer roles, with product and AI ownership, in KSA and the UAE, or remote",
     "focus": "AI products, agents and design systems"
   },
   "email": "aiuxaleem@gmail.com",

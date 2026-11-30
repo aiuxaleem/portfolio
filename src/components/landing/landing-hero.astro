@@ -38,7 +38,7 @@ const attrs = (a: Action) => ({ ...(a.newTab ? { target: '_blank', rel: 'noopene
 <Wrap class="lp-hero" data-lp-hero aria-labelledby={landmark ? `${id}-title` : undefined}>
   <div class="lp-field" data-lp-field aria-hidden="true"><canvas></canvas></div>
   <div class="cory-container lp-hero-inner">
-    <p class="lp-kicker"><span class="lp-kicker-dot" aria-hidden="true"></span><span>{overline}</span>{status && <><span class="lp-kicker-sep" aria-hidden="true">/</span><span>{status}</span></>}</p>
+    <p class="lp-kicker"><span class="lp-kicker-dot" aria-hidden="true"></span><span>{overline}</span>{status && <span><span class="lp-kicker-sep" aria-hidden="true">/ </span>{status}</span>}</p>{/* the separator travels with the status, so a wrapped line never ends on "/" (heuristics judge, round 5, L-106) */}
     <Heading id={`${id}-title`} class="lp-hero-title">{words.map((w, i) => <>{i > 0 && ' '}<span class:list={['lp-word', { 'lp-word-accent': isAccent(i) }]} style={`--i: ${i};`}>{w}</span></>)}</Heading>
     <div class="lp-hero-foot">
       <div class="lp-hero-intro">

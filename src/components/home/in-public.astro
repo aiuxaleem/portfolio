@@ -119,7 +119,7 @@ const external = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
     <div class="ip-group">
       <div class="ip-group-head">
         <h3 id={id('content-posts')} class="ip-group-title">Latest posts and articles</h3>
-        {latest.length > 0 && <a data-link class="ip-all" href="/blog"><span>Everything to read</span><Fragment set:html={arrow} /></a>}
+        {latest.length > 0 && <a data-link class="ip-all" href="/blog"><span>All blog posts</span><Fragment set:html={arrow} /></a>}
       </div>
       {latest.length > 0
         ? <div data-cq><ul data-cq-balance data-scroll-row="Latest posts and articles, scroll sideways for more" role="list" class="ip-grid">{latest.map(w => <li><FeedCard item={w} level={4} tags={false} /></li>)}</ul></div>
