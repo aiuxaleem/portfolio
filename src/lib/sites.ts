@@ -1,8 +1,9 @@
 /* The two audience websites (version 2, docs/SITES.md): one for hiring managers and one for clients, served from this same
    deployment and managed from the same admin. Their pages live under src/pages/job/ and src/pages/clients/; on their own
    host names (vercel.json) the prefix disappears, so /job/case-studies is job.aiuxaleem.com/case-studies.
-   `origin` is the address search engines are told about (the planned domain); `live` is where the site answers today and
-   what links between the sites use. When the domain is connected, set `live` to the same address as `origin`. */
+   `origin` is the address search engines are told about (the planned domain on a build made for it, otherwise the address
+   that answers today; see ON_DOMAIN below); `live` is where the site answers today and what links between the sites use.
+   When the domain is connected, set `live` to the planned subdomain too. */
 import type { NavEntry, NavItem } from '../content/site';
 
 export type SubSite = 'job' | 'clients';
@@ -22,10 +23,16 @@ export const MAIN_LIVE = 'https://aiuxaleem-portfolio-app.vercel.app';
 export const JOB_LIVE = 'https://aiuxaleem-job.vercel.app';
 export const CLIENTS_LIVE = 'https://aiuxaleem-clients.vercel.app';
 
+/* The planned subdomains are named only by a build made for the domain (SITE_URL unset, or https://aiuxaleem.com). Any other
+   build, such as Vercel's while SITE_URL is the vercel.app address, names the vercel.app addresses that answer today, so
+   canonical links, share previews, robots files and sitemaps never point at a host that does not exist (L-108: until
+   1 December 2026 the live audience websites named job. and clients.aiuxaleem.com, which do not resolve). */
+const ON_DOMAIN = /^https:\/\/(www\.)?aiuxaleem\.com\/?$/.test(import.meta.env.SITE ?? 'https://aiuxaleem.com');
+
 export const SUB_SITES: Record<SubSite, SubSiteConfig> = {
   job: {
     key: 'job', prefix: '/job', label: 'For hiring managers',
-    origin: 'https://job.aiuxaleem.com', live: JOB_LIVE,
+    origin: ON_DOMAIN ? 'https://job.aiuxaleem.com' : JOB_LIVE, live: JOB_LIVE,
     nav: [
       { key: 'home', label: 'Home', href: '/' },
       { key: 'case-studies', label: 'Case studies', href: '/case-studies' },
@@ -42,7 +49,7 @@ export const SUB_SITES: Record<SubSite, SubSiteConfig> = {
   },
   clients: {
     key: 'clients', prefix: '/clients', label: 'For clients',
-    origin: 'https://clients.aiuxaleem.com', live: CLIENTS_LIVE,
+    origin: ON_DOMAIN ? 'https://clients.aiuxaleem.com' : CLIENTS_LIVE, live: CLIENTS_LIVE,
     nav: [
       { key: 'home', label: 'Services', href: '/' },
       { key: 'case-studies', label: 'Case studies', href: '/case-studies' },

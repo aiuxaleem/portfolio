@@ -27,17 +27,20 @@ One repository, one build, one Vercel project, one admin.
 - **The bar of websites** (owner request, 25 October 2026): every public page of all three websites opens with a thin bar above the header (the theme's sunken surface), a small North Star mark and "Full portfolio · For hiring managers · For clients", the current one marked (`src/components/layout/site-switch.astro`, Arabic labels on the Arabic pages). It is the fixed header's first row; after the first scroll the header slides up by its height (a transform, `site.css`) and it comes back while a link in it has focus. The header's button is "Let's talk" on every website, to that website's contact form; on the Arabic Home it goes to the contact section of that page, which has no contact page of its own.
 - **Header and footer:** `src/lib/sites.ts` holds each website's menu, footer columns, call to action and addresses. The header, footer and page head read the page's path (`/job/...`, `/clients/...`) and take that website's settings: its menu, its audience label beside the brand, no language switch (English only), its own canonical address.
 - **Addresses:** `vercel.json` routes by host name. On the website's own host, its pages are served from its folder (`/experience` is `/job/experience`), its sitemap and robots file from its folder, and any other path goes to the main site. On the main host, `/job/...` and `/clients/...` redirect to the website's own host.
-- **Search engines:** each website has its own sitemap and robots file on its own host (`src/pages/<site>/sitemap.xml.ts`, `robots.txt.ts`); the main sitemap leaves both out. Canonical addresses use the planned domain.
+- **Search engines:** each website has its own sitemap and robots file on its own host (`src/pages/<site>/sitemap.xml.ts`, `robots.txt.ts`); the main sitemap leaves both out. Canonical addresses, share previews, robots files and sitemaps use the planned subdomains only on a build made for the domain (`SITE_URL` unset or `https://aiuxaleem.com`); any other build, such as Vercel's today, uses the `vercel.app` addresses that answer (L-108).
 - **Content:** shared. Projects, case studies, certifications, the profile and the directories are the same files for every website, so anything published from the admin appears wherever it belongs, on every website, with one publish.
 - **Visits:** counted under the website's prefix (`/job/experience`), so the admin dashboard tells the websites apart ("Website for hiring teams", "Website for clients").
 
 ## Connecting the domain (owner)
 
-`aiuxaleem.com` does not answer at the moment. To move the websites onto it:
+`aiuxaleem.com` does not answer at the moment: on 1 December 2026 Google's public resolver (8.8.8.8) answered "Non-existent domain", so it is not registered. To move the websites onto it:
 
+0. Register `aiuxaleem.com` at a registrar of your choice (the owner's purchase).
 1. Add `aiuxaleem.com`, `job.aiuxaleem.com` and `clients.aiuxaleem.com` to the Vercel project `aiuxaleem-portfolio-app` (Settings, Domains).
 2. At the domain's registrar, create the DNS records Vercel shows (a CNAME to `cname.vercel-dns.com` for each subdomain).
-3. In `src/lib/sites.ts`, set `MAIN_LIVE`, `JOB_LIVE` and `CLIENTS_LIVE` to the new addresses, and in `vercel.json` change the main-site address in the redirects. One commit.
+3. In the Vercel project's environment variables, set `SITE_URL` to `https://aiuxaleem.com` (it is the `vercel.app` address today). The next build then names the domain and both subdomains in canonical links, sitemaps and share previews.
+4. In `src/lib/sites.ts`, set `MAIN_LIVE`, `JOB_LIVE` and `CLIENTS_LIVE` to the new addresses, and in `vercel.json` change the main-site address in the redirects. One commit.
+5. Add each of the three addresses to Google Search Console and Bing Webmaster Tools and submit its sitemap (`/sitemap-index.xml` on the main site, `/sitemap.xml` on each audience site).
 
 The host rules in `vercel.json` already accept both the `vercel.app` addresses and the planned subdomains.
 
