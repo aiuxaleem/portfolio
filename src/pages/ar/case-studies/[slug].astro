@@ -3,12 +3,21 @@
 import SnapshotPage from '../../../layouts/snapshot-page.astro';
 import snapshot from '../../../snapshots/case-colaberry-design-system-ar.json';
 /* The project page, as the English case study links it under the facts (IA judge, round 5, L-106). It is English only, so the
-   layout's markEnglishLinks adds hreflang and "(بالإنجليزية)". */
+   layout's markEnglishLinks adds hreflang and "(بالإنجليزية)". It goes after the hero's buttons, not between the facts and
+   them: the Arabic title takes two lines, and above the buttons the link pushed the call to action below a 1366 x 657 screen
+   (full quality run, 2 December 2026, L-109). */
 const toProject = (html: string) => {
-  const at = html.indexOf('</dl>', html.indexOf('data-hero-title'));
-  if (at < 0) throw new Error('ar case study: the hero facts were not found');
+  const facts = html.indexOf('</dl>', html.indexOf('data-hero-title'));
+  const ctas = facts < 0 ? -1 : html.lastIndexOf('<div', html.indexOf('data-hero-ctas', facts));
+  if (facts < 0 || ctas < facts) throw new Error('ar case study: the hero facts and buttons were not found');
+  let depth = 0, end = -1;
+  for (const m of html.slice(ctas).matchAll(/<div\b|<\/div>/g)) {
+    depth += m[0] === '</div>' ? -1 : 1;
+    if (depth === 0) { end = ctas + (m.index ?? 0) + 6; break; }
+  }
+  if (end < 0) throw new Error('ar case study: the end of the hero buttons was not found');
   const link = '<p data-hero-el="" style="margin: 0;"><a data-link class="post-back" href="/work/colaberry-design-system"><span>عرض المشروع: نظام تصميم Colaberry</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></p>';
-  return html.slice(0, at + 5) + link + html.slice(at + 5);
+  return html.slice(0, end) + link + html.slice(end);
 };
 
 export function getStaticPaths() {
