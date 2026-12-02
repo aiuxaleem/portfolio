@@ -237,7 +237,14 @@ Site-wide settings (availability line, email, calendar link, social links, resum
 
 ### Resume PDF
 
-Save the PDF as `public/resume.pdf`. The download button on `/resume` appears when the file exists and is hidden when it does not.
+`public/resume.pdf` is printed from the site's own `/resume` page (2 December 2026, L-110), so the file and the site say the same thing. When you change the resume (career, summary, expertise, tools, education, certifications), print it again after a production build and commit the new file:
+
+```
+npm run build
+node scripts/content/print-resume.mjs
+```
+
+It writes an A4 PDF in the light theme, tagged for screen readers and applicant tracking systems, with bookmarks from the headings, and without the site's header, footer and buttons. Never print it from a build made with `QUALITY_BUILD=1`: that build holds the test entries. The download button on `/resume` and on the hiring site's resume appears when the file exists; without it, the buttons link the fallback address in Site settings.
 
 ## Opportunity check (private)
 
