@@ -4,6 +4,18 @@
    file; the editor only needs a path. */
 import { z } from 'astro/zod';
 
+/* The diagrams a body or a case study's Process section can show (components/art/diagrams.ts, which checks that each one
+   exists), with the names the editors show. */
+export const DIAGRAM_OPTIONS = [
+  ['promptLoop', 'The prompting loop'],
+  ['redesignPlaybook', 'The redesign playbook'],
+  ['adReel', 'The AI ad reel pipeline'],
+  ['accessRequests', 'Access requests, ask to audit'],
+  ['auditSkill', 'The design-system audit skill'],
+  ['contentBlocks', 'The top-of-funnel content blocks'],
+] as const;
+export const DIAGRAM_NAMES = DIAGRAM_OPTIONS.map(o => o[0]) as unknown as readonly [(typeof DIAGRAM_OPTIONS)[number][0], ...(typeof DIAGRAM_OPTIONS)[number][0][]];
+
 
 /* Editors write empty strings, nulls and empty groups for fields left blank. They are removed before validation,
    so a blank optional field is simply absent and optional parts render cleanly when missing. */
@@ -85,6 +97,8 @@ export const caseStudySchema = <I extends z.ZodTypeAny>(image: () => I) => {
       process: z.object({
         summary: text,
         steps: z.array(z.object({ title: z.string(), body: z.string() })).default([]),
+        /* A live diagram of the flow (L-115), shown above the steps. */
+        diagram: z.preprocess(v => (v === '' || v === null ? undefined : v), z.enum(DIAGRAM_NAMES).optional()),
         images: z.array(img).default([]),
         beforeAfter: z.object({ before: z.object({ src: image(), alt, focus }), after: z.object({ src: image(), alt, focus }), caption: text }).optional(),
       }).default({} as never), // every part is optional; the cast is only needed because the image rule is generic

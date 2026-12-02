@@ -1,0 +1,27 @@
+---
+/* The control beside every live diagram (L-115): one line on what the moving dots mean, and a Pause button that stops every
+   live diagram on the site and is remembered (islands/live-flow.ts). Shown only while motion is on: under reduced motion,
+   without JavaScript and in the checks nothing moves, so there is nothing to pause. The button says what it will do and
+   carries aria-pressed for the paused state. */
+import Button from '../ui/button.astro';
+interface Props { note?: string }
+const { note = 'The moving dots show which way the work flows.' } = Astro.props;
+---
+<div class="flow-control">
+  <p class="flow-note">{note}</p>
+  <Button variant="secondary" size="sm" data-flow-toggle="" aria-pressed="false">
+    <svg slot="icon-left" class="flow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="flow-icon-pause" d="M8 5v14M16 5v14"></path><path class="flow-icon-play" d="M7 4.5v15l12-7.5z"></path></svg>
+    <span data-flow-label="">Pause motion</span>
+  </Button>
+</div>
+
+<script>import '../islands/live-flow.ts';</script>
+
+<style>
+  .flow-control { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); margin-block-start: var(--space-3); min-inline-size: 0; }
+  :global(html[data-motion="on"]) .flow-control { display: flex; }
+  .flow-note { margin: 0; flex: 1 1 16rem; min-inline-size: 0; color: var(--text-muted); font-size: var(--text-body-sm); line-height: var(--leading-normal); overflow-wrap: anywhere; }
+  .flow-icon-play { display: none; }
+  :global(html[data-flow-paused]) .flow-icon-play { display: inline; }
+  :global(html[data-flow-paused]) .flow-icon-pause { display: none; }
+</style>

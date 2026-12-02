@@ -3,6 +3,7 @@
    and a server adapter; that is set up with hosting. Fields mirror src/content.config.ts. Alt text is required on every image. */
 import { config, collection, singleton, fields } from '@keystatic/core';
 import { block, wrapper } from '@keystatic/core/content-components';
+import { DIAGRAM_OPTIONS } from './src/lib/content-schemas';
 
 const flags = {
   draft: fields.checkbox({ label: 'Draft', description: 'Drafts are never published.' }),
@@ -47,7 +48,7 @@ const body = (label: string, dir: string) => fields.mdx({
     } }),
     Figure: wrapper({ label: 'Image with caption', description: 'Put one image inside.', schema: { caption: fields.text({ label: 'Caption' }) } }),
     Diagram: block({ label: 'Diagram', description: 'One of the drawn diagrams in src/components/art/diagrams.ts.', schema: {
-      name: fields.select({ label: 'Diagram', defaultValue: 'promptLoop', options: [{ label: 'The prompting loop', value: 'promptLoop' }] }),
+      name: fields.select({ label: 'Diagram', defaultValue: 'promptLoop', options: DIAGRAM_OPTIONS.map(([value, label]) => ({ label, value })) }),
       caption: fields.text({ label: 'Caption' }),
     } }),
     Gallery: wrapper({ label: 'Gallery', description: 'Put two or more images inside.', schema: { caption: fields.text({ label: 'Caption' }) } }),
@@ -137,6 +138,7 @@ export default config({
         process: fields.object({
           summary: long('Summary'),
           steps: fields.array(fields.object({ title: fields.text({ label: 'Title' }), body: long('Body') }), { label: 'Steps', itemLabel: p => p.fields.title.value }),
+          diagram: fields.select({ label: 'Process diagram', description: 'A live diagram of the flow, shown above the steps.', defaultValue: '', options: [{ label: 'None', value: '' }, ...DIAGRAM_OPTIONS.map(([value, label]) => ({ label, value }))] }),
           images: fields.array(fields.object({ src: fields.image({ label: 'Image', directory: 'src/assets/cases', publicPath: '../../assets/cases/' }), alt: fields.text({ label: 'Alt text' }), focus: fields.text({ label: 'Focus point', description: 'Optional, for example 50% 30%.' }), caption: fields.text({ label: 'Caption' }) }), { label: 'Images (flows, wireframes, iterations)', itemLabel: p => p.fields.alt.value }),
           beforeAfter: fields.object({ before: img('Before', 'cases'), after: img('After', 'cases'), caption: fields.text({ label: 'Caption' }) }, { label: 'Before and after comparison' }),
         }, { label: 'Process' }),

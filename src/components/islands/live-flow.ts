@@ -1,0 +1,83 @@
+/* Live flow (owner request, 3 December 2026, L-115): dots travel the routes of a diagram to show which way the work flows,
+   the way a live path diagram shows work moving through a system. A block marked [data-live-flow] holds one or more
+   invisible route paths (path[data-flow]) and a layer for the dots (g[data-flow-dots]), drawn under the cards so a dot shows
+   in the gaps and along the loops and passes beneath a card. A block may instead draw its dots in CSS (Home's process
+   rail): this script then only marks it live.
+   The dots say only which way the flow runs; the diagram's words are read out in its place, so nothing depends on them.
+   They run only while all of these hold: motion is on (html[data-motion="on"], never under reduced motion, never in the
+   checks), the block is on screen, the tab is visible, and the visitor has not pressed Pause. They may run for as long as
+   the block is on screen: the owner's exception to the five-second rule for live diagrams (CLAUDE.md 2.7), with a Pause
+   control beside every live block (WCAG 2.2.2). Pause is one choice for the whole site, remembered in this browser. */
+
+const KEY = 'live-flow-paused';
+const SPEED = 90; /* user units a second */
+const GAP = 1500; /* ms between dots on one route */
+const root = document.documentElement;
+const motionOn = () => root.dataset.motion === 'on';
+const NS = 'http://www.w3.org/2000/svg';
+
+let paused = false;
+try { paused = localStorage.getItem(KEY) === '1'; } catch { /* storage blocked: not remembered */ }
+
+function syncControls() {
+  root.toggleAttribute('data-flow-paused', paused);
+  document.querySelectorAll<HTMLButtonElement>('[data-flow-toggle]').forEach(b => {
+    b.setAttribute('aria-pressed', String(paused));
+    const label = b.querySelector('[data-flow-label]');
+    if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
+  });
+  blocks.forEach(b => b.sync());
+}
+
+interface Block { sync(): void }
+const blocks: Block[] = [];
+
+function setup(el: HTMLElement): Block {
+  const layer = el.querySelector<SVGGElement>('g[data-flow-dots]');
+  const routes = Array.from(el.querySelectorAll<SVGPathElement>('path[data-flow]')).map((p, i) => ({ el: p, length: p.getTotalLength(), offset: i * 370 }));
+  let visible = false, frame = 0, startedAt = 0;
+  const dots = new Map<string, SVGCircleElement>();
+
+  function clear() { dots.forEach(c => c.remove()); dots.clear(); }
+  function tick(now: number) {
+    const t = now - startedAt;
+    const seen = new Set<string>();
+    routes.forEach((r, ri) => {
+      const life = (r.length / SPEED) * 1000;
+      /* Every dot born on this route within its life is still travelling. */
+      const first = Math.max(0, Math.ceil((t - r.offset - life) / GAP));
+      for (let n = first; r.offset + n * GAP <= t; n++) {
+        const age = t - r.offset - n * GAP;
+        if (age > life) continue;
+        const key = ri + ':' + n;
+        seen.add(key);
+        let c = dots.get(key);
+        if (!c) { c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '4'); c.setAttribute('class', 'flow-dot'); layer!.appendChild(c); dots.set(key, c); }
+        const pt = r.el.getPointAtLength((age / life) * r.length);
+        c.setAttribute('cx', pt.x.toFixed(1)); c.setAttribute('cy', pt.y.toFixed(1));
+      }
+    });
+    dots.forEach((c, k) => { if (!seen.has(k)) { c.remove(); dots.delete(k); } });
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    const live = visible && motionOn() && !paused && !document.hidden;
+    el.toggleAttribute('data-flow-live', live);
+    if (!layer || !routes.length) return;
+    if (live && !frame) { startedAt = performance.now(); frame = requestAnimationFrame(tick); }
+    if (!live && frame) { cancelAnimationFrame(frame); frame = 0; clear(); }
+  }
+  new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; sync(); }, { rootMargin: '0px 0px -10% 0px' }).observe(el);
+  return { sync };
+}
+
+document.querySelectorAll<HTMLElement>('[data-live-flow]').forEach(el => blocks.push(setup(el)));
+document.querySelectorAll<HTMLButtonElement>('[data-flow-toggle]').forEach(b => b.addEventListener('click', () => {
+  paused = !paused;
+  try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch { /* not remembered */ }
+  syncControls();
+}));
+document.addEventListener('visibilitychange', () => blocks.forEach(b => b.sync()));
+syncControls();
+
+export {}; /* a module, so its names stay its own */

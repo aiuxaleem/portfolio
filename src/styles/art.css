@@ -73,3 +73,8 @@
   :is(.page-section-head, .wb-head, .ip-head, .pr-head):has(> .section-art:not([data-under])) > :nth-child(3):not(.section-art) { grid-row: 4; margin-block-start: var(--space-3); }
   :is(.page-section-head, .wb-head, .ip-head, .pr-head) > .section-art:not([data-under]) { grid-column: 2; grid-row: 1 / -1; align-self: center; }
 }
+/* Live flow (L-115): the routes the dots travel are invisible; a dot is the link colour with a rim of the card colour, so it
+   reads on a stroke and on the canvas in both themes. Dots exist only while motion is on (islands/live-flow.ts). */
+.art-canvas .flow-route { fill: none; stroke: none; }
+.art-canvas .flow-dot { fill: var(--text-link); stroke: var(--surface-card); stroke-width: 2; }
+@media (forced-colors: active) { .art-canvas .flow-dot { fill: CanvasText; stroke: Canvas; } }

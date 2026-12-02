@@ -34,10 +34,10 @@ if (!withReveals) fail('no page has any revealing block');
 for (const [label, o] of [['reduced motion', { motion: 'reduce' }], ['JavaScript off', { js: false }]]) for (const route of ['/', '/ar', '/services']) { const { ctx, p } = await open(route, o); const r = await p.evaluate(() => ({ state: document.querySelectorAll('[data-reveal-state]').length, smooth: getComputedStyle(document.documentElement).scrollBehavior })); out[`${label} ${route}`] = r; if (r.state) fail(`${route} with ${label}: ${r.state} blocks have a reveal state`); if (label === 'reduced motion' && r.smooth !== 'auto') fail(`${route}: smooth scrolling is on under reduced motion`); await ctx.close(); }
 
 // 2. Hover states added in MO-D2 (and that they do not apply on a touch screen).
-const HOVER = [['/', 'button[aria-label="Previous case study"]'], ['/', 'button[aria-label="Next case study"]'], ['/ar', 'div:has(+ [data-hero-stack]) button >> nth=0'], ['/ar', 'div:has(+ [data-hero-stack]) button >> nth=1'], ['/ar', '#guides [data-card-fill] > .sc-host-x > a'], ['/services', 'summary >> nth=0'], ['/services', 'summary >> nth=1'], ['/services', 'summary >> nth=2'], ['/resume', '.resume-contact a >> nth=0'], ['/resume', '.resume-contact a >> nth=1'], ['/resume', '.resume-contact a >> nth=2']];
+const HOVER = [['/', 'button[aria-label="Previous case study"]'], ['/', 'button[aria-label="Next case study"]'], ['/ar', 'div:has(+ [data-hero-stack]) button >> nth=0'], ['/ar', 'div:has(+ [data-hero-stack]) button >> nth=1'], ['/ar', '#guides [data-card-fill] > .sc-host-x > a'], ['/services', 'main summary >> nth=0'], ['/services', 'main summary >> nth=1'], ['/services', 'main summary >> nth=2'], ['/resume', '.resume-contact a >> nth=0'], ['/resume', '.resume-contact a >> nth=1'], ['/resume', '.resume-contact a >> nth=2']];
 const read = loc => loc.evaluate(e => { const s = getComputedStyle(e); return [s.transform, s.backgroundColor, s.color, s.boxShadow].join(' | '); });
 for (const [route, sel] of HOVER) { const { ctx, p } = await open(route); const loc = p.locator(sel); await loc.scrollIntoViewIfNeeded(); await p.mouse.move(2, 2); await p.waitForTimeout(700); const a = await read(loc); await loc.hover(); await p.waitForTimeout(350); const b = await read(loc); out[`hover ${route} ${sel}`] = { before: a, after: b }; if (a === b) fail(`${route} ${sel}: no change on hover`); await ctx.close(); }
-{ const { ctx, p } = await open('/services', { w: 390, h: 844, touch: true }); const loc = p.locator('summary >> nth=0'); await loc.scrollIntoViewIfNeeded(); const a = await read(loc); await loc.tap(); await p.waitForTimeout(350); const b = await read(loc); const hoverMedia = await p.evaluate(() => matchMedia('(hover: hover)').matches); out['touch /services summary'] = { hoverMedia, before: a, after: b }; if (hoverMedia) console.log('  note: this browser reports hover: hover in touch emulation; sticky-hover test skipped'); else if (a !== b) fail('/services: a tapped question keeps a hover style on a touch screen'); await ctx.close(); }
+{ const { ctx, p } = await open('/services', { w: 390, h: 844, touch: true }); const loc = p.locator('main summary >> nth=0'); await loc.scrollIntoViewIfNeeded(); const a = await read(loc); await loc.tap(); await p.waitForTimeout(350); const b = await read(loc); const hoverMedia = await p.evaluate(() => matchMedia('(hover: hover)').matches); out['touch /services summary'] = { hoverMedia, before: a, after: b }; if (hoverMedia) console.log('  note: this browser reports hover: hover in touch emulation; sticky-hover test skipped'); else if (a !== b) fail('/services: a tapped question keeps a hover style on a touch screen'); await ctx.close(); }
 console.log(`hover: ${HOVER.length} elements`);
 
 // 3. Home deck, and the stacks on the audience websites' first screens: a swap moves the cards (transform transitions run)
@@ -454,6 +454,41 @@ for (const route of ['/job', '/clients']) {
   await ctx.close();
 }
 console.log('landing: the first view, the field (starts, rests within 5 s, wakes, rests), the figures, the band, reduced motion and no JavaScript on 2 pages');
+
+// 9. Live flow (owner request, 3 December 2026, L-115; islands/live-flow.ts): on every live block dots travel the routes while
+//    it is on screen and motion is on; Pause stops every live block, is remembered on the next page and Play starts them
+//    again; off screen nothing runs; under reduced motion and without JavaScript there are no dots and no control.
+const liveDots = sel => { const b = document.querySelector(sel); return { live: b.hasAttribute('data-flow-live'), dots: b.querySelectorAll('.flow-dot').length, pulses: [...b.querySelectorAll('.pr-pulse')].filter(x => getComputedStyle(x, '::before').animationName !== 'none').length, control: getComputedStyle(b.querySelector('.flow-control')).display }; };
+const moving = st => st.live && (st.dots > 0 || st.pulses > 0) && st.control !== 'none';
+const still = st => !st.live && st.dots === 0 && st.pulses === 0;
+for (const [route, sel] of [['/case-studies/website-redesign-playbook', '[data-live-flow].post-figure'], ['/case-studies/design-system-audit-skill', '[data-live-flow].post-figure'], ['/', '.two-users-art[data-live-flow]'], ['/', '.pr[data-live-flow]']]) {
+  let { ctx, p } = await open(route);
+  const off = await p.evaluate(liveDots, sel);
+  await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(2600);
+  const on = await p.evaluate(liveDots, sel);
+  out[`live flow ${route} ${sel}`] = { off, on };
+  if (!moving(on)) fail(`${route} ${sel}: no dots while on screen with motion on (${JSON.stringify(on)})`);
+  if (off.live && (off.dots || off.pulses) && sel !== '.two-users-art[data-live-flow]' && sel !== '.pr[data-live-flow]') fail(`${route} ${sel}: dots ran before the block was on screen`);
+  await p.locator(sel).first().locator('[data-flow-toggle]').click(); await p.waitForTimeout(300);
+  const paused = await p.evaluate(s => ({ ...((sel => { const b = document.querySelector(sel); return { live: b.hasAttribute('data-flow-live'), dots: b.querySelectorAll('.flow-dot').length, pulses: [...b.querySelectorAll('.pr-pulse')].filter(x => getComputedStyle(x, '::before').animationName !== 'none').length }; })(s)), pressed: document.querySelector(s + ' [data-flow-toggle]').getAttribute('aria-pressed'), label: document.querySelector(s + ' [data-flow-label]').textContent }), sel);
+  if (!still(paused) || paused.pressed !== 'true' || paused.label !== 'Play motion') fail(`${route} ${sel}: Pause did not stop the dots (${JSON.stringify(paused)})`);
+  await p.reload({ waitUntil: 'load' }); await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
+  const remembered = await p.evaluate(liveDots, sel);
+  if (!still(remembered)) fail(`${route} ${sel}: Pause was not remembered after a reload (${JSON.stringify(remembered)})`);
+  await p.locator(sel).first().locator('[data-flow-toggle]').click(); await p.waitForTimeout(2600);
+  if (!moving(await p.evaluate(liveDots, sel))) fail(`${route} ${sel}: Play did not start the dots again`);
+  await ctx.close();
+  ({ ctx, p } = await open(route, { motion: 'reduce' }));
+  await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(1500);
+  const reduced = await p.evaluate(liveDots, sel);
+  if (!still(reduced) || reduced.control !== 'none') fail(`${route} ${sel}: under reduced motion: ${JSON.stringify(reduced)}`);
+  await ctx.close();
+  ({ ctx, p } = await open(route, { js: false }));
+  const nojs = await p.evaluate(s => { const b = document.querySelector(s); return { dots: b.querySelectorAll('.flow-dot').length, control: getComputedStyle(b.querySelector('.flow-control')).display }; }, sel);
+  if (nojs.dots || nojs.control !== 'none') fail(`${route} ${sel}: without JavaScript: ${JSON.stringify(nojs)}`);
+  await ctx.close();
+}
+console.log('live flow: dots on screen with motion on, Pause stops and is remembered, Play restarts, none under reduced motion or without JavaScript, on 4 blocks');
 
 await browser.close(); server.close();
 fs.mkdirSync(path.join(ROOT, 'reports/motion'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'reports/motion/check.json'), JSON.stringify({ fails, out }, null, 1));

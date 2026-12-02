@@ -125,7 +125,7 @@
      after the load event; motion.ts then does the scroll reveals listed in its header (section heads line by line, the
      skills diagram, the career line, the "worked with" names, the closing panel). The first view stays the CSS above.
      The script reads these tokens. */
-  :root { --duration-reveal: 800ms; --stagger-line: 80ms; --stagger-item: 60ms; --stagger-menu: 30ms; --parallax-far: 32px; --parallax-mid: 48px; --parallax-near: 88px; }
+  :root { --duration-reveal: 800ms; --stagger-line: 80ms; --stagger-item: 60ms; --stagger-menu: 30ms; --parallax-far: 32px; --parallax-mid: 48px; --parallax-near: 88px; --duration-flow: 2400ms; --stagger-flow: 300ms; }
   /* A heading's line masks (SplitText) get a little room above and below, so ascenders and descenders are not cut while
      the line rises; the negative margin keeps the heading's height as it was. */
   .motion-line-mask { padding-block: 0.14em; margin-block: -0.14em; }
@@ -385,6 +385,16 @@ dialog.image-preview[open]::backdrop { animation: preview-fade var(--duration-fa
     html[data-motion="on"] [data-process] .pr-step { view-timeline: --pr-step block; }
     html[data-motion="on"] [data-process] .pr-step::after { animation: rail-fill linear both; animation-timeline: --pr-step; animation-range: entry 70% exit 30%; }
     @keyframes rail-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    /* Live flow on the rail (L-115): while the section is live (on screen, motion on, not paused: islands/live-flow.ts), a dot
+       runs down each segment, one segment after the next. Across on a phone's sideways row, where the rail runs across. */
+    [data-process] .pr-pulse::before { content: ""; position: absolute; inset-block-start: -4px; inset-inline-start: -3px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--text-link); box-shadow: 0 0 0 2px var(--surface-page); opacity: 0; }
+    html[data-motion="on"] [data-process][data-flow-live] .pr-pulse::before { animation: pulse-down var(--duration-flow) linear calc(var(--i, 0) * var(--stagger-flow)) infinite; }
+    @keyframes pulse-down { 0% { inset-block-start: -4px; opacity: 0; } 10%, 90% { opacity: 1; } 100% { inset-block-start: calc(100% - 4px); opacity: 0; } }
+    @container (min-width: 320px) and (max-width: 519px) {
+      [data-process] .pr-pulse::before { inset-block-start: -3px; inset-inline-start: -4px; }
+      html[data-motion="on"] [data-process][data-flow-live] .pr-pulse::before { animation-name: pulse-across; }
+    }
+    @keyframes pulse-across { 0% { inset-inline-start: -4px; opacity: 0; } 10%, 90% { opacity: 1; } 100% { inset-inline-start: calc(100% - 4px); opacity: 0; } }
     /* Its drawings (home/process-art.ts): as a card comes up the screen, the marked lines draw themselves and the marked
        shapes settle in, one after another in the order each piece's --i gives, then everything stays. The score ring draws only to its mark (nine tenths). Never in the first
        view: the section is far down Home, and the range starts as the drawing enters. */

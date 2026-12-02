@@ -15,9 +15,13 @@
    Illustrations (owner request, 24 November 2026): each step's card carries a drawing of what the step produces
    (process-art.ts) on a canvas of dots: on top of the card on a phone, beside the phase and title from 600 px.
    The phase chips and each step's overline carry the phase's Lucide icon, so a step reads as part of its phase.
+   Live (L-115, 3 December 2026): with motion on, a dot runs down each rail segment, one segment after another, while the
+   section is on screen (motion.css [data-process] .pr-pulse, marked live by islands/live-flow.ts), with the Pause control
+   under the phase map. Without motion it is not drawn.
    States: the content is fixed, so there is no loading or empty state; a step may leave out its terms or its design-system
    line, and the branch may be left out (partial). All shown on /_states with the stress content. */
 import SectionArt from '../art/section-art.astro';
+import FlowControl from '../content/flow-control.astro';
 import Button from '../ui/button.astro';
 import { processHead, processSteps, processBranch, type ProcessStep } from '../../lib/process';
 import { PROCESS_ART, PHASE_ICONS } from './process-art';
@@ -52,7 +56,7 @@ const routeIcons = [
   svg('<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>', 20),
 ];
 ---
-<Tag id={id('process')} data-section={fixture ? undefined : ''} data-process="" aria-labelledby={fixture ? undefined : id('process-title')} class="pr">
+<Tag id={id('process')} data-section={fixture ? undefined : ''} data-process="" data-live-flow="" aria-labelledby={fixture ? undefined : id('process-title')} class="pr">
   <div class="cory-container pr-inner">
     <div class="pr-head" data-reveal="">
       <p class="cory-overline" style="margin: 0px;">{processHead.overline}</p>
@@ -66,6 +70,7 @@ const routeIcons = [
           {phases.map(p => <li class="pr-phase"><a class="ui-chip pr-phase-link" href={`#${id(`process-step-${p.at + 1}`)}`}><span class="pr-phase-icon" set:html={phaseIcon(p.phase)} />{p.phase}</a></li>)}
         </ol>
         <p class="pr-loop"><span class="pr-loop-icon" set:html={loopIcon} />{processHead.loop}</p>
+        <FlowControl note="The moving dots follow the work from one step to the next." />
       </div>
       <div class="pr-track">
       <p class="pr-thread"><span class="pr-thread-node" set:html={threadIcon} /><span class="pr-thread-text">{processHead.thread}</span></p>
@@ -73,6 +78,7 @@ const routeIcons = [
         {steps.map((s, i) => (
           <li class="pr-step" id={id(`process-step-${i + 1}`)} data-loop={loopsBack(i) ? '' : undefined}>
             {loopsBack(i) && <span class="pr-loop-mark" aria-hidden="true" set:html={loopIcon} />}
+            {i < steps.length - 1 && <span class="pr-pulse" aria-hidden="true" style={`--i: ${i}`} />}
             <span class="pr-node" aria-hidden="true"><bdi>{num(i)}</bdi>{(i === 0 || steps[i - 1].phase !== s.phase) && PHASE_ICONS[s.phase] && <span class="pr-node-phase" set:html={svg(PHASE_ICONS[s.phase], 14)} />}</span>
             <div class:list={['pr-card', s.hub && 'cory-ink pr-hub']}>
               <div class="pr-intro">
@@ -170,10 +176,13 @@ const routeIcons = [
   .pr-step:not(:last-child)::before, .pr-step:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: calc(var(--pr-node) / 2 - 1px); inset-block-start: 100%; block-size: var(--pr-gap); inline-size: 2px; border-radius: 1px; }
   .pr-step::before { background: var(--border-default); }
   .pr-step::after { background: var(--gradient-brand); transform-origin: 50% 0; }
+  /* The live dot's lane: the same box as the rail segment in every layout below; its dot is drawn only with motion on (motion.css). */
+  .pr-pulse { position: absolute; z-index: 1; inset-inline-start: calc(var(--pr-node) / 2 - 1px); inset-block-start: 100%; block-size: var(--pr-gap); inline-size: 2px; pointer-events: none; }
   .pr-node::after { content: ""; position: absolute; z-index: -1; inset-inline-start: calc(50% - 1px); inset-block-start: 100%; block-size: var(--space-3); inline-size: 2px; background: var(--border-default); }
   @container (min-width: 600px) {
     .pr-step { grid-template-columns: var(--pr-node) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
     .pr-step:not(:last-child)::before, .pr-step:not(:last-child)::after { inset-block: var(--pr-node) calc(-1 * var(--pr-gap)); block-size: auto; }
+    .pr-pulse { inset-block: var(--pr-node) calc(-1 * var(--pr-gap)); block-size: auto; }
     .pr-node::after { content: none; }
   }
   /* On a phone (a container of 320 to 519 px) the steps are the site's sideways card row (site.css [data-scroll-row], L-56),
@@ -185,6 +194,7 @@ const routeIcons = [
     .pr-steps { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-block-end: var(--space-2); }
     .pr-step { grid-template-rows: auto 1fr; }
     .pr-step:not(:last-child)::before, .pr-step:not(:last-child)::after { inset-block-start: calc(var(--pr-node) / 2 - 1px); inset-inline-start: var(--pr-node); inline-size: calc(100% - var(--pr-node) + var(--space-4)); block-size: 2px; }
+    .pr-pulse { inset-block-start: calc(var(--pr-node) / 2 - 1px); inset-inline-start: var(--pr-node); inline-size: calc(100% - var(--pr-node) + var(--space-4)); block-size: 2px; }
     .pr-steps > .pr-step::after { animation: none; transform: none; }
     /* The row gives every card the tallest card's height: the spare height goes after the words, so the terms and the
        design-system line make one band along the foot of every card. (Written as child selectors, since the base .pr-card

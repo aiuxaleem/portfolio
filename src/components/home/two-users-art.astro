@@ -7,11 +7,14 @@
    [data-two-users] .tu-flow); with reduced motion or without view timelines the drawing is simply there. The drawing is
    decorative; its three steps are written under it, so nothing is said by the picture alone. Also beside the statement of
    the landing pages (landing/landing-statement.astro, 25 November 2026); `suffix` keeps its marker ids unique where it
-   stands more than once on a page. */
+   stands more than once on a page.
+   Live (L-115, 3 December 2026): dots travel the three paths in order, ask, act, back, while motion is on
+   (islands/live-flow.ts), with the Pause control under the steps; the paths still draw themselves as before. */
+import FlowControl from '../content/flow-control.astro';
 interface Props { suffix?: string }
 const { suffix = '' } = Astro.props;
 ---
-<figure class="two-users-art" data-reveal="">
+<figure class="two-users-art" data-reveal="" data-live-flow="">
   <svg viewBox="0 0 400 300" class="tu-svg" aria-hidden="true" focusable="false">
     <defs>
       <marker id={`tu-tip-link${suffix}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tu-tip-link" d="M0 0 10 5 0 10z"></path></marker>
@@ -50,6 +53,10 @@ const { suffix = '' } = Astro.props;
     <path class="tu-flow tu-flow-ask" pathLength="1" d="M104 252C160 280 232 282 282 252" marker-end={`url(#tu-tip-muted${suffix})`}></path>
     <path class="tu-flow tu-flow-act" pathLength="1" d="M318 194C312 168 280 150 238 144" marker-end={`url(#tu-tip-link${suffix})`}></path>
     <path class="tu-flow tu-flow-back" pathLength="1" d="M134 146C100 154 76 168 70 186" marker-end={`url(#tu-tip-strong${suffix})`}></path>
+    <path class="tu-route" data-flow="" d="M104 252C160 280 232 282 282 252"></path>
+    <path class="tu-route" data-flow="" d="M318 194C312 168 280 150 238 144"></path>
+    <path class="tu-route" data-flow="" d="M134 146C100 154 76 168 70 186"></path>
+    <g data-flow-dots=""></g>
   </svg>
   <figcaption class="tu-steps">
     <ol>
@@ -58,6 +65,7 @@ const { suffix = '' } = Astro.props;
       <li><span class="tu-key tu-key-back" aria-hidden="true"></span>The handoff: you confirm, sign in or pay</li>
     </ol>
   </figcaption>
+  <FlowControl note="The moving dots follow the three steps." />
 </figure>
 
 <style>
@@ -76,6 +84,8 @@ const { suffix = '' } = Astro.props;
   .tu-antenna { stroke: var(--action-solid); stroke-width: 2.5; stroke-linecap: round; }
   .tu-spark { fill: var(--text-link); }
   .tu-flow { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+  .tu-route { fill: none; stroke: none; }
+  .tu-svg :global(.flow-dot) { fill: var(--text-link); stroke: var(--surface-page); stroke-width: 2; }
   .tu-flow-ask { stroke: var(--text-muted); }
   .tu-flow-act { stroke: var(--text-link); }
   .tu-flow-back { stroke: var(--text-strong); }
