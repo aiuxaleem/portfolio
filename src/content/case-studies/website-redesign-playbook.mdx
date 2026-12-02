@@ -1,0 +1,238 @@
+---
+title: A website redesign playbook I now run on every project
+index: "12"
+category: AI workflow · Design process
+lead: I turned two months of redesigning my own portfolio with Claude Code into a nine-phase playbook. Written rules, a quality gate on every page and judges who did not do the work make a redesign repeatable, and I now start my projects at work from it.
+cover:
+  src: ../../assets/cases/redesign-playbook-cover.png
+  alt: "Cover: The redesign playbook I run on every project. Beside the headline, a dark panel draws the process: nine phases, Kickoff, Audit, System, Plan and Build in a row, then Gate, Polish, Review and Ship coming back, a loop under Review marked under 9: fix, judge again, and a dashed line from Ship back to Kickoff marked lessons go into the rules file. Chips read 9 phases, 8 review tasks and 10 rules that become checks."
+role: Lead AI Product Designer, author of the process
+company: Personal project (this portfolio), now my starting point at work
+timeline: Oct to Dec 2026
+team: Me, Claude Code as the builder, and fresh Claude agents as judges and test participants
+platform: Any website. Proven on this site, its admin, two audience websites and its Arabic pages, in light and dark, from 320 px to 1920 px
+stack:
+  - Claude Code
+  - Claude Design
+  - Astro
+  - Playwright
+  - axe-core
+  - Lighthouse
+tldr:
+  - A redesign with an AI coding agent in nine phases. Every phase stops for my approval, and phases 0 to 3 change no page at all.
+  - "At kickoff the agent asks one question first: which design system? Path A builds on mine; Path B extracts the site's own and locks it."
+  - Ten rules carry the method. The most important two are that every rule becomes an automated check, and that a rating only counts when it comes from a judge who did not do the work.
+  - "On this site the gate runs every page at ten sizes in both themes (3,216 views in a full run). Of eight independent review tasks, three reached 9 of 10; the others stopped at 7 to 8.5, held there by material only I can supply."
+  - The whole method, with every prompt, is a page set in my design system, and I now start my projects at work from it.
+ownership:
+  owned: The process itself, its ten rules and its bar, every approval between phases, the brand and design system it builds on, and the decision to stop a review loop when what is missing is my own material.
+  workedWith:
+    - Claude Code, which ran each phase, built the gate and kept the records
+    - Fresh Claude agents as judges and usability participants, given the rendered pages only
+  declined:
+    - Letting the agent that did the work rate it
+    - A check weakened or skipped to make a run pass
+    - Any figure, client or outcome that has no source
+context:
+  problem: "An AI coding agent can redesign a site in days, and it drifts in exactly the places a hiring manager or a client looks: a number nobody can source, a button in a fourth style, a contrast failure on page forty in the dark theme, and \"done\" with nothing behind it. Each new project started again from a blank prompt, and the lessons of the last one lived only in my head."
+  business: My portfolio is how hiring managers meet my work, so the way it is built is part of the proof. At work I design across several products and brands. I needed one way of running a redesign with an agent that holds the same bar every time, that someone else can follow, and that leaves a record a reviewer can check.
+  constraints:
+    - "A locked design language: existing tokens and components only; a new token needs my approval."
+    - WCAG 2.2 AA in both themes, every state, every width from 320 px.
+    - "Nothing invented: an unknown fact stays a marked placeholder, and a production build that still shows one fails."
+    - "Four copies kept in step: my folder, the private repository, the live site and the public copy."
+    - "One laptop: a full quality run takes hours and slows the machine while it runs."
+research:
+  summary: The playbook is written from the record of my own redesign, not from memory. The project kept a read-only audit, a numbered log of every deviation with the rule that forced it, and a verification report for every phase with its measured evidence. I read those records back and kept only what had earned its place.
+  insights:
+    - "Looking first paid for itself. The first audit, on 4 October 2026, changed no file: it read all 156 files, opened 92 images and measured 220 views (11 routes, 10 screen sizes, 2 themes). Every later decision could point at it."
+    - An agent grading its own work is generous. In the illustrations round a fresh reviewer scored my second pass lower than my first, 7 then 6.5, and named why; that made the third pass better.
+    - Most of the lost time came from a handful of mistakes that repeated, such as a stylesheet order that differed between development and the live build, or a focus ring hidden under a picture. Each became a rule or a check, and the playbook carries all of them as its lessons table.
+    - "The last points of a rating come from the owner, not the code. In the second round of usability testing every participant completed every task, yet ratings stayed at 6 to 8. What held them down was mine to supply: a resume file that disagreed with the site, the booking page, a customer-facing AI case study and a price signal for clients."
+process:
+  summary: "Nine phases, each ending the same way: the checks pass, the work is committed, a short report, and the agent stops until I approve. Phase 7 is a loop that runs until every rating reaches 9 or what is missing is mine to supply, and every lesson goes back into the rules file."
+  steps:
+    - title: 0. Kickoff and the rules file
+      body: "Before any code, the agent asks which design system to use, then writes CLAUDE.md for the project from a template: the design lock, the accessibility, contrast, overflow, state and performance bars, the evidence rule and the finish routine. It reads this file at the start of every session, so a one-line prompt later carries the whole standard."
+    - title: 1. A read-only audit
+      body: "Four documents and nothing else: the design language as it is, every defect and proposal as a numbered row awaiting my approval, a review against Nielsen's heuristics and the Laws of UX, and a steps audit of how many clicks each kind of visitor needs to reach their goal. The audit opens by saying what it did not check."
+    - title: 2. One source of truth for the design
+      body: "Path A maps the site onto my published design system and copies its tokens in. Path B clusters the live site's values into primitive, semantic and component tokens, fixes failing contrast by lightness only, and publishes the result as a design-system artifact. Either way the design is locked only after I approve it."
+    - title: 3. The plan
+      body: "A document, not code: the stack and why, the content model, the folder structure, how to migrate with zero visual change, which phase fixes which approved finding, what the gate will check, the URLs, and the questions only I can answer. The information architecture is designed here too."
+    - title: 4. Build in a fixed order
+      body: "The harness and baseline screenshots first, then a migration that changes nothing visible, then the approved fixes one group at a time: accessibility and theme, performance, states and the states page, new pages, and only then the enhancements I approved, each with a before and after."
+    - title: 5. Every rule becomes a check
+      body: "One command, npm run quality, turns the rules file into tests on every route found in the sitemap, at ten screen sizes in both themes: types and placeholders, budgets, axe, contrast in every state, layout, a keyboard walk, zoom and text spacing, images and metadata, links and structured data, emulated phones, Lighthouse and a visual diff. When a defect reaches the live site, the check that would have caught it is added before the fix."
+    - title: 6. Motion, writing and polish
+      body: "Motion lives in one stylesheet of tokens, the first view stays CSS, and reduced motion keeps only fades. A senior UX writer's review returns its edits as data that a script applies only where the old text occurs exactly once; facts it questions come to me, never as guesses."
+    - title: 7. Eight reviews, judged from 1 to 10
+      body: "Heuristics, information architecture, writing, responsive and every browser, usability with five personas who disagree with each other, sitemap and links, metadata and search, and readiness for AI agents. Each judge is a fresh agent with the rendered pages and a brief. Below 9, the site fixes what it can and a new judge looks again."
+    - title: 8. Ship and keep every copy in step
+      body: "Work happens on a branch, is merged and published in the same session, and the live site is fetched to prove the change is there. The session report ends with the sync result, which has to read IN STEP."
+  images:
+    - src: ../../assets/cases/redesign-playbook-page.png
+      alt: "The playbook's first screen, set in my design system: a navy ink panel with the overline A process for redesigning any website with Claude, the title Website Redesign Playbook with Playbook in the blue-to-cyan gradient, a lead paragraph, the byline, the buttons Start a redesign and Definition of done, and the nine-phase diagram on the panel below."
+      caption: The playbook as a page in my design system, on its own ink panel, with the process drawn under the title.
+    - src: ../../assets/cases/redesign-playbook-rules.png
+      alt: "The section Ten rules did more for the result than any single design choice: ten white cards in two columns, each numbered on a gradient tile. Look before you change, Lock the design language, Two kinds of change never mixed, Never invent content, Evidence not adjectives, Rules become checks, Independent judges set the score, Write for the reader who decides, Design for the person and the agent, Keep every copy in step."
+      caption: The ten rules, which go into a new project's rules file on day one.
+    - src: ../../assets/cases/redesign-playbook-audit.png
+      alt: "Phase 1, The read-only audit, tagged Changes no page: a table of the four documents it produces (design audit, audit findings, heuristic review, steps audit), each with what it answers and its prompt number, and below it Prompt 1.1 in a code block with a Copy button."
+      caption: A phase as the playbook presents it, with what it produces and the prompt to paste.
+ai:
+  summary: The agent builds and tests, separate agents judge, and I set the bar and make every call that is mine to make.
+  behaviour:
+    - Claude Code reads the rules file and the audit log before each phase, works on a branch, measures before it changes anything, runs the gate, and writes the record.
+    - Judges and test participants are fresh agents given the rendered pages and a persona or a role, never the code or my opinion. Every finding they report is checked in the code before anyone acts on it.
+  trust:
+    - Every claim of done carries a measured value, a passing check or a screenshot path; what was not verified is said so.
+    - Every deviation from the design is a numbered row with the rule that forced it, so any of them can be reversed.
+    - Ratings are recorded as the judges gave them, including the ones that went down.
+  humanInLoop: |-
+    I answer the kickoff question and approve the rules file, the audit findings, the design system and the plan before anything is built.
+    I approve each phase before it goes live, after the gate and the review.
+    I supply the facts and the material no agent can: names, dates, figures with a source, the resume, the case studies.
+  guardrails:
+    - "Design lock: existing tokens and components only."
+    - "Never invent content: placeholders for unknown facts, and a production build that shows one fails."
+    - Never weaken, skip or delete a check to make it pass.
+    - "No force-push or history rewrite; nothing live without my word."
+    - A design-system artifact is linked only after it is shared and checked to hold nothing private.
+  failureStates:
+    - "A busy machine gives noisy timing: a tap that takes 1.7 seconds under load passes alone. The playbook says to run the full gate alone and to rerun a timing failure alone before treating it as real."
+    - "A long test page can outgrow the run: one states page took more than 25 minutes a view before it was split into parts."
+    - "A fold that a judge asks for can hide the very thing a page exists to show. Shortening by hiding is now a question for the owner, not a default."
+  evaluation: |-
+    The gate: npm run quality must end with PASSED; the full run before a release, not only the quick one.
+    Independent review: a 1 to 10 rating per task from fresh judges, repeated after each round of fixes, with the bar at 9.
+    Usability: five persona participants with task success, wrong turns and a SUS score.
+    A visual diff against the approved baseline, so a change to an existing page is either approved or a bug.
+decisions:
+  - decision: Ask which design system to use before writing anything.
+    tradeoff: One question at the start blocks the agent for a moment. Without it the agent picks a look for you, and every later phase builds on that guess.
+  - decision: Make the first phase read-only.
+    tradeoff: Findings, and no visible change, before anything is built. In return every later decision cites evidence, and nothing is fixed that was not first measured and approved.
+  - decision: Keep defects and enhancements apart.
+    tradeoff: Taste changes wait for approval even when they look obvious. Defects get the smallest fix at once, and the look never drifts without a recorded reason.
+  - decision: Rate with judges who did not do the work, and stop at 9 or at the owner's material.
+    tradeoff: Scores come out lower and the loop takes more rounds. They are believable, and they separate what the code can fix from what only I can supply.
+outcomes:
+  summary: "On this site the playbook's gate runs every page at ten sizes in both themes, and its final review programme ended with three of eight tasks at 9 of 10 (sitemap and links, metadata and search, readiness for AI agents), responsive and every browser at 8.5, heuristics and writing at 8, information architecture at 7.5 and usability at 7. What holds the last four below 9 is listed as my material: the resume file, which is now printed from the site itself, the booking page, a customer-facing AI case study and a price signal for clients. I now start my projects at work from the same playbook; their details stay with the company."
+  metrics:
+    - value: 9/10
+      label: Sitemap and links, metadata and search, and readiness for AI agents, each rated by independent judges
+      kind: outcome
+      source: The project's verification report, section 50, 29 to 30 Nov 2026
+      verified: true
+    - value: 76 to 0
+      label: Cross-browser failures in Chromium, WebKit and Firefox, from 4 causes, all fixed and rechecked in all three engines
+      kind: outcome
+      source: The project's verification report, section 50, 30 Nov 2026
+      verified: true
+    - value: "3,216"
+      label: Page views a full gate run checks, every route at ten sizes in both themes
+      kind: output
+      source: The project's audit findings, L-109, 1 Dec 2026
+      verified: true
+    - value: "5,194"
+      label: Links and files on 133 pages, every one resolving, checked on every run
+      kind: output
+      source: Quality gate step 3f, 2 Dec 2026
+      verified: true
+quote: Every rule becomes a check, and every rating comes from someone who did not do the work.
+reflection:
+  summary: The playbook works because quality is never left to a prompt. The rules file holds the standard, the gate enforces it on every page, the judges measure it, and the prompts only say what changed.
+  learnings:
+    - Collect the owner's facts and material in Phase 0, not at the end. The code reached 9 long before the evidence did.
+    - Shorten a page by editing, not by hiding the work it exists to show. I asked for every step of my process to be visible again after a fold that reviewers had asked for.
+    - Every lesson that costs time once goes into the rules file with a date and a number, so it never costs time twice.
+    - Next time I would run the review programme on smaller slices of the site. Long gates on one laptop cost hours, and smaller phases mean shorter waits.
+order: 0
+featured: true
+heroStack: true
+seo:
+  title: A website redesign playbook for designing with Claude Code
+  description: The nine-phase process I use to redesign any website with Claude Code, with written rules, a quality gate on every page and independent judges.
+---
+
+## How to read this
+
+This case study is about a process, not a single screen. The process came out of redesigning this portfolio with Claude Code between 4 October and 2 December 2026, written down as a playbook on 1 December, and I now use it as the starting point for my projects at work. A person can read it top to bottom. An agent can follow **The playbook in short** below as steps to carry out. The full playbook, with every prompt and the rules-file template, is a page set in my design system; the pictures in the process section show it.
+
+## The process in one picture
+
+<Diagram name="redesignPlaybook" caption="The nine phases. Every phase stops for approval; Review loops until every rating reaches 9 or what is missing is the owner's material; the lessons of each project go back into the rules file." />
+
+Phases 0 to 3 change no page. They produce the rules, the evidence and the plan, so that by the time the first page changes, everyone knows what the design is, what is wrong with it, what will be fixed in which order, and how a fix will be proven.
+
+## The one question at kickoff
+
+Before it writes anything, the agent asks which design system to use. There are two answers, and the rest of the process is the same for both.
+
+| Aspect | Path A: my design system | Path B: the site's own |
+| --- | --- | --- |
+| When | A new client, a rebrand, or a site with no real system | The brand must stay recognisable |
+| Source of truth | My published design-system artifact | Tokens and components extracted from the live site, then published as an artifact |
+| What Phase 2 produces | A map from the site's content to my components | A design audit, a token file and a component inventory |
+| What gets locked | My tokens and components | The extracted tokens, after contrast fixes I approve |
+
+## The ten rules
+
+1. **Look before you change.** The first phase is read-only, and every later decision cites it.
+2. **Lock the design language.** New pages use existing tokens and components; a new token needs approval.
+3. **Two kinds of change, never mixed.** A defect gets the smallest visual fix; an enhancement stays a proposal until approved.
+4. **Never invent content.** A missing fact is a placeholder, and the production build refuses to ship one.
+5. **Evidence, not adjectives.** No "done" without a measured value, a passing check or a screenshot.
+6. **Rules become checks.** The gate enforces every rule on every page, in both themes, at every width.
+7. **Independent judges set the score.** The agent that did the work does not rate it.
+8. **Write for the reader who decides.** Who this is, what level, what to do next, within five seconds.
+9. **Design for the person and the agent.** Landmarks, structured data and `llms.txt` are part of the design.
+10. **Keep every copy in step.** Folder, repository, live host and public copy end every session on the same commit.
+
+## What a phase looks like
+
+Every phase is one prompt with placeholders. This is the one that starts a project:
+
+```text
+We are redesigning {site name} ({address}) using my Website Redesign Playbook.
+Read the whole playbook first. We follow its phases in order, starting with Phase 0.
+Before anything else, ask me which design system to use for this redesign: the link to a
+design-system artifact (Path A), or extract the site's own (Path B). Wait for my answer.
+The owner is {who}; the goal is {one sentence}; the visitors are {audiences}.
+Run Prompt 0.1 now: write CLAUDE.md for this project from the playbook's template, then stop.
+```
+
+And this is the judge brief that keeps the ratings honest, one copy per judge:
+
+```text
+You are an independent senior {role} rating {aspect} of {site} for {audiences}.
+Judge the rendered pages in a real browser; do not read the source code. Be demanding and
+calibrated: 9 means a demanding expert in your field finds nothing above minor polish; 7 means
+several real problems a visitor would notice. Take screenshots and look at each one before you
+judge. Never submit a form, never sign in. Report your rating with a one-paragraph justification,
+then findings, most severe first, each with a fix inside the site's existing look.
+```
+
+## The playbook in short
+
+For an agent running a redesign on a designer's behalf:
+
+1. Ask which design system to use, and wait. Write the rules file from the template, then stop for approval.
+2. Audit without changing anything: the design language, numbered findings, a heuristic review and a steps audit. Say what was not checked.
+3. Lock one source of truth for the design (Path A or Path B) and stop for approval.
+4. Write the plan, including the information architecture, and stop for approval.
+5. Build in order: harness and baseline, an invisible migration, the approved defects, performance, states, new pages, then approved enhancements.
+6. Turn every rule into a check in one quality command that ends with PASSED. Never weaken a check.
+7. Add motion and the writing review inside their own rules.
+8. Run the eight reviews with fresh judges; fix and judge again below 9; list what only the owner can supply.
+9. Merge, publish, fetch the live site, and end with the sync result. Put every lesson back into the rules file.
+
+## What did not work the first time
+
+- **Self-rating.** The first answers to "rate your work" came from the agent that did the work. Independent judges were stricter, and theirs are the only scores here.
+- **Facts in two places.** The resume file and the site disagreed on name, title and figures, and three of five test participants raised it. The rule now is one list of owner facts from Phase 0, and the resume file is printed from the site.
+- **Folding what the page is for.** Judges found Home too long, so sections were folded behind a button. I wanted every step of my process seen, so it is unfolded again, and folding is now my decision.
+- **A busy machine.** Full gates failed on timing while other work ran on the same laptop. The rule is to run the full gate alone and rerun a timing failure alone before fixing it.
+
+How the prompts themselves worked, day to day, is in the case study [Redesigning a live product by iterative prompting](/case-studies/iterative-prompting-design-method). The quality gate has its own post, [The quality gate behind my portfolio](/blog/portfolio-quality-gate).

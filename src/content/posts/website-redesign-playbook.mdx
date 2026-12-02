@@ -1,0 +1,93 @@
+---
+title: How I redesign any website with Claude Code, in nine phases
+subtitle: The playbook I wrote from two months of redesigning my own site, and now start every project from
+excerpt: A redesign with an AI coding agent drifts unless the rules are written down, checked on every page and judged by someone who did not do the work. Here are the nine phases, the ten rules and the prompts I paste.
+category: AI-assisted design
+tags:
+  - AI-assisted design
+  - Claude Code
+  - Design systems
+  - Design process
+  - Portfolio
+published: 2026-12-02
+updated: 2026-12-02
+cover:
+  src: ../../assets/posts/website-redesign-playbook.png
+  alt: "Cover: the headline How I redesign any website with Claude beside a dark panel that draws the process: nine phases, Kickoff, Audit, System, Plan and Build in a row, then Gate, Polish, Review and Ship coming back, a loop under Review marked under 9: fix, judge again, and a dashed line from Ship back to Kickoff marked lessons go into the rules file."
+seo:
+  title: How I redesign any website with Claude Code, in nine phases
+  description: The nine-phase playbook I use to redesign websites with Claude Code, with a rules file, a quality gate on every page and judges who did not do the work.
+---
+
+This post is for designers and design leads who redesign websites with an AI coding agent and want the result to hold up when a demanding reader looks closely. By the end you will have the nine phases I run, the ten rules that make them work, and the first prompt to paste into Claude Code on your next project.
+
+## The problem
+
+Between October and December 2026 I redesigned this portfolio with Claude Code: the public site, an admin area, two websites for different audiences and pages in Arabic. The agent was fast. It was also confident in exactly the places that matter to a hiring manager or a client: a figure with no source, a button in a fourth style, a dark-theme contrast failure on a page nobody had opened, and "done" with nothing behind it.
+
+The bigger problem showed up when I started the next project. Everything I had learned lived in one project's files and in my head. A new site meant a blank prompt again.
+
+## What I did
+
+I read back the project's own records and wrote down only what had earned its place:
+
+1. A rules file the agent reads at the start of every session.
+2. Nine phases, each ending with the same routine and a stop for my approval.
+3. Ten rules, each of which becomes an automated check.
+4. Prompts with placeholders, one per phase, that anyone can paste.
+5. A lessons table: every mistake that cost time once, and the rule it became.
+
+### 1. Ask one question before anything else
+
+The first message tells the agent to read the playbook and then ask which design system to use. There are two answers. **Path A** builds on my own published design system, for a new client, a rebrand or a site with no real system. **Path B** extracts the site's own tokens and components, fixes failing contrast by lightness only, and locks that, for a brand that must stay recognisable. Everything after this question is the same for both.
+
+### 2. Change nothing for the first four phases
+
+Phases 0 to 3 produce the rules file, a read-only audit, the locked design system and a written plan. My own audit, on 4 October 2026, read all 156 files, opened 92 images and measured 220 views (11 routes, 10 screen sizes, 2 themes) without changing a line. Every finding went into a numbered log as a defect or an enhancement, each waiting for my approval. Every later decision could point back at it.
+
+### 3. Turn every rule into a check
+
+The rules say things like "text at 4.5:1 in every state", "no sideways scroll from 320 px", "nothing uploaded is ever cropped" and "never invent a fact". One command, `npm run quality`, tests all of them on every page it finds in the sitemap, at ten screen sizes in both themes. On my site a full run checks 3,216 page views, and every run resolves 5,194 links and files on 133 pages. A check is never weakened to make it pass. When a defect reaches the live site, the check that would have caught it is added first.
+
+### 4. Let someone else set the score
+
+The agent that did the work does not rate it. Each of eight review tasks (heuristics, information architecture, writing, every browser, usability, links, search, readiness for AI agents) goes to fresh agents that see only the rendered pages and a brief. Below 9, the site fixes what it can and a new judge looks again. The loop stops at 9, or when what is missing is material only the owner can supply.
+
+### 5. Keep every copy in step
+
+Work happens on a branch, is merged and published in the same session, and the live site is fetched to prove the change is there. The last line of every session report is the sync result, and it has to read IN STEP.
+
+## What happened
+
+On my own site the final review programme ended with three of the eight tasks at 9 of 10: sitemap and links, metadata and search, and readiness for AI agents. Responsive and every browser reached 8.5, after a run in Chromium, WebKit and Firefox found 76 failures from 4 causes and all of them were fixed and rechecked. Heuristics and writing reached 8, information architecture 7.5 and usability 7.
+
+The usability number taught me the most. In the second round every participant completed every task, yet ratings stayed at 6 to 8. What held them down was mine to supply: a resume file that disagreed with the site, the booking page, a customer-facing AI case study and a price signal for clients. The code could reach 9 well before the evidence did. The resume file is now printed from the site itself, so the two cannot disagree again.
+
+I now start my projects at work from the same playbook.
+
+<Callout title="The two rules that did the most">
+Every rule becomes a check, and every rating comes from someone who did not do the work. The rest of the playbook exists to make those two possible.
+</Callout>
+
+## What I would do differently
+
+Collect the owner's facts and material in the first phase, not at the end. The last points of every rating came from evidence, not from code.
+
+Shorten a page by editing, not by hiding the work it exists to show. Reviewers found my Home page too long, so sections were folded behind a button. I wanted every step of my process seen, so they are open again, and folding is now a decision the owner makes.
+
+## Try it yourself
+
+Make a folder for the new site, open Claude Code in it, fill in the braces and send this:
+
+```text
+I am redesigning {site name} ({address}). The owner is {who}, and the site's goal is {one sentence}.
+Its visitors are {audiences}; the one who decides is {audience}. Tone: {e.g. credible, specific, calm}.
+Before anything else, ask me which design system to use: the link to a design-system artifact
+(Path A), or "extract the site's own" (Path B). Wait for my answer.
+Then write CLAUDE.md for this project: the design lock (existing tokens and components only),
+WCAG 2.2 AA in both themes at every width from 320 px, never invent a fact (mark an unknown one for me to fill in),
+no "done" without a measured value or a passing check, and a finish routine for every phase:
+build, checks, commit, report, stop. Show it to me. Do not change any other file yet.
+```
+
+Then correct every fact in the rules file it writes before you let it touch a page. From there, the next prompt is a read-only audit that changes nothing and numbers every finding for your approval. The whole process, with the ten rules, the phases and the decisions behind them, is in the case study [A website redesign playbook I now run on every project](/case-studies/website-redesign-playbook). How the gate works in detail is in [The quality gate behind my portfolio](/blog/portfolio-quality-gate).
