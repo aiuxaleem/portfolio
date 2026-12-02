@@ -28,7 +28,7 @@ export interface ProcessStep {
 export interface ProcessRoute { title: string; body: string }
 
 export const processHead = {
-  overline: 'Process',
+  overline: 'My Design Process',
   title: 'From brief to live build, with the design system in every step',
   lead: 'I follow design thinking and stay with the work until it is live. When AI can draw a screen in seconds, the design system is what keeps every screen consistent, accessible and ready to build, so it runs through every step.',
   phasesLabel: 'Design thinking phases',

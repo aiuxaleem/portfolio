@@ -54,10 +54,7 @@ export const SUB_SITES: Record<SubSite, SubSiteConfig> = {
       { key: 'home', label: 'Services', href: '/' },
       { key: 'case-studies', label: 'Case studies', href: '/case-studies' },
       { key: 'work', label: 'Projects', href: '/work' },
-      { key: 'resources-group', label: 'Resources', children: [
-        { key: 'resources', label: 'UX Library', href: '/resources', blurb: 'Tools, references and reading for AI product design' },
-        { key: 'ai-tools', label: 'AI tools', href: '/ai-tools', blurb: 'AI tools for product teams, by what they help with' },
-      ] },
+      /* The UX Library and AI tools are in the footer's Resources column, not the header (L-111, as on the main site). */
       { key: 'about', label: 'About', href: '/about' },
     ],
     cta: { label: "Let's talk", href: '/contact' },

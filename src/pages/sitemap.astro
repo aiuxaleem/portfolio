@@ -1,5 +1,5 @@
 ---
-/* /sitemap: every page of the site on one page, in the header's groups (Work, Writing, Resources, About; L-100),
+/* /sitemap: every page of the site on one page, in the header's groups (Work, Writing, About; L-100) with Resources after Writing (out of the header since L-111),
    with each project, case study and blog post listed under its section. Linked from the foot of every page. The XML
    sitemap for search engines is /sitemap-index.xml. */
 import PageLayout from '../layouts/page-layout.astro';
@@ -19,7 +19,10 @@ const under: Record<string, { label: string; href: string }[]> = {
 type Link = { label: string; href: string; blurb?: string };
 const groups: { title: string; links: Link[] }[] = [];
 const loose: Link[] = [];
-for (const n of site.nav) {
+/* The header's groups, with Resources after Writing: the header no longer holds it (L-111), this page still does. */
+const writing = site.nav.findIndex(n => n.key === 'my-resources');
+const entries = [...site.nav.slice(0, writing + 1), site.resources, ...site.nav.slice(writing + 1)];
+for (const n of entries) {
   if (isGroup(n)) groups.push({ title: n.label, links: n.children });
   else loose.push(n);
 }

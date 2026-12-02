@@ -55,12 +55,6 @@ export const site = {
       { key: 'articles', label: 'Articles', href: '/articles', blurb: 'Longer pieces published on LinkedIn' },
       { key: 'videos', label: 'Videos', href: '/videos', blurb: 'Talks and reviews on designing AI products' },
     ] },
-    { key: 'resources-group', label: 'Resources', children: [
-      { key: 'resources', label: 'UX Library', href: '/resources', blurb: 'Tools, references and reading for AI product design' },
-      { key: 'ai-tools', label: 'AI tools', href: '/ai-tools', blurb: 'AI tools for designers, by what they help with' },
-      { key: 'design-systems', label: 'Public Design Systems', href: '/design-systems', blurb: 'The public design systems worth studying' },
-      { key: 'claude-skills', label: 'Claude Skills Directory', href: '/claude-skills', blurb: 'The best Claude skills for designers, kept up to date' },
-    ] },
     /* Every page has one place, the same in the header, the footer and the sitemap (task 2 of the owner's programme, 29 November
        2026, L-100): Videos is writing in video; Resume, Now and Services sit under About, so the header shows them and its
        underline on those pages points to a menu that holds them. */
@@ -70,6 +64,15 @@ export const site = {
       { key: 'now', label: 'Now', href: '/now', blurb: 'What I am building and learning now' },
     ] },
   ] as NavEntry[],
+  /* The resource directories are for peers and search, not for the hiring manager the header serves, so since L-111 (owner's
+     choice, 2 December 2026: depth over breadth) they are out of the header and its phone menu. They keep their addresses and
+     are listed in the footer and on /sitemap, which takes this group after Writing. */
+  resources: { key: 'resources-group', label: 'Resources', children: [
+    { key: 'resources', label: 'UX Library', href: '/resources', blurb: 'Tools, references and reading for AI product design' },
+    { key: 'ai-tools', label: 'AI tools', href: '/ai-tools', blurb: 'AI tools for designers, by what they help with' },
+    { key: 'design-systems', label: 'Public Design Systems', href: '/design-systems', blurb: 'The public design systems worth studying' },
+    { key: 'claude-skills', label: 'Claude Skills Directory', href: '/claude-skills', blurb: 'The best Claude skills for designers, kept up to date' },
+  ] } as NavGroup,
   cta: { label: "Let's talk", href: '/contact' },
   /** The footer's columns: every page a visitor may look for, grouped the way the header groups them. */
   footer: [
