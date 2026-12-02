@@ -16,28 +16,9 @@ const { lang = 'en', fixture } = Astro.props;
 const snap = lang === 'ar' ? skillsAr : skills;
 const html0 = fixture ? snap.html.replace(/^<section /, '<div ').replace(/<\/section>\s*$/, '</div>').replace(' id="skills"', ` id="skills-${fixture}"`).replace(' aria-labelledby="skills-title"', '').replace(' id="skills-title"', ` id="skills-title-${fixture}"`) : snap.html;
 const full = bentoTools(themeColours(html0), lang === 'en');
-/* Home shows the intro and the first three areas; the rest, and the tools, are on About, where the section is in full (owner,
-   30 November 2026, L-102: every IA judge found Home too long, and About repeats this section). The Arabic Home and /_states
-   keep the whole section. Nothing is deleted: the link names what is on About. */
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
-function foldToAbout(src: string, keep = 5): string { /* the intro and four areas fill the bento's rows */
-  const at = src.indexOf('class="cory-bento"'); if (at < 0) return src;
-  const ulStart = src.lastIndexOf('<ul', at);
-  /* The bento list's end: its own closing tag, counting the lists inside its cards. */
-  const ulRe = /<(\/?)ul\b[^>]*>/g; ulRe.lastIndex = ulStart; let ulDepth = 0, ulEnd = -1, u: RegExpExecArray | null;
-  while ((u = ulRe.exec(src))) { ulDepth += u[1] ? -1 : 1; if (ulDepth === 0) { ulEnd = u.index; break; } }
-  if (ulEnd < 0) return src;
-  /* Its cards: the list items at the top level of it. */
-  const re = /<(\/?)li\b[^>]*>/g; re.lastIndex = ulStart; let depth = 0, m: RegExpExecArray | null; const tops: { start: number; end: number }[] = [];
-  while ((m = re.exec(src)) && m.index < ulEnd) { if (!m[1]) { if (depth === 0) tops.push({ start: m.index, end: -1 }); depth++; } else { depth--; if (depth === 0) tops[tops.length - 1].end = m.index + 5; } }
-  if (tops.length <= keep || tops.some(t => t.end < 0)) return src;
-  const removed = src.slice(tops[keep].start, tops[tops.length - 1].end);
-  const areas = [...removed.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(h => h[1].replace(/<[^>]+>/g, '').trim()).filter(t => !/^Tools\b/.test(t)).length;
-  const link = `<p style="margin: var(--space-5) 0 0;"><a data-link class="post-back" href="/about#expertise-title" style="font-size: var(--text-body-md);"><span>${WORDS[areas] ?? areas} more areas, and the tools I use every day, are on About</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></p>`;
-  /* The cards after the kept ones leave the grid; the link follows the list, outside the bento, so it takes no card's height. */
-  return src.slice(0, tops[keep].start) + src.slice(tops[tops.length - 1].end, ulEnd + 5) + link + src.slice(ulEnd + 5);
-}
-const html = lang === 'en' && !fixture ? foldToAbout(full) : full;
+/* Every area and the tools show on Home, as on About and the Arabic Home (owner, 2 December 2026, L-113, reversing the fold of
+   L-102, as L-112 did for the process). */
+const html = full;
 ---
 <Fragment set:html={html} />
 <style is:inline set:html={snap.css}></style>
