@@ -2,7 +2,8 @@
    the way a live path diagram shows work moving through a system. A block marked [data-live-flow] holds one or more
    invisible route paths (path[data-flow]) and a layer for the dots (g[data-flow-dots]), drawn under the cards so a dot shows
    in the gaps and along the loops and passes beneath a card. A block may instead draw its dots in CSS (Home's process
-   rail): this script then only marks it live.
+   rail, [data-flow-pulse]): this script then marks it live and, while motion is on, gives each CSS dot the time its own
+   segment takes at the same pace (--pulse-dur), so the rail's dots move as calmly as a diagram's (owner, 3 December 2026).
    The dots say only which way the flow runs; the diagram's words are read out in its place, so nothing depends on them.
    They run only while all of these hold: motion is on (html[data-motion="on"], never under reduced motion, never in the
    checks), the block is on screen, the tab is visible, and the visitor has not pressed Pause. They may run for as long as
@@ -43,6 +44,12 @@ function setup(el: HTMLElement): Block {
   const routes = Array.from(el.querySelectorAll<SVGPathElement>('path[data-flow]')).map((p, i) => ({ el: p, length: p.getTotalLength(), offset: i * (GAP / 4) }));
   let visible = false, frame = 0, startedAt = 0, scale = 1;
   const dots = new Map<string, SVGCircleElement>();
+  const pulses = Array.from(el.querySelectorAll<HTMLElement>('[data-flow-pulse]'));
+  function pace() {
+    if (!motionOn()) return;
+    pulses.forEach(p => { const q = p.getBoundingClientRect(), len = Math.max(q.width, q.height); if (len > 0) p.style.setProperty('--pulse-dur', (len / SPEED).toFixed(2) + 's'); });
+  }
+  if (pulses.length) new ResizeObserver(pace).observe(el);
 
   function clear() { dots.forEach(c => c.remove()); dots.clear(); }
   function tick(now: number) {

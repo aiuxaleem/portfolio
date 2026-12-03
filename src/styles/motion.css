@@ -388,7 +388,7 @@ dialog.image-preview[open]::backdrop { animation: preview-fade var(--duration-fa
     /* Live flow on the rail (L-115): while the section is live (on screen, motion on, not paused: islands/live-flow.ts), a dot
        runs down each segment, one segment after the next. Across on a phone's sideways row, where the rail runs across. */
     [data-process] .pr-pulse::before { content: ""; position: absolute; inset-block-start: -4px; inset-inline-start: -3px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--text-link); box-shadow: 0 0 0 2px var(--surface-page); opacity: 0; }
-    html[data-motion="on"] [data-process][data-flow-live] .pr-pulse::before { animation: pulse-down var(--duration-flow) linear calc(var(--i, 0) * var(--stagger-flow)) infinite; }
+    html[data-motion="on"] [data-process][data-flow-live] .pr-pulse::before { animation: pulse-down var(--pulse-dur, var(--duration-flow)) linear calc(var(--i, 0) * var(--stagger-flow)) infinite; }
     @keyframes pulse-down { 0% { inset-block-start: -4px; opacity: 0; } 10%, 90% { opacity: 1; } 100% { inset-block-start: calc(100% - 4px); opacity: 0; } }
     @container (min-width: 320px) and (max-width: 519px) {
       [data-process] .pr-pulse::before { inset-block-start: -3px; inset-inline-start: -4px; }

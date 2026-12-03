@@ -78,7 +78,7 @@ const routeIcons = [
         {steps.map((s, i) => (
           <li class="pr-step" id={id(`process-step-${i + 1}`)} data-loop={loopsBack(i) ? '' : undefined}>
             {loopsBack(i) && <span class="pr-loop-mark" aria-hidden="true" set:html={loopIcon} />}
-            {i < steps.length - 1 && <span class="pr-pulse" aria-hidden="true" style={`--i: ${i}`} />}
+            {i < steps.length - 1 && <span class="pr-pulse" data-flow-pulse="" aria-hidden="true" style={`--i: ${i}`} />}
             <span class="pr-node" aria-hidden="true"><bdi>{num(i)}</bdi>{(i === 0 || steps[i - 1].phase !== s.phase) && PHASE_ICONS[s.phase] && <span class="pr-node-phase" set:html={svg(PHASE_ICONS[s.phase], 14)} />}</span>
             <div class:list={['pr-card', s.hub && 'cory-ink pr-hub']}>
               <div class="pr-intro">
