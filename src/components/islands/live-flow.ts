@@ -10,9 +10,15 @@
    control beside every live block (WCAG 2.2.2). Pause is one choice for the whole site, remembered in this browser. */
 
 const KEY = 'live-flow-paused';
-const SPEED = 90; /* user units a second */
-const GAP = 1500; /* ms between dots on one route */
 const root = document.documentElement;
+/* The pace is the motion tokens' (motion.css): --flow-speed is on-screen pixels a second, so every diagram moves alike at
+   whatever size it is drawn, and --flow-gap the time between dots on one route. Slowed on 3 December 2026 at the owner's
+   word (the playbook's dots were too fast at 90 drawing units a second, a new one every 1.5 s). */
+const css = getComputedStyle(root);
+const SPEED = Math.max(10, parseFloat(css.getPropertyValue('--flow-speed')) || 40);
+/* A time in ms, whether written in ms or s: the build's minifier writes 3000ms as 3s. Never under 500 ms. */
+function ms(v: string, fallback: number) { const n = parseFloat(v); if (!Number.isFinite(n)) return fallback; return Math.max(500, /ms\s*$/.test(v) ? n : /s\s*$/.test(v) ? n * 1000 : n); }
+const GAP = ms(css.getPropertyValue('--flow-gap'), 3000);
 const motionOn = () => root.dataset.motion === 'on';
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -34,8 +40,8 @@ const blocks: Block[] = [];
 
 function setup(el: HTMLElement): Block {
   const layer = el.querySelector<SVGGElement>('g[data-flow-dots]');
-  const routes = Array.from(el.querySelectorAll<SVGPathElement>('path[data-flow]')).map((p, i) => ({ el: p, length: p.getTotalLength(), offset: i * 370 }));
-  let visible = false, frame = 0, startedAt = 0;
+  const routes = Array.from(el.querySelectorAll<SVGPathElement>('path[data-flow]')).map((p, i) => ({ el: p, length: p.getTotalLength(), offset: i * (GAP / 4) }));
+  let visible = false, frame = 0, startedAt = 0, scale = 1;
   const dots = new Map<string, SVGCircleElement>();
 
   function clear() { dots.forEach(c => c.remove()); dots.clear(); }
@@ -43,7 +49,7 @@ function setup(el: HTMLElement): Block {
     const t = now - startedAt;
     const seen = new Set<string>();
     routes.forEach((r, ri) => {
-      const life = (r.length / SPEED) * 1000;
+      const life = ((r.length * scale) / SPEED) * 1000;
       /* Every dot born on this route within its life is still travelling. */
       const first = Math.max(0, Math.ceil((t - r.offset - life) / GAP));
       for (let n = first; r.offset + n * GAP <= t; n++) {
@@ -64,7 +70,7 @@ function setup(el: HTMLElement): Block {
     const live = visible && motionOn() && !paused && !document.hidden;
     el.toggleAttribute('data-flow-live', live);
     if (!layer || !routes.length) return;
-    if (live && !frame) { startedAt = performance.now(); frame = requestAnimationFrame(tick); }
+    if (live && !frame) { scale = layer.ownerSVGElement?.getScreenCTM()?.a || 1; startedAt = performance.now(); frame = requestAnimationFrame(tick); }
     if (!live && frame) { cancelAnimationFrame(frame); frame = 0; clear(); }
   }
   new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; sync(); }, { rootMargin: '0px 0px -10% 0px' }).observe(el);

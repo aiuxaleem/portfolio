@@ -42,7 +42,13 @@ if (main && !document.querySelector('.admin-app, [data-admin-js]')) {
 
 function run(main: El) {
   const css = getComputedStyle(document.documentElement);
-  const seconds = (name: string, fallback: number) => { const v = parseFloat(css.getPropertyValue(name)); return Number.isFinite(v) && v > 1 ? v / 1000 : fallback; };
+  /* A motion token in seconds, whether written in ms or s: the build's minifier writes 800ms as .8s, which the earlier
+     reading (a number over 1, taken as ms) refused, so the fallbacks ran and a changed token did nothing (3 December 2026). */
+  const seconds = (name: string, fallback: number) => {
+    const raw = css.getPropertyValue(name).trim(), v = parseFloat(raw);
+    if (!Number.isFinite(v) || v < 0) return fallback;
+    return /ms$/.test(raw) ? v / 1000 : /s$/.test(raw) ? v : v / 1000;
+  };
   const D = { reveal: seconds('--duration-reveal', 0.8), enter: seconds('--duration-enter', 0.6), line: seconds('--stagger-line', 0.08), item: seconds('--stagger-item', 0.06) };
   const dir = css.direction === 'rtl' ? -1 : 1;
   const q = <T extends Element = El>(sel: string, from: ParentNode = main) => [...from.querySelectorAll<T>(sel)];

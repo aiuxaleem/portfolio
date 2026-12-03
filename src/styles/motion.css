@@ -125,7 +125,7 @@
      after the load event; motion.ts then does the scroll reveals listed in its header (section heads line by line, the
      skills diagram, the career line, the "worked with" names, the closing panel). The first view stays the CSS above.
      The script reads these tokens. */
-  :root { --duration-reveal: 800ms; --stagger-line: 80ms; --stagger-item: 60ms; --stagger-menu: 30ms; --parallax-far: 32px; --parallax-mid: 48px; --parallax-near: 88px; --duration-flow: 2400ms; --stagger-flow: 300ms; }
+  :root { --duration-reveal: 800ms; --stagger-line: 80ms; --stagger-item: 60ms; --stagger-menu: 30ms; --parallax-far: 32px; --parallax-mid: 48px; --parallax-near: 88px; --duration-flow: 2400ms; --stagger-flow: 300ms; --flow-speed: 40; --flow-gap: 3000ms; }
   /* A heading's line masks (SplitText) get a little room above and below, so ascenders and descenders are not cut while
      the line rises; the negative margin keeps the heading's height as it was. */
   .motion-line-mask { padding-block: 0.14em; margin-block: -0.14em; }
