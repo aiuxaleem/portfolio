@@ -48,6 +48,8 @@ The design system for an AI freight platform that books, tracks and reroutes shi
 
 The repository carries a Claude Code skill pack. A person writes the brief the way a product owner would; the skill makes Claude compose from the real components and tokens, write in the house voice and handle every state. A checker script then flags what should not ship: colours outside the palette, more than one orange action per view, icon buttons without labels and fields with only a placeholder. The two example pages in the gallery were built this way with no hand edits.
 
+<Diagram name="freightAi" />
+
 ## How the product's own AI is designed
 
 Every AI recommendation follows one pattern: the title is the action, then cost, impact and confidence as three numbers, a "why this" disclosure in the operator's language, one primary action that opens a review and never applies itself, an undo, and a feedback control. Confidence is always a number, never a colour. The six AI experience measures the system uses are adapted from Simran Agarwal's AI Product Designer Playbook.

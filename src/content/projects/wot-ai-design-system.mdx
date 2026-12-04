@@ -47,6 +47,8 @@ The design system for WorldOfTaxonomy, built as a running React app and not a st
 
 The playground takes a plain request, such as a sign-in form or a pricing grid, and returns an interface made only from the system's components. One manifest file feeds both sides: it is the instruction given to the model and the list of what the renderer will accept. Anything the model invents outside that list shows up as a visible "unknown tag" label instead of being drawn, event handlers are removed, and links are limited to safe addresses.
 
+<Diagram name="manifestGuard" />
+
 ## Status
 
 The foundation and the components are shipped. Storybook and an installable package are pending. Still ahead: a server that lets agents query the system directly, automated quality gates, and a pilot in a first product.

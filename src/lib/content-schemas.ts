@@ -13,6 +13,17 @@ export const DIAGRAM_OPTIONS = [
   ['accessRequests', 'Access requests, ask to audit'],
   ['auditSkill', 'The design-system audit skill'],
   ['contentBlocks', 'The top-of-funnel content blocks'],
+  ['dsLayers', 'A design system in layers'],
+  ['multiBrand', 'One kit, five brands'],
+  ['posterRounds', 'The poster rounds'],
+  ['loanOnboarding', 'Loan onboarding, system first'],
+  ['freightRebrand', 'The freight rebrand'],
+  ['linkedinGen', 'AL LinkedIn Gen'],
+  ['freightAi', 'How AI builds with the freight system'],
+  ['manifestGuard', 'One manifest, model and renderer'],
+  ['qualityGate', 'The quality gate method'],
+  ['aiReady', 'An AI-readable design system'],
+  ['portfolioBuild', 'How the portfolio was built'],
 ] as const;
 export const DIAGRAM_NAMES = DIAGRAM_OPTIONS.map(o => o[0]) as unknown as readonly [(typeof DIAGRAM_OPTIONS)[number][0], ...(typeof DIAGRAM_OPTIONS)[number][0][]];
 

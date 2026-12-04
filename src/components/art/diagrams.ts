@@ -164,6 +164,232 @@ export const DIAGRAMS = {
     <rect class="pa-fill" x="392" y="128" width="112" height="64" rx="12"/><text class="pa-mono pa-num" x="406" y="152">one a day</text><text class="pa-label pa-num" x="406" y="176">Video</text>
     <rect class="pa-dashed" x="528" y="128" width="104" height="64" rx="12"/><text class="pa-mono" x="542" y="152">next step</text><text class="pa-label" x="542" y="176">Reach</text>`,
   },
+  /* The Colaberry Design System's layers (case study and project colaberry-design-system, 3 December 2026): tokens first,
+     then components, then templates, and a path for each kind of maker; the brands are token files on the same base. */
+  dsLayers: {
+    viewBox: '0 0 600 290',
+    label: 'The system in layers: tokens first (187 base values and 44 dark-theme overrides), then twenty components, each with a contract, then fifteen templates for the work people request most. From the templates there is a path for each kind of maker: colleagues who are not designers start from a prompt, developers link one stylesheet. The tokens also carry five brands, each a token file on the same foundation.',
+    flow: ['M76 150H380C456 150 452 72 526 72', 'M76 150H380C456 150 452 228 526 228', 'M76 150V250'],
+    svg: `
+    <text class="pa-mono" x="168" y="22">built in layers: tokens first</text>
+    <path class="pa-stroke" d="M142 150h20M158 146l4 4-4 4"/>
+    <path class="pa-stroke" d="M298 150h12M306 146l4 4-4 4"/>
+    <path class="pa-stroke" d="M442 150C456 150 452 72 462 72M458 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M442 150C456 150 452 228 462 228M458 224l4 4-4 4"/>
+    <path class="pa-stroke" d="M76 184v32M72 212l4 4 4-4"/>
+    ${DOTS}
+    <rect class="pa-chip" x="16" y="118" width="124" height="64" rx="12"/><text class="pa-mono" x="30" y="142">187 + 44 dark</text><text class="pa-label" x="30" y="166">Tokens</text>
+    <rect class="pa-card" x="164" y="118" width="132" height="64" rx="12"/><text class="pa-mono" x="178" y="142">20, contracts</text><text class="pa-label" x="178" y="166">Components</text>
+    <rect class="pa-fill" x="316" y="118" width="124" height="64" rx="12"/><text class="pa-mono pa-num" x="330" y="142">15 at release</text><text class="pa-label pa-num" x="330" y="166">Templates</text>
+    <rect class="pa-card" x="466" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="480" y="64">a prompt</text><text class="pa-label" x="480" y="88">Colleagues</text>
+    <rect class="pa-card" x="466" y="196" width="120" height="64" rx="12"/><text class="pa-mono" x="480" y="220">a stylesheet</text><text class="pa-label" x="480" y="244">Developers</text>
+    <rect class="pa-card" x="16" y="220" width="120" height="60" rx="12"/><text class="pa-mono" x="30" y="242">token files</text><text class="pa-label" x="30" y="266">5 brands</text>`,
+  },
+  /* One kit, five brands (case study multi-brand-component-system, 3 December 2026): read the source, offer real options,
+     derive tokens by rule, measure, package; an edit to the tokens is measured again. */
+  multiBrand: {
+    viewBox: '0 0 560 290',
+    label: 'Read the source, offer real options, derive tokens by rule, measure, then package: the shipping repository read first; two complete options for each brand with no identity; eleven roles derived from each accent by rule; the five AA contrast pairs measured live for all eight systems in both modes, so any edit re-audits itself; one kit that eight skins re-style, handed over with a registry of every system.',
+    flow: ['M76 72H484V228H348', 'M440 106C440 146 360 146 360 112'],
+    svg: `
+    <text class="pa-mono" x="20" y="22">read, offer, derive, measure, package</text>
+    <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M270 72h16M282 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M406 72h16M418 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M484 106v84M480 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M426 228h-16M414 224l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M440 106C440 146 360 146 360 112"/><path class="pa-accent" d="M354 118l6-6 6 6"/>
+    <text class="pa-mono" x="340" y="168" text-anchor="end">an edit re-audits</text>
+    ${DOTS}
+    <rect class="pa-card" x="20" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="34" y="64">the repo</text><text class="pa-label" x="34" y="88">Source</text>
+    <rect class="pa-card" x="156" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="170" y="64">2 a brand</text><text class="pa-label" x="170" y="88">Options</text>
+    <rect class="pa-card" x="292" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="306" y="64">11 roles</text><text class="pa-label" x="306" y="88">Tokens</text>
+    <rect class="pa-chip" x="428" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="442" y="64">5 AA pairs</text><text class="pa-label" x="442" y="88">Measure</text>
+    <rect class="pa-card" x="428" y="196" width="112" height="64" rx="12"/><text class="pa-mono" x="442" y="220">8 skins</text><text class="pa-label" x="442" y="244">Kit</text>
+    <rect class="pa-fill" x="292" y="196" width="112" height="64" rx="12"/><text class="pa-mono pa-num" x="306" y="220">registry</text><text class="pa-label pa-num" x="306" y="244">Handoff</text>`,
+  },
+  /* The walk-in drive poster (case study and project walk-in-drive-poster, 3 December 2026): diverge three times, converge
+     once, then audit. */
+  posterRounds: {
+    viewBox: '0 0 600 290',
+    label: 'Diverge three times, converge once, then audit: round 1 tried five directions, round 2 ran a challenger with two band layouts, round 3 remixed a supplied reference; the bento grid won, with the split hero from round 3. One portrait master was built in three zones, adapted to landscape and square ads and exported at twice the size, and a UX-law audit of a late change took it from 6 to 9 out of 10.',
+    flow: ['M76 52C168 52 168 150 256 150H528V246', 'M76 150H528V246', 'M76 248C168 248 168 150 256 150H528V246'],
+    svg: `
+    <text class="pa-mono" x="200" y="22">diverge three times, converge once</text>
+    <path class="pa-stroke" d="M146 52C172 52 168 150 194 150"/>
+    <path class="pa-stroke" d="M146 150H194M190 146l4 4-4 4"/>
+    <path class="pa-stroke" d="M146 248C172 248 168 150 194 150"/>
+    <path class="pa-stroke" d="M314 150h16M326 146l4 4-4 4"/>
+    <path class="pa-stroke" d="M450 150h16M462 146l4 4-4 4"/>
+    <path class="pa-stroke" d="M528 184v24M524 204l4 4 4-4"/>
+    ${DOTS}
+    <rect class="pa-card" x="16" y="24" width="128" height="56" rx="12"/><text class="pa-mono" x="30" y="46">5 directions</text><text class="pa-label" x="30" y="68">Round 1</text>
+    <rect class="pa-card" x="16" y="122" width="128" height="56" rx="12"/><text class="pa-mono" x="30" y="144">challenger</text><text class="pa-label" x="30" y="166">Round 2</text>
+    <rect class="pa-card" x="16" y="220" width="128" height="56" rx="12"/><text class="pa-mono" x="30" y="242">remix</text><text class="pa-label" x="30" y="264">Round 3</text>
+    <rect class="pa-chip" x="200" y="118" width="112" height="64" rx="12"/><text class="pa-mono" x="214" y="142">won</text><text class="pa-label" x="214" y="166">Bento</text>
+    <rect class="pa-card" x="336" y="118" width="112" height="64" rx="12"/><text class="pa-mono" x="350" y="142">portrait</text><text class="pa-label" x="350" y="166">Master</text>
+    <rect class="pa-card" x="472" y="118" width="112" height="64" rx="12"/><text class="pa-mono" x="486" y="142">2x export</text><text class="pa-label" x="486" y="166">Formats</text>
+    <rect class="pa-fill" x="472" y="214" width="112" height="64" rx="12"/><text class="pa-mono pa-num" x="486" y="238">6 to 9</text><text class="pa-label pa-num" x="486" y="262">Audit</text>`,
+  },
+  /* Loan onboarding (case study lending-onboarding-design-system, 3 December 2026): the system and the rules first, the
+     system improved, the flow designed from it, the same foundations carried to mobile and cards, marketing alongside. */
+  loanOnboarding: {
+    viewBox: '0 0 560 270',
+    label: 'From the system to every surface: learn the client’s design system, design language and compliance guidelines; improve the system with the Design Manager; design the loan onboarding screens from system components only; carry the same foundations to the mobile app and the card designs. Alongside the onboarding pages, work with the digital marketing team on layouts and search.',
+    flow: ['M76 72H484'],
+    svg: `
+    <text class="pa-mono" x="20" y="22">the system and the rules first</text>
+    <path class="pa-stroke" d="M138 72h10M144 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M274 72h10M280 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M410 72h10M416 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M348 106v88"/>
+    ${DOTS}
+    <rect class="pa-card" x="16" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="30" y="64">compliance</text><text class="pa-label" x="30" y="88">Rules</text>
+    <rect class="pa-card" x="152" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="166" y="64">improved</text><text class="pa-label" x="166" y="88">System</text>
+    <rect class="pa-fill" x="288" y="40" width="120" height="64" rx="12"/><text class="pa-mono pa-num" x="302" y="64">system only</text><text class="pa-label pa-num" x="302" y="88">Onboarding</text>
+    <rect class="pa-card" x="424" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="438" y="64">and cards</text><text class="pa-label" x="438" y="88">Mobile</text>
+    <rect class="pa-card" x="288" y="196" width="120" height="64" rx="12"/><text class="pa-mono" x="302" y="220">page layouts</text><text class="pa-label" x="302" y="244">Marketing</text>
+    <text class="pa-mono" x="338" y="154" text-anchor="end">alongside</text>`,
+  },
+  /* The freight platform rebrand (case study freight-platform-rebrand, 3 December 2026): identity as tokens, shipped first
+     as a theme, carried into the product and the launch page, later the platform's own system. */
+  freightRebrand: {
+    viewBox: '0 0 600 290',
+    label: 'Identity as a system: wordmark, colour and type defined as tokens before any artwork, so the brand shipped first as a theme on the shared design system. The theme carried the identity into the product interface, with no new components, and into a launch page built from system components. It later became the platform’s own design system.',
+    flow: ['M76 150H290C314 150 310 72 396 72', 'M76 150H290C314 150 310 228 396 228', 'M76 150H524'],
+    svg: `
+    <text class="pa-mono" x="16" y="22">tokens before any artwork</text>
+    <path class="pa-stroke" d="M138 150h26M160 146l4 4-4 4"/>
+    <path class="pa-stroke" d="M294 150C316 150 310 72 334 72M330 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M294 150C316 150 310 228 334 228M330 224l4 4-4 4"/>
+    <path class="pa-stroke" d="M294 150H460M456 146l4 4-4 4"/>
+    ${DOTS}
+    <rect class="pa-card" x="16" y="118" width="120" height="64" rx="12"/><text class="pa-mono" x="30" y="142">tokens first</text><text class="pa-label" x="30" y="166">Identity</text>
+    <rect class="pa-chip" x="166" y="118" width="126" height="64" rx="12"/><text class="pa-mono" x="180" y="142">on the system</text><text class="pa-label" x="180" y="166">Theme</text>
+    <rect class="pa-card" x="336" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="350" y="64">themed</text><text class="pa-label" x="350" y="88">Product UI</text>
+    <rect class="pa-card" x="336" y="196" width="120" height="64" rx="12"/><text class="pa-mono" x="350" y="220">launch</text><text class="pa-label" x="350" y="244">Landing</text>
+    <rect class="pa-fill" x="464" y="118" width="120" height="64" rx="12"/><text class="pa-mono pa-num" x="478" y="142">later</text><text class="pa-label pa-num" x="478" y="166">Own system</text>`,
+  },
+  /* AL LinkedIn Gen (project al-linkedin-gen, 3 December 2026): style, content, layout, the six-way gate that changes the
+     layout itself up to three rounds, and export, which stays locked until every check passes. */
+  linkedinGen: {
+    viewBox: '0 0 560 270',
+    label: 'From design system to post: the app reads the style once and distils a Design Language Profile; Claude transcribes the source exactly into a form the person can correct; a bento layout appears and Claude arranges it; the quality gate checks the full-size post six ways (overflow, contrast, an axe audit, text size, the hook in the top third, spacing from tokens). A failed check changes the layout and checks again, up to three rounds. Export stays locked until every check passes. Posts are real HTML and CSS, never AI-generated pixels.',
+    flow: ['M76 72H484V228', 'M440 106C440 146 360 146 360 112'],
+    svg: `
+    <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M270 72h16M282 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M406 72h16M418 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M484 106v84M480 186l4 4 4-4"/>
+    <path class="pa-accent pa-loop" d="M440 106C440 146 360 146 360 112"/><path class="pa-accent" d="M354 118l6-6 6 6"/>
+    <text class="pa-mono" x="340" y="168" text-anchor="end">up to 3 rounds</text>
+    <text class="pa-mono" x="20" y="236">real HTML, never AI pixels</text>
+    ${DOTS}
+    <rect class="pa-card" x="20" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="34" y="64">profile</text><text class="pa-label" x="34" y="88">Style</text>
+    <rect class="pa-card" x="156" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="170" y="64">transcribed</text><text class="pa-label" x="170" y="88">Content</text>
+    <rect class="pa-card" x="292" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="306" y="64">bento</text><text class="pa-label" x="306" y="88">Layout</text>
+    <rect class="pa-chip" x="428" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="442" y="64">6 checks</text><text class="pa-label" x="442" y="88">Gate</text>
+    <rect class="pa-fill" x="428" y="196" width="112" height="64" rx="12"/><text class="pa-mono pa-num" x="442" y="220">all pass</text><text class="pa-label pa-num" x="442" y="244">Export</text>`,
+  },
+  /* How AI builds with the freight platform design system (project freight-design-system, 3 December 2026): a brief, the
+     skill pack, Claude composing from the real parts, and a checker that flags what should not ship. */
+  freightAi: {
+    viewBox: '0 0 560 270',
+    label: 'How AI builds with the system: a person writes the brief the way a product owner would; the Claude Code skill pack makes Claude compose from the real components and tokens, in the house voice and with every state; a checker script flags what should not ship (colours outside the palette, more than one orange action in a view, icon buttons without labels, fields with only a placeholder). The two example pages were built this way with no hand edits.',
+    flow: ['M76 72H484V228', 'M440 106C440 146 360 146 360 112'],
+    svg: `
+    <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M270 72h16M282 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M406 72h16M418 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M484 106v84M480 186l4 4 4-4"/>
+    <path class="pa-accent pa-loop" d="M440 106C440 146 360 146 360 112"/><path class="pa-accent" d="M354 118l6-6 6 6"/>
+    <text class="pa-mono" x="340" y="168" text-anchor="end">flagged</text>
+    <text class="pa-mono" x="20" y="236">example pages: no hand edits</text>
+    ${DOTS}
+    <rect class="pa-card" x="20" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="34" y="64">a person</text><text class="pa-label" x="34" y="88">Brief</text>
+    <rect class="pa-card" x="156" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="170" y="64">skill pack</text><text class="pa-label" x="170" y="88">Skill</text>
+    <rect class="pa-card" x="292" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="306" y="64">components</text><text class="pa-label" x="306" y="88">Compose</text>
+    <rect class="pa-chip" x="428" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="442" y="64">4 rules</text><text class="pa-label" x="442" y="88">Checker</text>
+    <rect class="pa-fill" x="428" y="196" width="112" height="64" rx="12"/><text class="pa-mono pa-num" x="442" y="220">pages</text><text class="pa-label pa-num" x="442" y="244">Ship</text>`,
+  },
+  /* The WoT AI Design System's playground (project wot-ai-design-system, 3 December 2026): one manifest is both the model's
+     instruction and the renderer's list, so anything invented is shown as a label, not drawn. */
+  manifestGuard: {
+    viewBox: '0 0 560 290',
+    label: 'How AI builds with the system: a plain request goes to the model, and the interface comes back made only from the system’s components. One manifest file feeds both sides: it is the instruction given to the model and the list of what the renderer will accept. Anything the model invents outside that list shows as a visible “unknown tag” label instead of being drawn; event handlers are removed and links are limited to safe addresses.',
+    flow: ['M76 72H484', 'M256 228C256 160 212 160 212 104', 'M304 228C304 160 348 160 348 104'],
+    svg: `
+    <text class="pa-mono" x="20" y="22">outside the list: an “unknown tag” label</text>
+    <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M270 72h16M282 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M406 72h16M418 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M256 194C256 160 212 160 212 112M208 116l4-4 4 4"/>
+    <path class="pa-stroke" d="M304 194C304 160 348 160 348 112M344 116l4-4 4 4"/>
+    <text class="pa-mono" x="200" y="176" text-anchor="end">its instruction</text>
+    <text class="pa-mono" x="360" y="176">what it accepts</text>
+    ${DOTS}
+    <rect class="pa-card" x="20" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="34" y="64">plain words</text><text class="pa-label" x="34" y="88">Request</text>
+    <rect class="pa-card" x="156" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="170" y="64">generates</text><text class="pa-label" x="170" y="88">Model</text>
+    <rect class="pa-card" x="292" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="306" y="64">checks</text><text class="pa-label" x="306" y="88">Renderer</text>
+    <rect class="pa-fill" x="428" y="40" width="112" height="64" rx="12"/><text class="pa-mono pa-num" x="442" y="64">system only</text><text class="pa-label pa-num" x="442" y="88">Interface</text>
+    <rect class="pa-chip" x="224" y="196" width="112" height="64" rx="12"/><text class="pa-mono" x="238" y="220">one file</text><text class="pa-label" x="238" y="244">Manifest</text>`,
+  },
+  /* The quality gate behind the portfolio (blog post portfolio-quality-gate, 3 December 2026): the five things done, in
+     order. */
+  qualityGate: {
+    viewBox: '0 0 560 270',
+    label: 'The method in five steps: write the rules once in CLAUDE.md, where the model reads them every session; a gate checks every page against them in six steps; a decision log gives every deviation a reason and an approver; independent reviewers rate the work against a bar of 8; the method becomes a skill other people can use. A check is never weakened to make it pass.',
+    flow: ['M76 72H484V228'],
+    svg: `
+    <text class="pa-mono" x="20" y="22">a check is never weakened to make it pass</text>
+    <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M270 72h16M282 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M406 72h16M418 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M484 106v84M480 186l4 4 4-4"/>
+    ${DOTS}
+    <rect class="pa-card" x="20" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="34" y="64">CLAUDE.md</text><text class="pa-label" x="34" y="88">Rules</text>
+    <rect class="pa-chip" x="156" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="170" y="64">6 steps</text><text class="pa-label" x="170" y="88">Gate</text>
+    <rect class="pa-card" x="292" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="306" y="64">decisions</text><text class="pa-label" x="306" y="88">Log</text>
+    <rect class="pa-card" x="428" y="40" width="112" height="64" rx="12"/><text class="pa-mono" x="442" y="64">bar of 8</text><text class="pa-label" x="442" y="88">Review</text>
+    <rect class="pa-fill" x="428" y="196" width="112" height="64" rx="12"/><text class="pa-mono pa-num" x="442" y="220">shared</text><text class="pa-label pa-num" x="442" y="244">Skill</text>`,
+  },
+  /* An AI-readable design system (blog post ai-readable-design-system, 3 December 2026): four pieces that build on each
+     other, the sync routine bringing the specs back up to date. */
+  aiReady: {
+    viewBox: '0 0 480 300',
+    label: 'Four pieces that build on each other: spec files next to the code, which the agent reads before it touches the interface; a closed token layer, so it chooses from decisions already made; automated audits that fail the build in CI before a violation merges; and a sync routine that keeps the specs current, back to the first piece.',
+    flow: ['M100 72H380V228H100V72'],
+    svg: `
+    <path class="pa-stroke" d="M162 72h150M308 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M380 106v84M376 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M318 228h-150M172 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M100 194v-84M96 114l4-4 4 4"/>
+    <text class="pa-mono" x="240" y="154" text-anchor="middle">each builds on the last</text>
+    ${DOTS}
+    <rect class="pa-card" x="40" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="54" y="64">next to code</text><text class="pa-label" x="54" y="88">Specs</text>
+    <rect class="pa-card" x="320" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="334" y="64">closed layer</text><text class="pa-label" x="334" y="88">Tokens</text>
+    <rect class="pa-chip" x="320" y="196" width="120" height="64" rx="12"/><text class="pa-mono" x="334" y="220">in CI</text><text class="pa-label" x="334" y="244">Audit</text>
+    <rect class="pa-card" x="40" y="196" width="120" height="64" rx="12"/><text class="pa-mono" x="54" y="220">routine</text><text class="pa-label" x="54" y="244">Sync</text>`,
+  },
+  /* How the portfolio was built (blog post portfolio-with-claude-design-and-claude-code, 3 December 2026): four stages,
+     each in the tool suited to it, and the fix loop inside Claude Code. */
+  portfolioBuild: {
+    viewBox: '0 0 560 220',
+    label: 'Four stages, each in the tool best suited to it: explore the ideas and set up the design system in Claude Design; copy the project to a local drive; fix it in Claude Code one issue per prompt, each prompt naming the problem, the UX law, the constraint and the check; ship it through GitHub, GitHub Pages and Vercel.',
+    flow: ['M76 72H484', 'M330 106C330 150 366 150 366 112'],
+    svg: `
+    <path class="pa-stroke" d="M140 72h8M144 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M274 72h10M280 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M410 72h6M412 68l4 4-4 4"/>
+    <path class="pa-accent pa-loop" d="M330 106C330 150 366 150 366 112"/><path class="pa-accent" d="M360 118l6-6 6 6"/>
+    <text class="pa-mono" x="348" y="178" text-anchor="middle">problem, law, fix, check</text>
+    <text class="pa-mono" x="348" y="198" text-anchor="middle">one issue per prompt</text>
+    ${DOTS}
+    <rect class="pa-card" x="14" y="40" width="124" height="64" rx="12"/><text class="pa-mono" x="28" y="64">Claude Design</text><text class="pa-label" x="28" y="88">Explore</text>
+    <rect class="pa-card" x="152" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="166" y="64">local drive</text><text class="pa-label" x="166" y="88">Copy</text>
+    <rect class="pa-chip" x="288" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="302" y="64">Claude Code</text><text class="pa-label" x="302" y="88">Fix</text>
+    <rect class="pa-fill" x="420" y="40" width="124" height="64" rx="12"/><text class="pa-mono pa-num" x="434" y="64">Pages, Vercel</text><text class="pa-label pa-num" x="434" y="88">Ship</text>`,
+  },
 } as const;
 
 export type DiagramName = keyof typeof DIAGRAMS;
