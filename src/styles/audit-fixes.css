@@ -128,8 +128,12 @@ main img:is([style*="object-fit:cover"], [style*="object-fit: cover"]):not([data
    past the foot. Both cut the picture (L-60; mobile test, 16 November 2026). */
 main [data-stack-frame][style*="inset-inline: 12% -14%"] { inset-inline: 12% var(--space-6) !important; inset-block-end: var(--space-6) !important; display: flex !important; flex-direction: column; }
 main [data-stack-frame][style*="inset-inline: 12% -14%"] > img { block-size: auto !important; flex: 1 1 0; min-block-size: 0; }
-/* Its stage may shrink: kept at 120 px under a long Arabic caption it pushed the window 28 px past the card's foot (L-74). */
-main span:has(> [data-stack-frame][style*="inset-inline: 12% -14%"]) { min-block-size: 0 !important; }
+/* Its stage may shrink: kept at 120 px under a long Arabic caption it pushed the window 28 px past the card's foot (L-74).
+   The legacy stage is the one stack-frame parent without a class (the live decks' stages are .deck-stage and
+   .hero-stack-stage). Never test the style attribute inside :has(): Chrome then rechecks every :has() rule up to the body on
+   each inline-style write, and the scroll animations write one every frame; on /about that was 600 to 800 ms of blocked
+   frames as a section played (L-118). */
+main span:not([class]):has(> [data-stack-frame]) { min-block-size: 0 !important; }
 /* (L-61) English words set into the Arabic Home's tiles (lib/home-tiles.ts marks them lang="en" dir="ltr") read as a
    left-aligned block of their own, not a ragged right edge inside the right-to-left page. */
 [dir="rtl"] span.sc-interp[lang="en"][dir="ltr"] { display: block; text-align: start; }

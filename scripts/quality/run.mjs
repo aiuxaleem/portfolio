@@ -46,6 +46,13 @@ if (target === 'dist') {
     if (js > 100 * 1024) fail('budget-js', String(file), '-', `${(js / 1024).toFixed(1)} KB gzipped, limit 100`);
     if (css > 50 * 1024) fail('budget-css', String(file), '-', `${(css / 1024).toFixed(1)} KB gzipped, limit 50`);
     if (/\[VERIFY\]|\[METRIC:/.test(html) && !String(file).includes('_states')) fail('unverified-content', String(file), '-', 'page still contains a [VERIFY] or [METRIC] placeholder');
+    // No :has() whose argument reads the style attribute (L-118): Chrome then rechecks every :has() rule up to the body on each
+    // inline-style write, which the scroll animations make every frame (600 to 800 ms of blocked frames on /about).
+    const sheet = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+    for (let i = sheet.indexOf(':has('); i >= 0; i = sheet.indexOf(':has(', i + 5)) {
+      let depth = 0, j = i + 4; for (; j < sheet.length; j++) { if (sheet[j] === '(') depth++; else if (sheet[j] === ')' && --depth === 0) break; }
+      const arg = sheet.slice(i + 5, j); if (/\[style[\]*^$|~=]/.test(arg)) { fail('has-style-attribute', String(file), '-', `:has(${arg.slice(0, 80)}) reads the style attribute`); break; }
+    }
   }
 }
 

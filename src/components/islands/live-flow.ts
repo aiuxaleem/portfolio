@@ -39,9 +39,14 @@ function syncControls() {
 interface Block { sync(): void }
 const blocks: Block[] = [];
 
+/* A block may hold more than one drawing of the same diagram (content/diagram.astro: a wide one and a portrait one, L-119);
+   the dots run on the one that is shown, chosen again when the block changes size. */
+type Drawing = { svg: SVGSVGElement; layer: SVGGElement; paths: SVGPathElement[] };
 function setup(el: HTMLElement): Block {
-  const layer = el.querySelector<SVGGElement>('g[data-flow-dots]');
-  const routes = Array.from(el.querySelectorAll<SVGPathElement>('path[data-flow]')).map((p, i) => ({ el: p, length: p.getTotalLength(), offset: i * (GAP / 4) }));
+  const drawings: Drawing[] = Array.from(el.querySelectorAll<SVGSVGElement>('svg')).flatMap(svg => { const layer = svg.querySelector<SVGGElement>('g[data-flow-dots]'); return layer ? [{ svg, layer, paths: Array.from(svg.querySelectorAll<SVGPathElement>('path[data-flow]')) }] : []; });
+  let current: Drawing | undefined, layer: SVGGElement | undefined;
+  let routes: { el: SVGPathElement; length: number; offset: number }[] = [];
+  const shown = () => drawings.find(d => d.svg.getBoundingClientRect().width > 0);
   let visible = false, frame = 0, startedAt = 0, scale = 1;
   const dots = new Map<string, SVGCircleElement>();
   const pulses = Array.from(el.querySelectorAll<HTMLElement>('[data-flow-pulse]'));
@@ -76,10 +81,16 @@ function setup(el: HTMLElement): Block {
   function sync() {
     const live = visible && motionOn() && !paused && !document.hidden;
     el.toggleAttribute('data-flow-live', live);
-    if (!layer || !routes.length) return;
-    if (live && !frame) { scale = layer.ownerSVGElement?.getScreenCTM()?.a || 1; startedAt = performance.now(); frame = requestAnimationFrame(tick); }
+    if (!drawings.length) return;
+    if (live && !frame) {
+      current = shown(); if (!current || !current.paths.length) return;
+      layer = current.layer; routes = current.paths.map((p, i) => ({ el: p, length: p.getTotalLength(), offset: i * (GAP / 4) }));
+      scale = current.svg.getScreenCTM()?.a || 1; startedAt = performance.now(); frame = requestAnimationFrame(tick);
+    }
     if (!live && frame) { cancelAnimationFrame(frame); frame = 0; clear(); }
   }
+  /* The figure changed size: another drawing may be the one shown, or the same one at another scale. */
+  if (drawings.length) new ResizeObserver(() => { if (!frame) return; const next = shown(), s = next?.svg.getScreenCTM()?.a || 1; if (next !== current || Math.abs(s - scale) > 0.05) { cancelAnimationFrame(frame); frame = 0; clear(); sync(); } }).observe(el);
   new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; sync(); }, { rootMargin: '0px 0px -10% 0px' }).observe(el);
   return { sync };
 }

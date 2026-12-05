@@ -43,8 +43,13 @@ console.log(`hover: ${HOVER.length} elements`);
 // 3. Home deck, and the stacks on the audience websites' first screens: a swap moves the cards (transform transitions run)
 //    and ends in the resting poses. The two audience Homes became landing pages with no stack on 18 November 2026 (L-83, tested
 //    in section 8); the stacks are tested on an inner page of each website.
-for (const route of ['/', '/ar', '/job/experience', '/clients/about']) { const { ctx, p } = await open(route); const next = p.locator('div:has(+ [data-hero-stack]) button >> nth=1'); if (!(await next.count())) { fail(`${route}: deck buttons not found`); await ctx.close(); continue; } await next.click(); await p.waitForTimeout(60);
-  const mid = await p.evaluate(() => document.getAnimations().filter(a => a.transitionProperty === 'transform' && a.effect?.target?.hasAttribute('data-stack-card')).length); await p.waitForTimeout(500);
+//    The cards that move are counted from their transitionrun events, not from a sample of the running animations 60 ms after
+//    the click: on a busy machine that sample was taken 80 to 360 ms late, after a 220 ms glide had ended, and read 0 although
+//    every card had moved (L-118, 5 December 2026). The bar is the same: at least two cards.
+for (const route of ['/', '/ar', '/job/experience', '/clients/about']) { const { ctx, p } = await open(route); const next = p.locator('div:has(+ [data-hero-stack]) button >> nth=1'); if (!(await next.count())) { fail(`${route}: deck buttons not found`); await ctx.close(); continue; }
+  await p.evaluate(() => { window.__deckMoved = new Set(); document.querySelectorAll('[data-stack-card]').forEach(c => c.addEventListener('transitionrun', e => { if (e.target === c && e.propertyName === 'transform') window.__deckMoved.add(c); })); });
+  await next.click(); await p.waitForTimeout(60);
+  const mid = await p.evaluate(() => Math.max(window.__deckMoved.size, document.getAnimations().filter(a => a.transitionProperty === 'transform' && a.effect?.target?.hasAttribute('data-stack-card')).length)); await p.waitForTimeout(500);
   // A swap must settle: no time-based animation is left on a card. Scroll-linked ones (the cards fanning out as the page
   // scrolls, motion.css) follow the scroll, not the clock, so they are not counted.
   const end = await p.evaluate(() => ({ running: document.getAnimations().filter(a => a.effect?.target?.hasAttribute?.('data-stack-card') && a.timeline instanceof DocumentTimeline).length, front: [...document.querySelectorAll('[data-stack-card]')].findIndex(c => c.dataset.pos === '0') }));

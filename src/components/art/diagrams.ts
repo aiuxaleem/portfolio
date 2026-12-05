@@ -4,7 +4,9 @@
    Live flow (owner request, 3 December 2026, L-115): every diagram is live. `flow` lists its routes, invisible paths that
    dots travel (islands/live-flow.ts) to show which way the work runs; DOTS marks where the dots are drawn, after the
    strokes and before the cards, so a dot shows in the gaps and along the loops and passes beneath a card. A planned step
-   gets no route: nothing flows through what has not happened yet. */
+   gets no route: nothing flows through what has not happened yet.
+   Portrait (owner, 5 December 2026, L-119): `tall` gives the same steps, in the same words, for a narrow column; art/
+   diagram-portrait.ts lays them out top to bottom, so on a phone the words are drawn at about full size. */
 import type { DIAGRAM_OPTIONS } from '../../lib/content-schemas';
 const DOTS = '<g data-flow-dots=""></g>';
 export const DIAGRAMS = {
@@ -14,6 +16,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 480 300',
     label: 'The loop in eight steps: rules, request, measure, change, gate, review, record, approve. Below the bar, the review sends the work back to change.',
     flow: ['M72 72H408V228H72', 'M296 192C296 150 320 128 352 108'],
+    tall: { rows: [{ m: '01', l: 'Rules' }, { m: '02', l: 'Request' }, { m: '03', l: 'Measure' }, { m: '04', l: 'Change' }, { m: '05', l: 'Gate' }, { k: 'chip', m: '06', l: 'Review' }, { m: '07', l: 'Record' }, { k: 'fill', m: '08', l: 'Approve' }], loops: [{ from: 5, to: 3, label: 'below the bar' }] },
     svg: `
     <path class="pa-stroke" d="M122 72h10M128 68l4 4-4 4"/>
     <path class="pa-stroke" d="M234 72h10M240 68l4 4-4 4"/>
@@ -41,6 +44,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 600 300',
     label: 'The redesign playbook in nine phases: 0 Kickoff, 1 Audit, 2 System, 3 Plan, 4 Build, 5 Gate, 6 Polish, 7 Review, 8 Ship. Every phase stops for approval. Under a rating of 9, Review sends the work back to be fixed and judged again; the lessons of each project go back into the rules file at Kickoff.',
     flow: ['M68 72H532V228H184', 'M184 228H68V72', 'M322 262c0 22-44 22-44 4'],
+    tall: { rows: [{ m: '00', l: 'Kickoff' }, { m: '01', l: 'Audit' }, { m: '02', l: 'System' }, { m: '03', l: 'Plan' }, { m: '04', l: 'Build' }, { m: '05', l: 'Gate' }, { m: '06', l: 'Polish' }, { k: 'chip', m: '07', l: 'Review' }, { k: 'fill', m: '08', l: 'Ship' }], loops: [{ from: 7, to: 7, label: 'under 9' }, { from: 8, to: 0, label: ['lessons', 'to rules'] }] },
     svg: `
     <path class="pa-stroke" d="M122 72h10M128 68l4 4-4 4"/>
     <path class="pa-stroke" d="M238 72h10M244 68l4 4-4 4"/>
@@ -71,6 +75,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 300',
     label: 'The reel pipeline: the brand skill (cast, style, accent colour, caption rules, logo reveal) starts every run, then five stages: script, scene plan, generation, captions and logo reveal, ending in the finished reel. A person approves every stage, and recasting a character or swapping a scene goes back in as one instruction, not a new start.',
     flow: ['M76 72H484V228H212', 'M240 196C240 150 348 150 348 104'],
+    tall: { note: ['a person approves every stage'], rows: [{ k: 'chip', m: 'skill', l: 'Brand' }, { m: '01', l: 'Script' }, { m: '02', l: 'Scenes' }, { m: '03', l: 'Generate' }, { m: '04', l: 'Captions' }, { m: '05', l: 'Logo' }, { k: 'fill', m: 'done', l: 'Reel' }], loops: [{ from: 6, to: 2, label: ['recast or swap:', 'one instruction'] }] },
     svg: `
     <text class="pa-mono" x="20" y="22">a person approves every stage</text>
     <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
@@ -97,6 +102,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 310',
     label: 'An access request from ask to audit: a manager raises a ticket on the service desk with the template for that tool; IT grants the access and closes the ticket with the access record attached; a Basecamp MCP connection pulls the completed tickets into the Access Log Register; the register feeds the twice-yearly Access Rights Review. The April to September backlog is being rebuilt into the same register.',
     flow: ['M95 72H465V228H95', 'M280 304V262'],
+    tall: { rows: [{ m: 'manager', l: 'Request' }, { m: 'tool template', l: 'Ticket' }, { m: 'IT', l: 'Grant' }, { m: 'with record', l: 'Close' }, { k: 'fill', m: 'MCP pull', l: 'Register' }, { m: 'twice a year', l: 'Review' }], input: { to: 4, label: 'backlog rebuilt in' } },
     svg: `
     <path class="pa-stroke" d="M172 72h28M196 68l4 4-4 4"/>
     <path class="pa-stroke" d="M357 72h28M381 68l4 4-4 4"/>
@@ -119,6 +125,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 688 300',
     label: 'The audit in five steps: the design system (tokens, components, accessibility rules, light and dark) becomes a Claude Code skill; the skill audits 97 screens in both themes at three widths; the audit splits into fixes on the dev branch in 4 commits and a log of 22 to-dos for the rest; both are handed to the dev team with the evidence, and the team reviews, tests and merges.',
     flow: ['M72 150H320C394 150 394 72 468 72C542 72 542 150 616 150', 'M320 150C394 150 394 228 468 228C542 228 542 150 616 150'],
+    tall: { note: ['screens only · presentational only'], rows: [{ m: 'design', l: 'System' }, { m: 'claude code', l: 'Skill' }, { k: 'chip', m: '97 screens', l: 'Audit' }, { split: [{ m: '4 commits', l: 'Fix' }, { m: '22 to-dos', l: 'Log' }] }, { k: 'fill', m: 'evidence', l: 'Handover' }] },
     svg: `
     <text class="pa-mono" x="16" y="22">screens only · presentational only</text>
     <path class="pa-stroke" d="M130 150h6M132 146l4 4-4 4"/>
@@ -141,6 +148,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 640 320',
     label: 'The content system: the posts already live were sorted into five formats, and each became a block with its own weekday: AI news, micro dramas, AI skits, AI actor videos and repurposed recordings. The five blocks feed one daily video, made with a video editor on the team. Tracking reach for each block is the next step.',
     flow: ['M76 160C168 160 168 46 268 46C364 46 364 160 448 160', 'M76 160C168 160 168 102 268 102C364 102 364 160 448 160', 'M76 160H448', 'M76 160C168 160 168 214 268 214C364 214 364 160 448 160', 'M76 160C168 160 168 270 268 270C364 270 364 160 448 160'],
+    tall: { note: ['five blocks, one per weekday'], rows: [{ m: 'already live', l: 'Posts' }, { group: [{ l: 'AI news' }, { l: 'Micro dramas' }, { l: 'AI skits' }, { l: 'AI actors' }, { l: 'Recordings' }] }, { k: 'fill', m: 'one a day', l: 'Video' }, { k: 'dashed', m: 'next step', l: 'Reach' }] },
     svg: `
     <text class="pa-mono" x="200" y="14">five blocks, one per weekday</text>
     <path class="pa-stroke" d="M136 160C168 160 168 46 194 46M190 42l4 4-4 4"/>
@@ -170,6 +178,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 600 290',
     label: 'The system in layers: tokens first (187 base values and 44 dark-theme overrides), then twenty components, each with a contract, then fifteen templates for the work people request most. From the templates there is a path for each kind of maker: colleagues who are not designers start from a prompt, developers link one stylesheet. The tokens also carry five brands, each a token file on the same foundation.',
     flow: ['M76 150H380C456 150 452 72 526 72', 'M76 150H380C456 150 452 228 526 228', 'M76 150V250'],
+    tall: { note: ['built in layers: tokens first'], rows: [{ side: [{ k: 'chip', m: '187 + 44 dark', l: 'Tokens' }, { m: 'token files', l: '5 brands' }] }, { m: '20, contracts', l: 'Components' }, { k: 'fill', m: '15 at release', l: 'Templates' }, { split: [{ m: 'a prompt', l: 'Colleagues' }, { m: 'a stylesheet', l: 'Developers' }] }] },
     svg: `
     <text class="pa-mono" x="168" y="22">built in layers: tokens first</text>
     <path class="pa-stroke" d="M142 150h20M158 146l4 4-4 4"/>
@@ -191,6 +200,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 290',
     label: 'Read the source, offer real options, derive tokens by rule, measure, then package: the shipping repository read first; two complete options for each brand with no identity; eleven roles derived from each accent by rule; the five AA contrast pairs measured live for all eight systems in both modes, so any edit re-audits itself; one kit that eight skins re-style, handed over with a registry of every system.',
     flow: ['M76 72H484V228H348', 'M440 106C440 146 360 146 360 112'],
+    tall: { note: ['read, offer, derive, measure, package'], rows: [{ m: 'the repo', l: 'Source' }, { m: '2 a brand', l: 'Options' }, { m: '11 roles', l: 'Tokens' }, { k: 'chip', m: '5 AA pairs', l: 'Measure' }, { m: '8 skins', l: 'Kit' }, { k: 'fill', m: 'registry', l: 'Handoff' }], loops: [{ from: 3, to: 2, label: 'an edit re-audits' }] },
     svg: `
     <text class="pa-mono" x="20" y="22">read, offer, derive, measure, package</text>
     <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
@@ -214,6 +224,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 600 290',
     label: 'Diverge three times, converge once, then audit: round 1 tried five directions, round 2 ran a challenger with two band layouts, round 3 remixed a supplied reference; the bento grid won, with the split hero from round 3. One portrait master was built in three zones, adapted to landscape and square ads and exported at twice the size, and a UX-law audit of a late change took it from 6 to 9 out of 10.',
     flow: ['M76 52C168 52 168 150 256 150H528V246', 'M76 150H528V246', 'M76 248C168 248 168 150 256 150H528V246'],
+    tall: { note: ['diverge three times, converge once'], rows: [{ group: [{ m: '5 directions', l: 'Round 1' }, { m: 'challenger', l: 'Round 2' }, { m: 'remix', l: 'Round 3' }] }, { k: 'chip', m: 'won', l: 'Bento' }, { m: 'portrait', l: 'Master' }, { m: '2x export', l: 'Formats' }, { k: 'fill', m: '6 to 9', l: 'Audit' }] },
     svg: `
     <text class="pa-mono" x="200" y="22">diverge three times, converge once</text>
     <path class="pa-stroke" d="M146 52C172 52 168 150 194 150"/>
@@ -237,6 +248,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 270',
     label: 'From the system to every surface: learn the client’s design system, design language and compliance guidelines; improve the system with the Design Manager; design the loan onboarding screens from system components only; carry the same foundations to the mobile app and the card designs. Alongside the onboarding pages, work with the digital marketing team on layouts and search.',
     flow: ['M76 72H484'],
+    tall: { note: ['the system and the rules first'], rows: [{ m: 'compliance', l: 'Rules' }, { m: 'improved', l: 'System' }, { side: [{ k: 'fill', m: 'system only', l: 'Onboarding' }, { m: 'page layouts', l: 'Marketing' }], plain: true, note: 'alongside' }, { m: 'and cards', l: 'Mobile' }] },
     svg: `
     <text class="pa-mono" x="20" y="22">the system and the rules first</text>
     <path class="pa-stroke" d="M138 72h10M144 68l4 4-4 4"/>
@@ -257,6 +269,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 600 290',
     label: 'Identity as a system: wordmark, colour and type defined as tokens before any artwork, so the brand shipped first as a theme on the shared design system. The theme carried the identity into the product interface, with no new components, and into a launch page built from system components. It later became the platform’s own design system.',
     flow: ['M76 150H290C314 150 310 72 396 72', 'M76 150H290C314 150 310 228 396 228', 'M76 150H524'],
+    tall: { note: ['tokens before any artwork'], rows: [{ m: 'tokens first', l: 'Identity' }, { k: 'chip', m: 'on the system', l: 'Theme' }, { split: [{ m: 'themed', l: 'Product UI' }, { m: 'launch', l: 'Landing' }], ends: true }, { k: 'fill', m: 'later', l: 'Own system' }], bypass: [{ from: 1, to: 3 }] },
     svg: `
     <text class="pa-mono" x="16" y="22">tokens before any artwork</text>
     <path class="pa-stroke" d="M138 150h26M160 146l4 4-4 4"/>
@@ -276,6 +289,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 270',
     label: 'From design system to post: the app reads the style once and distils a Design Language Profile; Claude transcribes the source exactly into a form the person can correct; a bento layout appears and Claude arranges it; the quality gate checks the full-size post six ways (overflow, contrast, an axe audit, text size, the hook in the top third, spacing from tokens). A failed check changes the layout and checks again, up to three rounds. Export stays locked until every check passes. Posts are real HTML and CSS, never AI-generated pixels.',
     flow: ['M76 72H484V228', 'M440 106C440 146 360 146 360 112'],
+    tall: { rows: [{ m: 'profile', l: 'Style' }, { m: 'transcribed', l: 'Content' }, { m: 'bento', l: 'Layout' }, { k: 'chip', m: '6 checks', l: 'Gate' }, { k: 'fill', m: 'all pass', l: 'Export' }], loops: [{ from: 3, to: 2, label: 'up to 3 rounds' }], end: ['real HTML, never AI pixels'] },
     svg: `
     <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
     <path class="pa-stroke" d="M270 72h16M282 68l4 4-4 4"/>
@@ -297,6 +311,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 270',
     label: 'How AI builds with the system: a person writes the brief the way a product owner would; the Claude Code skill pack makes Claude compose from the real components and tokens, in the house voice and with every state; a checker script flags what should not ship (colours outside the palette, more than one orange action in a view, icon buttons without labels, fields with only a placeholder). The two example pages were built this way with no hand edits.',
     flow: ['M76 72H484V228', 'M440 106C440 146 360 146 360 112'],
+    tall: { rows: [{ m: 'a person', l: 'Brief' }, { m: 'skill pack', l: 'Skill' }, { m: 'components', l: 'Compose' }, { k: 'chip', m: '4 rules', l: 'Checker' }, { k: 'fill', m: 'pages', l: 'Ship' }], loops: [{ from: 3, to: 2, label: 'flagged' }], end: ['example pages: no hand edits'] },
     svg: `
     <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
     <path class="pa-stroke" d="M270 72h16M282 68l4 4-4 4"/>
@@ -318,6 +333,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 290',
     label: 'How AI builds with the system: a plain request goes to the model, and the interface comes back made only from the system’s components. One manifest file feeds both sides: it is the instruction given to the model and the list of what the renderer will accept. Anything the model invents outside that list shows as a visible “unknown tag” label instead of being drawn; event handlers are removed and links are limited to safe addresses.',
     flow: ['M76 72H484', 'M256 228C256 160 212 160 212 104', 'M304 228C304 160 348 160 348 104'],
+    tall: { w: 344, chainW: 160, note: ['outside the list:', 'an “unknown tag” label'], rows: [{ m: 'plain words', l: 'Request' }, { m: 'generates', l: 'Model' }, { m: 'checks', l: 'Renderer' }, { k: 'fill', m: 'system only', l: 'Interface' }], feed: { card: { k: 'chip', m: 'one file', l: 'Manifest' }, to: [1, 2], labels: ['its instruction', 'what it accepts'] } },
     svg: `
     <text class="pa-mono" x="20" y="22">outside the list: an “unknown tag” label</text>
     <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
@@ -340,6 +356,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 270',
     label: 'The method in five steps: write the rules once in CLAUDE.md, where the model reads them every session; a gate checks every page against them in six steps; a decision log gives every deviation a reason and an approver; independent reviewers rate the work against a bar of 8; the method becomes a skill other people can use. A check is never weakened to make it pass.',
     flow: ['M76 72H484V228'],
+    tall: { note: ['a check is never weakened', 'to make it pass'], rows: [{ m: 'CLAUDE.md', l: 'Rules' }, { k: 'chip', m: '6 steps', l: 'Gate' }, { m: 'decisions', l: 'Log' }, { m: 'bar of 8', l: 'Review' }, { k: 'fill', m: 'shared', l: 'Skill' }] },
     svg: `
     <text class="pa-mono" x="20" y="22">a check is never weakened to make it pass</text>
     <path class="pa-stroke" d="M134 72h16M146 68l4 4-4 4"/>
@@ -359,6 +376,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 480 300',
     label: 'Four pieces that build on each other: spec files next to the code, which the agent reads before it touches the interface; a closed token layer, so it chooses from decisions already made; automated audits that fail the build in CI before a violation merges; and a sync routine that keeps the specs current, back to the first piece.',
     flow: ['M100 72H380V228H100V72'],
+    tall: { note: ['each builds on the last'], rows: [{ m: 'next to code', l: 'Specs' }, { m: 'closed layer', l: 'Tokens' }, { k: 'chip', m: 'in CI', l: 'Audit' }, { m: 'routine', l: 'Sync' }], loops: [{ from: 3, to: 0, solid: true }] },
     svg: `
     <path class="pa-stroke" d="M162 72h150M308 68l4 4-4 4"/>
     <path class="pa-stroke" d="M380 106v84M376 186l4 4 4-4"/>
@@ -377,6 +395,7 @@ export const DIAGRAMS = {
     viewBox: '0 0 560 220',
     label: 'Four stages, each in the tool best suited to it: explore the ideas and set up the design system in Claude Design; copy the project to a local drive; fix it in Claude Code one issue per prompt, each prompt naming the problem, the UX law, the constraint and the check; ship it through GitHub, GitHub Pages and Vercel.',
     flow: ['M76 72H484', 'M330 106C330 150 366 150 366 112'],
+    tall: { rows: [{ m: 'Claude Design', l: 'Explore' }, { m: 'local drive', l: 'Copy' }, { k: 'chip', m: 'Claude Code', l: 'Fix' }, { k: 'fill', m: 'Pages, Vercel', l: 'Ship' }], loops: [{ from: 2, to: 2, label: ['problem, law, fix, check', 'one issue per prompt'] }] },
     svg: `
     <path class="pa-stroke" d="M140 72h8M144 68l4 4-4 4"/>
     <path class="pa-stroke" d="M274 72h10M280 68l4 4-4 4"/>

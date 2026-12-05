@@ -1,21 +1,27 @@
 ---
 /* A diagram in a long-form body (the MDX block Diagram) or a case study's Process section: one of art/diagrams.ts on the
    illustration canvas, with its words read out in its place and an optional caption (seventh review, 26 November 2026).
-   Shown at every width; the drawing scales with the column.
+   Two drawings of the same steps (owner, 5 December 2026, L-119, "make it big"): the wide one from 520 px of figure (the
+   design's container breakpoint), unchanged, and under that the portrait one (art/diagram-portrait.ts), top to bottom, so
+   on a phone its words are drawn at about full size instead of half. Only the one shown is in the accessibility tree and
+   carries the live dots.
    Live (L-115, 3 December 2026): the diagram's routes are drawn as invisible paths that dots travel while motion is on
    (islands/live-flow.ts), with the Pause control under the figure. Under reduced motion, without JavaScript and in the
    checks, the drawing is still and the control is not shown. */
 import '../../styles/art.css';
 import { DIAGRAMS, type DiagramName } from '../art/diagrams';
+import { portrait } from '../art/diagram-portrait';
 import FlowControl from './flow-control.astro';
 interface Props { name: DiagramName; caption?: string }
 const { name, caption } = Astro.props;
 const d = DIAGRAMS[name];
-const routes = d.flow.map(p => `<path class="flow-route" data-flow="" d="${p}"/>`).join('');
+const tall = portrait(d.tall);
+const routes = (flow: readonly string[]) => flow.map(p => `<path class="flow-route" data-flow="" d="${p}"/>`).join('');
 ---
 <figure class="post-figure" data-live-flow="">
-  <div class="art-canvas post-diagram" role="img" aria-label={d.label}>
-    <svg viewBox={d.viewBox} aria-hidden="true" focusable="false" set:html={routes + d.svg} />
+  <div class="art-canvas post-diagram" data-cq="" role="img" aria-label={d.label}>
+    <svg class="diagram-wide" viewBox={d.viewBox} aria-hidden="true" focusable="false" set:html={routes(d.flow) + d.svg} />
+    <svg class="diagram-tall" viewBox={tall.viewBox} aria-hidden="true" focusable="false" set:html={routes(tall.flow) + tall.svg} />
   </div>
   {caption && <figcaption>{caption}</figcaption>}
   <FlowControl />
@@ -24,4 +30,10 @@ const routes = d.flow.map(p => `<path class="flow-route" data-flow="" d="${p}"/>
 <style>
   .post-diagram { padding: var(--space-4); }
   .post-diagram > svg { max-inline-size: 36rem; margin-inline: auto; }
+  .post-diagram > .diagram-wide { display: none; }
+  .post-diagram > .diagram-tall { max-inline-size: 26rem; }
+  @container (min-width: 520px) {
+    .post-diagram > .diagram-wide { display: block; }
+    .post-diagram > .diagram-tall { display: none; }
+  }
 </style>
