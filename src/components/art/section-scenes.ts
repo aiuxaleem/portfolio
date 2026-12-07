@@ -51,17 +51,6 @@ export const SECTION_SCENES = {
     <path class="pa-accent" ${d(5)} d="M386 96h12M392 90l6 6-6 6"/>
     ${agent(404, 76, 6)}`,
 
-  /* Four ways into my work, in the order of the cards below and with the same icons as their kickers (a swatch book, a
-     briefcase, an open book and the skill mark), outlined at the cards' stroke in one tile each, every card named in words;
-     the first, design systems, edged in the link colour (eleventh review, 27 November 2026: the pictograms were drawn at twice
-     the icons' weight, in two colours). */
-  workWays: `
-    <rect class="pa-chip" ${p(0)} x="16" y="28" width="98" height="144" rx="14"/><rect class="pa-play pa-edge" x="35" y="46" width="60" height="60" rx="16"/>${icon('swatch-book', 47, 58, 36)}<text class="pa-mono" x="65" y="148" text-anchor="middle">systems</text>
-    <rect class="pa-card" ${p(1)} x="130" y="28" width="98" height="144" rx="14"/><rect class="pa-play pa-edge" x="149" y="46" width="60" height="60" rx="16"/>${icon('briefcase', 161, 58, 36)}<text class="pa-mono" x="179" y="148" text-anchor="middle">projects</text>
-    <rect class="pa-card" ${p(2)} x="244" y="28" width="98" height="144" rx="14"/><rect class="pa-play pa-edge" x="263" y="46" width="60" height="60" rx="16"/>${icon('book-open', 275, 58, 36)}<text class="pa-mono" x="293" y="140" text-anchor="middle">case</text><text class="pa-mono" x="293" y="156" text-anchor="middle">studies</text>
-    <rect class="pa-card" ${p(3)} x="358" y="28" width="98" height="144" rx="14"/><rect class="pa-play pa-edge" x="377" y="46" width="60" height="60" rx="16"/>${icon('skill-mark', 389, 58, 36)}<text class="pa-mono" x="407" y="148" text-anchor="middle">skills</text>
-    <path class="pa-accent" ${d(4)} d="M114 76h16M228 76h16M342 76h16"/>`,
-
   /* What I share: a video, a reel (the camera), a post and the newsletter with its podcast (the waveform), fanned like cards in a hand. */
   channels: `
     <rect class="pa-card" x="20" y="40" width="132" height="120" rx="14" transform="rotate(-6 86 100)"/>

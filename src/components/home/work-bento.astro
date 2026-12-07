@@ -9,9 +9,14 @@
    Layout by container width: one column; from 600 px two (Design Systems and Projects across both, Case studies and
    Claude skills side by side); from 960 px four (Design Systems across, then Projects over two, then the other two).
    The case studies list names the ones after the hero deck's, so no title is shown twice on the page.
+   One object a tile, each of a different weight (owner's word on the review of 6 December 2026, L-121): the token sample
+   on the ink panel, the two covers beside the words of Projects, the three names of Case studies (its line of words
+   left out: the names say more in a narrow tile), the line to say to Claude. The head has no drawing: it drew the four
+   tiles a second time just above them, so the lead sits beside the heading from 1024 px, as on "Worked with". The light
+   of the section is the ink panel's: a glow behind it, in place of the two that were fixed to the screen
+   (atmosphere.astro). What moves is in motion.css ("The Work bento").
    States: every cell keeps its frame with an empty collection (a count of zero is not shown, the line under the title
    says what the page holds) and with missing covers (the covers row is left out). Shown on /_states with fixtures. */
-import SectionArt from '../art/section-art.astro';
 import FittedImage from '../ui/fitted-image.astro';
 import { listedProjects } from '../../lib/projects';
 import { listedCaseStudies } from '../../lib/case-studies';
@@ -65,7 +70,6 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
       <p class="cory-overline" style="margin: 0px;">Work</p>
       <h2 id={id('work-title')} class="wb-title">Four ways into my work</h2>
       <p class="wb-lead">What shipped, how it was designed, the design systems underneath and the Claude skills I wrote for others to use.</p>
-      <SectionArt name="workWays" />
     </div>
     <div class="wb-cq">
       <ul class="wb-grid" role="list">
@@ -77,13 +81,13 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
               <p class="wb-line">Design systems people and AI agents build on, each with what is inside and how to build with it in a Claude chat.</p>
               <div class="wb-specimen" role="img" aria-label="A sample of this site's own design system, drawn live from its tokens: six colours, the display type, four corner radii, a button and a status badge">
                 <p class="wb-spec-note" aria-hidden="true">A sample, read live from this site's tokens</p>
-                <ul class="wb-swatches" aria-hidden="true">{swatches.map(s => <li style={`background: var(${s});`}></li>)}</ul>
+                <ul class="wb-swatches" aria-hidden="true">{swatches.map((s, i) => <li style={`background: var(${s}); --n: ${i};`}></li>)}</ul>
                 <div class="wb-spec-row" aria-hidden="true">
                   <span class="wb-aa">Aa</span><span class="wb-radii">{['xs', 'md', 'xl', 'pill'].map(r => <i style={`border-start-start-radius: var(--radius-${r});`}></i>)}</span>
                 </div>
                 <div class="wb-spec-row wb-parts" aria-hidden="true">
                   <span class="wb-btn wb-btn-solid">Primary</span>
-                  <span class="wb-badge"><i></i>Shipped</span>
+                  <span class="wb-badge"><i class="wb-dot"></i>Shipped</span>
                 </div>
               </div>
               <span class="project-card-cta wb-cta" aria-hidden="true">See the systems <Fragment set:html={arrow} /></span>
@@ -91,14 +95,14 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
           </article>
         </li>
         <li class="wb-cell wb-cell-projects">
-          <article class="project-card wb-card">
+          <article class="project-card wb-card wb-pictures">
             <div class="wb-body wb-split">
               <div class="wb-text">
                 <p class="wb-kicker"><span class="wb-icon" set:html={icon('projects')} /><span>{projects.length > 0 ? `${plural(projects.length, 'project', 'projects')}${shipped ? `, ${shipped} shipped` : ''}` : 'Projects'}</span></p>
                 <h3 class="project-card-title wb-name"><a class="project-card-link" href="/work">My Projects</a></h3>
                 <p class="wb-line">{blurb['/work']}</p>
               </div>
-              {covers.length > 0 && <ul class="wb-covers" aria-hidden="true">{covers.map(p => <li class="project-cover wb-cover"><FittedImage image={{ src: p.data.cover!.src, alt: '' }} frame={16 / 9} widths={[240, 360, 480]} sizes="(min-width: 1280px) 260px, (min-width: 600px) 40vw, 45vw" /></li>)}</ul>}
+              {covers.length > 0 && <ul class="wb-covers" aria-hidden="true">{covers.map(p => <li class="project-cover wb-cover"><FittedImage image={{ src: p.data.cover!.src, alt: '' }} frame={16 / 9} widths={[240, 360, 480, 600]} sizes="(min-width: 1280px) 256px, (min-width: 600px) 40vw, 45vw" /></li>)}</ul>}
               <span class="project-card-cta" aria-hidden="true">See the projects <Fragment set:html={arrow} /></span>
             </div>
           </article>
@@ -108,7 +112,6 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
             <div class="wb-body">
               <p class="wb-kicker"><span class="wb-icon" set:html={icon('cases')} /><span>{cases.length > 0 ? plural(cases.length, 'case study', 'case studies') : 'Case studies'}</span></p>
               <h3 class="project-card-title wb-name"><a class="project-card-link" href="/case-studies">My Case Studies</a></h3>
-              <p class="wb-line">{blurb['/case-studies']}</p>
               {nextCases.length > 0 && <div class="wb-also"><p>Also on the case studies page</p><ul class="wb-index">{nextCases.map(c => <li>{c.data.title}</li>)}</ul></div>}
               <span class="project-card-cta" aria-hidden="true">Read the case studies <Fragment set:html={arrow} /></span>
             </div>
@@ -133,13 +136,23 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
 <style>
   .wb { padding-block: var(--section-y); }
   .wb-inner { display: grid; gap: var(--space-10); }
-  .wb-head { display: grid; gap: var(--space-3); }
+  /* Above the glow behind the ink panel, which reaches up under the head (the grid's box is a stacking context of its own). */
+  .wb-head { position: relative; z-index: 1; display: grid; gap: var(--space-3); }
+  @media (min-width: 1024px) {
+    .wb-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-10); align-items: end; }
+    .wb-head > .cory-overline { grid-column: 1 / -1; }
+    .wb-lead { justify-self: end; }
+  }
   .wb-title { margin: 0; max-inline-size: 24ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
   .wb-lead { margin: 0; max-inline-size: 34em; font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-body); }
 
   .wb-cq { container-type: inline-size; }
   .wb-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); }
   .wb-cell { display: grid; min-inline-size: 0; }
+  /* The section's light comes from the panel it is about: one glow behind the ink panel, square so the gradient fades out
+     inside its own box, centred on the panel and under every tile. */
+  .wb-cell-ds { position: relative; --halo: min(80%, 880px); }
+  .wb-cell-ds::before { content: ""; position: absolute; z-index: -1; inline-size: var(--halo); aspect-ratio: 1; inset-block-start: 50%; inset-inline-start: 50%; margin-block-start: calc(var(--halo) / -2); margin-inline-start: calc(var(--halo) / -2); background: var(--glow-blue); pointer-events: none; }
   @container (min-width: 600px) {
     .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wb-cell-ds, .wb-cell-projects { grid-column: 1 / -1; }
@@ -153,17 +166,24 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
   .wb-card { block-size: 100%; }
   .wb-body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); flex: 1 1 auto; min-inline-size: 0; }
   .wb-kicker { margin: 0; display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-mono-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-subtle); overflow-wrap: anywhere; }
-  .wb-icon { display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; flex-shrink: 0; border-radius: var(--radius-md); background: var(--surface-sunken); border: 1px solid var(--border-subtle); color: var(--text-link); }
+  .wb-icon { display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; flex-shrink: 0; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--text-link); }
   .wb-name { overflow-wrap: anywhere; }
   .wb-line { margin: 0; font-size: var(--text-body-md); line-height: var(--leading-relaxed); color: var(--text-body); overflow-wrap: anywhere; }
 
-  /* Projects: words on the left, the covers on the right from 600 px of card. */
-  .wb-split { container-type: inline-size; }
+  /* Projects: the words, then the two covers side by side; in a card 520 to 719 px wide (the four-column row from about
+     1120 px of screen) the words keep the left and the covers stand one over the other on the right. */
+  .wb-pictures { container-type: inline-size; }
+  @container (min-width: 520px) and (max-width: 719px) {
+    .wb-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); grid-template-rows: 1fr auto; column-gap: var(--space-6); }
+    .wb-split > .wb-text { grid-column: 1; grid-row: 1; }
+    .wb-split > .wb-covers { grid-column: 2; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); align-content: center; margin-block-start: 0; }
+    .wb-split > .project-card-cta { grid-column: 1; grid-row: 2; }
+  }
   .wb-text { display: flex; flex-direction: column; gap: var(--space-3); min-inline-size: 0; }
   .wb-covers { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-block-start: var(--space-2); }
   .wb-cover { border-radius: var(--radius-md); box-shadow: none; }
 
-  /* Case studies: the first three, numbered as a contents list. */
+  /* Case studies: the three after the hero deck's, by name. */
   .wb-index { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); font-size: var(--text-body-sm); line-height: var(--leading-normal); color: var(--text-body); }
   .wb-also { display: grid; gap: var(--space-2); }
   .wb-also > p { margin: 0; font-size: var(--text-caption); color: var(--text-subtle); }
@@ -180,20 +200,20 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
   .wb-ds { background: var(--gradient-ink); border-color: var(--on-ink-border); border-radius: var(--radius-xl); }
   .wb-ds .wb-body { gap: var(--space-4); padding: var(--space-8); }
   .wb-ds .wb-kicker { color: var(--on-ink-link); }
-  .wb-ds .wb-icon { background: var(--on-ink-fill); border-color: var(--on-ink-border-strong); color: var(--on-ink-link); }
+  .wb-ds .wb-icon { background: var(--on-ink-fill); color: var(--on-ink-link); }
   .wb-ds .wb-name, .wb-ds .wb-name a { color: var(--on-ink-strong); }
 
   .wb-ds .wb-line { color: var(--on-ink-body); }
   .wb-ds .wb-cta { color: var(--on-ink-link); }
   .wb-ds .wb-name { font-size: var(--text-fluid-h2); }
   .wb-ds .wb-line { font-size: var(--text-fluid-lead); max-inline-size: 40ch; }
-  .wb-specimen { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--on-ink-fill); border: 1px solid var(--on-ink-border); }
+  .wb-specimen { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--on-ink-fill); }
   .wb-spec-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); min-inline-size: 0; }
   .wb-parts { justify-content: flex-start; gap: var(--space-3); padding-block-start: var(--space-4); border-block-start: 1px solid var(--on-ink-border); }
   .wb-btn { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: var(--space-5); border-radius: var(--radius-button); border: 1px solid var(--on-ink-border-strong); font-size: var(--text-ui-sm); font-weight: var(--weight-semibold); color: var(--on-ink-strong); }
   .wb-btn-solid { background: var(--action-solid); border-color: transparent; box-shadow: var(--highlight-inset); }
   .wb-badge { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--on-ink-fill); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--on-ink-strong); }
-  .wb-badge i { inline-size: 8px; block-size: 8px; border-radius: var(--radius-pill); background: var(--green-500); }
+  .wb-badge i { position: relative; inline-size: 8px; block-size: 8px; border-radius: var(--radius-pill); background: var(--green-500); }
   .wb-spec-note { margin: 0; font-family: var(--font-mono); font-size: var(--text-mono-sm); color: var(--on-ink-muted); }
   .wb-swatches { margin: 0; padding: 0; list-style: none; display: flex; }
   .wb-swatches li { inline-size: 48px; block-size: 48px; border-radius: var(--radius-pill); border: 2px solid var(--on-ink-border-strong); }
@@ -204,10 +224,19 @@ const icon = (k: keyof typeof icons) => `<svg width="20" height="20" viewBox="0 
   .wb-radii i { inline-size: 28px; block-size: 28px; border-block-start: 2px solid var(--on-ink-link); border-inline-start: 2px solid var(--on-ink-link); }
   .wb-ds .wb-cta { margin-block-start: auto; }
 
+  /* On the dark page the three cards under the panel are plain and opaque, so the panel's glow lights the panel and the
+     gaps, not the cards (measured 6 December 2026: the panel stood 1.06:1 from the Projects card). */
+  :global([data-theme="dark"]) .wb-card:not(.wb-ds) { background: var(--surface-card); box-shadow: none; }
+
+  /* The sample button shows the real primary button's hover while its card is pointed at or focused: colour and shade
+     only, at the base pace, so it answers under reduced motion too (L-54). */
+  .wb-btn-solid { transition: background-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out); }
   @media (hover: hover) {
     .wb-ds:hover .wb-name a { color: var(--on-ink-strong); }
+    .wb-ds:hover .wb-btn-solid { background: var(--action-solid-hover); box-shadow: var(--shadow-button-hover), var(--highlight-inset); }
   }
   .wb-ds:has(.project-card-link:focus-visible) .wb-name a { color: var(--on-ink-strong); }
+  .wb-ds:has(.project-card-link:focus-visible) .wb-btn-solid { background: var(--action-solid-hover); box-shadow: var(--shadow-button-hover), var(--highlight-inset); }
   .wb-ds .project-card-link:focus-visible { outline-color: var(--on-ink-strong); }
   /* Last, so it wins over the rules above on source order: a narrow ink card keeps the other cards' padding. */
   .wb-ds { container-type: inline-size; }

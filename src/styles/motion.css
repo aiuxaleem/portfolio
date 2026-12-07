@@ -158,9 +158,9 @@
     [dir="rtl"] .page-section-head > :is(h2, .page-h2) { animation-name: wipe-rtl; }
     @keyframes wipe { from { clip-path: inset(-0.2em 100% -0.2em 0); translate: calc(-1 * var(--space-6)) 0; } to { clip-path: inset(-0.2em -0.2em -0.2em 0); translate: 0 0; } }
     @keyframes wipe-rtl { from { clip-path: inset(-0.2em 0 -0.2em 100%); translate: var(--space-6) 0; } to { clip-path: inset(-0.2em 0 -0.2em -0.2em); translate: 0 0; } }
-    /* Cards in a grid lean in from the side they sit on as they arrive. */
-    :is(ul, ol):has(> li > .project-card) > li:nth-child(odd) > .project-card { animation: lean-l linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    :is(ul, ol):has(> li > .project-card) > li:nth-child(even) > .project-card { animation: lean-r linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    /* Cards in a grid lean in from the side they sit on as they arrive (not Home's Work bento: it moves in planes, below). */
+    :is(ul, ol):not(.wb-grid):has(> li > .project-card) > li:nth-child(odd) > .project-card { animation: lean-l linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    :is(ul, ol):not(.wb-grid):has(> li > .project-card) > li:nth-child(even) > .project-card { animation: lean-r linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes lean-l { from { rotate: -2.5deg; translate: calc(-1 * var(--space-6)) var(--space-8); } }
     @keyframes lean-r { from { rotate: 2.5deg; translate: var(--space-6) var(--space-8); } }
     /* The hero gives way with depth: the words drift down slower than the page moves, the stack lifts and the back
@@ -211,6 +211,55 @@
     [data-bg~="beam"]::after, [data-bg~="glow"]::before, [data-bg~="glow"]::after, [data-bg~="grid"]::after { --p: var(--parallax-far); animation: depth-far linear both; animation-timeline: view(); }
     /* The covers no longer slide through a clipped window (L-55): since L-60 nothing uploaded is cut, so a cover sits whole in its
        frame and keeps only its settle on the frame's view timeline, above. */
+
+    /* ---------- The Work bento (home/work-bento.astro; owner's word on the review of 6 December 2026, L-121): three planes
+       in place of the lean, which turned a panel 1,144 px wide by 2.5 degrees (25 px at its corners) and left every card
+       crooked until nine tenths of it was on screen. Far: the glow behind the ink panel lags the page. The tiles: a short
+       rise that ends when under half a tile is in, the two narrow ones a step after their neighbour (the offset in the
+       range is the stagger of a movement that follows the scroll); the fade stays with islands/reveal.ts, one owner each.
+       Near: the token sample and the two covers lead the page by a few pixels, less than the padding around them. A tile's
+       cell names the timeline: the card clips, so a piece inside it would never move on its own view() (L-55). ---------- */
+    .wb-grid > li > .project-card { animation: wb-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .wb-grid > li:nth-child(3) > .project-card { animation-range: entry 8% entry 53%; }
+    .wb-grid > li:nth-child(4) > .project-card { animation-range: entry 16% entry 61%; }
+    @keyframes wb-rise { from { translate: 0 var(--space-4); } }
+    .wb-cell-ds::before { --p: var(--parallax-far); animation: depth-far linear both; animation-timeline: view(); }
+    .wb-cell { view-timeline: --wb-tile block; }
+    .wb-covers { --p: calc(var(--parallax-far) * 0.25); animation: depth-near linear both; animation-timeline: --wb-tile; }
+    @container (min-width: 760px) { .wb-specimen { --p: calc(var(--parallax-far) * 0.375); animation: depth-near linear both; animation-timeline: --wb-tile; } }
+  }
+
+  /* ---------- The Work bento's small parts answer their card (L-121): no whole drawing fades or floats; one part of each
+     moves, and says something about the tile. On the ink panel the six swatches deal apart into a row (from 520 px of
+     panel, where the row has room), the swatch book's top leaf swings on its pin and the status dot rings once (the sample
+     button's shade is in the component: colour answers under reduced motion too). The open book draws its spine again; the skill mark's rays take an eighth of
+     a turn. Hover and keyboard focus alike; transforms and opacity, but for the 14-unit spine. ---------- */
+  /* How they are written matters to every page (L-121, measured on /resources): a rule under :hover or :has() must end in a
+     class of the bento's own. Chrome keeps one list of "what to restyle" for each such pseudo-class, shared by every rule
+     that uses it, so a rule ending in an unnamed part (`svg > :nth-child(4)`) made any :has() change anywhere, such as
+     Show more adding cards to a list, restyle that whole subtree: 56 ms of style work a tap against 40. So the card only
+     sets a value on a named part (`--wb-deal`, `--wb-turn`, `--wb-draw`, `--wb-ring`), and the part's own rule, which
+     has no pseudo-class in it, reads the value. The two animations are written as longhands: in the shorthand a name of
+     `none` is read as the fill mode, and `both` becomes the name. */
+  .wb-swatches li { translate: calc(var(--n, 0) * var(--wb-deal, 0px) * var(--dir-x)) 0; transition: translate var(--duration-base) var(--ease-out) calc(var(--n, 0) * var(--stagger-menu)); }
+  .wb-icon svg > path { transform-box: view-box; transform-origin: 12px 12px; transition: rotate var(--duration-spring-pop) var(--ease-spring-pop); }
+  .wb-ds .wb-icon svg > path:nth-child(4) { transform-origin: 7px 17px; rotate: var(--wb-turn, 0deg); }
+  .wb-cell:nth-child(3) .wb-icon svg > path:first-child { stroke-dasharray: 14; animation-name: var(--wb-draw, none); animation-duration: var(--duration-slow); animation-timing-function: var(--ease-out); animation-fill-mode: both; }
+  .wb-cell:nth-child(4) .wb-icon svg > path { rotate: var(--wb-turn, 0deg); }
+  .wb-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; opacity: 0; animation-name: var(--wb-ring, none); animation-duration: var(--duration-enter); animation-timing-function: var(--ease-out); animation-fill-mode: both; }
+  @keyframes wb-spine { from { stroke-dashoffset: 14; } }
+  @keyframes wb-ring { from { opacity: 0.6; scale: 1; } to { opacity: 0; scale: 2.6; } }
+  @container (min-width: 520px) { .wb-ds:has(.project-card-link:focus-visible) .wb-swatches { --wb-deal: calc(10px + var(--space-1)); } }
+  .wb-ds:has(.project-card-link:focus-visible) .wb-icon { --wb-turn: 10deg; }
+  .wb-ds:has(.project-card-link:focus-visible) .wb-dot { --wb-ring: wb-ring; }
+  .wb-cell:nth-child(3) .wb-card:has(.project-card-link:focus-visible) .wb-icon { --wb-draw: wb-spine; }
+  .wb-cell:nth-child(4) .wb-card:has(.project-card-link:focus-visible) .wb-icon { --wb-turn: 45deg; }
+  @media (hover: hover) {
+    @container (min-width: 520px) { .wb-ds:hover .wb-swatches { --wb-deal: calc(10px + var(--space-1)); } }
+    .wb-ds:hover .wb-icon { --wb-turn: 10deg; }
+    .wb-ds:hover .wb-dot { --wb-ring: wb-ring; }
+    .wb-cell:nth-child(3) .wb-card:hover .wb-icon { --wb-draw: wb-spine; }
+    .wb-cell:nth-child(4) .wb-card:hover .wb-icon { --wb-turn: 45deg; }
   }
 
   /* ---------- The hero stack opens a little under the pointer ---------- */

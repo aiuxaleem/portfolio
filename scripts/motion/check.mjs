@@ -495,6 +495,78 @@ for (const [route, sel] of [['/case-studies/website-redesign-playbook', '[data-l
 }
 console.log('live flow: dots on screen with motion on, Pause stops and is remembered, Play restarts, none under reduced motion or without JavaScript, on 4 blocks');
 
+// 10. Home's Work bento (owner's word on the review of 6 December 2026, L-121; motion.css "The Work bento"): the tiles rise and
+//     never turn (the lean of the other card grids is not on this one), the rise is over when half a tile is in, the glow
+//     behind the ink panel lags the page while the token sample and the covers lead it, each within its limit; pointing at the
+//     ink panel or focusing its link deals the swatches apart inside the sample and swings the swatch book's leaf, without
+//     the card changing size; the skill mark's rays turn. Under reduced motion nothing moves, and the sample button's shade
+//     still answers.
+{
+  const read = p => p.evaluate(() => {
+    const y = (el, pseudo) => (el ? parseFloat(getComputedStyle(el, pseudo).translate.split(' ')[1] || '0') || 0 : null);
+    const q = s => document.querySelector('#work ' + s);
+    const cards = [...document.querySelectorAll('#work .wb-grid > li > .project-card')];
+    return { rotate: cards.map(c => getComputedStyle(c).rotate), rise: cards.map(c => y(c)), top: Math.round(cards[0].getBoundingClientRect().top), tile: Math.round(cards[0].offsetHeight),
+      specimen: y(q('.wb-specimen')), covers: y(q('.wb-covers')), halo: y(q('.wb-cell-ds'), '::before') };
+  });
+  const { ctx, p } = await open('/');
+  await p.waitForTimeout(900);
+  const place = async gap => { await p.evaluate(async g => { const cell = document.querySelector('#work .wb-cell-ds'); scrollTo({ top: cell.getBoundingClientRect().top + scrollY - g, behavior: 'instant' }); await new Promise(r => setTimeout(r, 450)); }, gap); return read(p); };
+  const entering = await place(900 - 60);   // 60 px of the ink panel on screen
+  const half = await place(900 - 200);      // well over 45% of it
+  const high = await place(520), low = await place(160);
+  out.bento = { entering, half, high, low };
+  if (entering.rotate.some(r => r !== 'none') || half.rotate.some(r => r !== 'none')) fail(`work bento: a tile is turned (${entering.rotate.join(', ')})`);
+  if (!(entering.rise[0] > 0 && entering.rise[0] <= 16)) fail(`work bento: the ink panel is not rising as it enters (translate ${entering.rise[0]}px, expected 0 to 16)`);
+  if (half.rise[0] !== 0) fail(`work bento: the ink panel still moves when over 45% of it is on screen (translate ${half.rise[0]}px)`);
+  for (const [name, limit] of [['specimen', 12], ['covers', 8], ['halo', 32]]) for (const at of [high, low]) if (at[name] === null || Math.abs(at[name]) > limit + 0.5) fail(`work bento: the ${name} is ${at[name]}px from its place, limit ${limit}`);
+  if (!(low.specimen < high.specimen)) fail(`work bento: the token sample does not lead the page (${high.specimen}px then ${low.specimen}px)`);
+  if (!(low.halo > high.halo)) fail(`work bento: the glow behind the ink panel does not lag the page (${high.halo}px then ${low.halo}px)`);
+  // Hover and keyboard focus on the ink panel.
+  await place(140); await p.waitForTimeout(600);
+  const state = () => p.evaluate(() => {
+    const q = s => document.querySelector('#work ' + s), all = s => [...document.querySelectorAll('#work ' + s)];
+    const sw = all('.wb-swatches li'), spec = q('.wb-specimen').getBoundingClientRect(), card = q('.wb-ds');
+    return { deal: sw.map(e => parseFloat(getComputedStyle(e).translate) || 0), inside: sw.at(-1).getBoundingClientRect().right <= spec.right - 1, leaf: getComputedStyle(q('.wb-ds .wb-icon svg > :nth-child(4)')).rotate,
+      size: card.offsetWidth + 'x' + card.offsetHeight, button: getComputedStyle(q('.wb-btn-solid')).backgroundColor, rays: all('.wb-cell:nth-child(4) .wb-icon svg > path').map(e => getComputedStyle(e).rotate) };
+  });
+  const over = async sel => { const b = await p.locator(sel).boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 }); await p.waitForTimeout(900); };
+  const rest = await state();
+  await over('#work .wb-ds .wb-line');
+  const hover = await state();
+  await over('#work .wb-cell:nth-child(4) .wb-line');
+  const skills = await state();
+  await p.mouse.move(4, 4); await p.waitForTimeout(700);
+  await p.focus('#work .wb-ds .project-card-link'); await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab'); await p.waitForTimeout(900);
+  const focus = await state();
+  out.bentoStates = { rest, hover, skills, focus };
+  if (rest.deal.some(v => v !== 0)) fail(`work bento: the swatches are apart at rest (${rest.deal.join(', ')})`);
+  for (const [name, st] of [['hover', hover], ['keyboard focus', focus]]) {
+    if (!(st.deal.at(-1) > 0 && st.deal.every((v, i) => i === 0 || v > st.deal[i - 1]))) fail(`work bento: on ${name} the swatches do not deal apart (${st.deal.join(', ')})`);
+    if (!st.inside) fail(`work bento: on ${name} the dealt swatches leave the token sample`);
+    if (st.leaf !== '10deg') fail(`work bento: on ${name} the swatch book's leaf is at ${st.leaf}, expected 10deg`);
+    if (st.size !== rest.size) fail(`work bento: on ${name} the ink panel changes size (${rest.size} to ${st.size})`);
+    if (st.button === rest.button) fail(`work bento: on ${name} the sample button keeps its resting shade`);
+  }
+  if (!skills.rays.length || skills.rays.some(r => r !== '45deg')) fail(`work bento: the skill mark's rays do not turn on hover (${skills.rays.join(', ')})`);
+  await ctx.close();
+  // Reduced motion: nothing of it moves; the button's shade still answers.
+  const r = await open('/', { motion: 'reduce' });
+  await r.p.waitForTimeout(600);
+  await r.p.evaluate(async () => { const cell = document.querySelector('#work .wb-cell-ds'); scrollTo({ top: cell.getBoundingClientRect().top + scrollY - 140, behavior: 'instant' }); await new Promise(res => setTimeout(res, 400)); });
+  const still = await read(r.p);
+  const stillRest = await r.p.evaluate(() => getComputedStyle(document.querySelector('#work .wb-btn-solid')).backgroundColor);
+  const b = await r.p.locator('#work .wb-ds .wb-line').boundingBox(); await r.p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 }); await r.p.waitForTimeout(700);
+  const stillHover = await r.p.evaluate(() => ({ deal: [...document.querySelectorAll('#work .wb-swatches li')].map(e => parseFloat(getComputedStyle(e).translate) || 0), leaf: getComputedStyle(document.querySelector('#work .wb-ds .wb-icon svg > :nth-child(4)')).rotate, button: getComputedStyle(document.querySelector('#work .wb-btn-solid')).backgroundColor,
+    running: document.getAnimations().filter(a => a.effect?.target?.closest?.('#work') && /^(wb-|depth-)/.test(a.animationName || '')).length }));
+  out.bentoReduced = { still, stillHover };
+  if ([still.specimen, still.covers, still.halo, ...still.rise].some(v => v)) fail(`work bento: something is moved under reduced motion (${JSON.stringify(still)})`);
+  if (stillHover.deal.some(v => v) || stillHover.leaf !== 'none' || stillHover.running) fail(`work bento: a part moves on hover under reduced motion (${JSON.stringify(stillHover)})`);
+  if (stillHover.button === stillRest) fail('work bento: under reduced motion the sample button no longer shows its hover shade');
+  await r.ctx.close();
+}
+console.log('work bento: no turn, the rise over by half a tile, three planes within their limits, the parts on hover and on keyboard focus, nothing moved under reduced motion');
+
 await browser.close(); server.close();
 fs.mkdirSync(path.join(ROOT, 'reports/motion'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'reports/motion/check.json'), JSON.stringify({ fails, out }, null, 1));
 console.log(fails.length ? `\nFAILED: ${fails.length}` : '\nPASSED'); process.exit(fails.length ? 1 : 0);
