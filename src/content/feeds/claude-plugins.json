@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "source": "https://github.com/anthropics/claude-plugins-official",
  "plugins": [
   {
@@ -53,7 +53,7 @@
    "author": "",
    "official": false,
    "category": "development",
-   "link": "https://github.com/SalesforceAIResearch/agentforce-adlc",
+   "link": "https://github.com/forcedotcom/sf-skills/tree/main/plugins/builder/agentforce-adlc",
    "install": "/plugin install agentforce-adlc@claude-plugins-official",
    "firstSeen": null
   },
@@ -913,17 +913,6 @@
    "category": "development",
    "link": "https://github.com/anthropics/claude-plugins-public/tree/main/external_plugins/context7",
    "install": "/plugin install context7@claude-plugins-official",
-   "firstSeen": null
-  },
-  {
-   "name": "convex",
-   "title": "Convex",
-   "description": "Official Convex plugin for Claude Code with bundled Convex skills, the convex-expert subagent for code-writing, a runtime-error monitor, and MCP access for backend development, schema design, real-time features, auth, file storage, scheduled jobs, and AI agents.",
-   "author": "Convex",
-   "official": false,
-   "category": "database",
-   "link": "https://github.com/get-convex/convex-backend-skill",
-   "install": "/plugin install convex@claude-plugins-official",
    "firstSeen": null
   },
   {
