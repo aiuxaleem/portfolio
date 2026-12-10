@@ -32,6 +32,10 @@ const updates = updatesNewestFirst(d);
 const meta = [['Role', d.role], ['Timeline', timeline(d)], ['Team', d.team], ['Tools', d.stack.join('\u00A0· ') || undefined], ['Status', statusLabel[d.status]]].filter(([, v]) => v) as [string, string][];
 const description = (d.seo.description || d.summary).slice(0, 165);
 const arrowOut = 'M7 7h10v10M7 17 17 7';
+/* A gallery whose pictures are all upright or square (posters, square ads) gets square tiles: in the landscape tile each stood at
+   about half the tile's width between two blurred bars. Every tile of one gallery keeps one shape (2.7), and every picture is
+   still shown whole (L-60) (round 5 and 6 of the review of 6 December 2026, L-120). */
+const galleryAspect = d.gallery.length > 0 && d.gallery.every(g => g.src.width <= g.src.height * 1.05) ? '--aspect-square' : '--aspect-case';
 ---
 <PageLayout hideCta title={searchTitle(d.seo.title || d.title, 'Project')} description={description} page="work" noindex={d.fixture} bg="grid" mainStyle="outline: none; overflow: clip;">
   <article>
@@ -55,8 +59,8 @@ const arrowOut = 'M7 7h10v10M7 17 17 7';
           ? <FittedImage image={d.cover} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1280px) 552px, (min-width: 1024px) 46vw, 100vw" frame={coverFrame(d.cover.src)} loading="eager" fetchpriority="high" preview caption={d.title} />
           : <div data-cover-fallback="label" aria-hidden="true"><span>{['Project', d.tags[0]].filter(Boolean).join(' · ')}</span></div>}
       </div>
-      <dl class="project-meta">
-        {meta.map(([k, v]) => <div data-wide={String(v).length > 40 ? '' : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}
+      <dl class="project-meta" data-n={meta.length}>
+        {meta.map(([k, v]) => <div data-wide={String(v).length > 120 ? '' : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
     </header>
 
@@ -74,27 +78,27 @@ const arrowOut = 'M7 7h10v10M7 17 17 7';
     {d.gallery.length > 0 && (
       <section class="cory-container" aria-labelledby="gallery-title" style="display: grid; gap: var(--space-6); padding-block: var(--space-10);">
         <h2 id="gallery-title" class="project-h2">Gallery</h2>
-        <div data-cq><ul data-cq-grid style="display: grid; gap: var(--grid-gap);">
-          {d.gallery.map(g => <li><figure style="margin: 0; display: grid; gap: var(--space-3);"><div class="project-cover" style="aspect-ratio: var(--aspect-case);"><FittedImage image={g} widths={[400, 640, 960]} sizes="(min-width: 640px) 50vw, 100vw" preview caption={g.caption} /></div>{g.caption && <figcaption style="font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-muted);">{g.caption}</figcaption>}</figure></li>)}
+        <div data-cq><ul data-cq-balance data-gallery style="display: grid; gap: var(--grid-gap);">
+          {d.gallery.map(g => <li><figure style="margin: 0; display: grid; gap: var(--space-3);"><div class="project-cover" style={`aspect-ratio: var(${galleryAspect});`}><FittedImage image={g} widths={[400, 640, 960]} sizes="(min-width: 640px) 50vw, 100vw" preview caption={g.caption} /></div>{g.caption && <figcaption style="font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-muted);">{g.caption}</figcaption>}</figure></li>)}
         </ul></div>
       </section>
     )}
 
     {updates.length > 0 && (<section class="cory-container" aria-labelledby="updates-title" style="display: grid; gap: var(--space-6); padding-block: var(--space-10);">
       <h2 id="updates-title" class="project-h2">Updates</h2>
-      <ol class="project-updates">{updates.map(u => <li><time datetime={u.date.toISOString().slice(0, 10)}>{day(u.date)}</time><h3>{u.title}</h3><p>{u.body}</p>{u.link && <a data-link href={u.link.href}>{u.link.label}</a>}</li>)}</ol>
+      <ol class="project-updates">{updates.map(u => <li><time datetime={u.date.toISOString().slice(0, 10)}>{day(u.date)}</time><h3>{u.title}</h3><p>{u.body}</p>{u.link && <a data-link href={u.link.href}><span>{u.link.label}</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>}</li>)}</ol>
     </section>)}
 
     {d.caseStudy && (
       <section class="cory-container" style="padding-block: var(--space-6);">
-        <a class="project-related" href={`/case-studies/${d.caseStudy}`}><span><span class="cory-overline" style="display: block;">Case study</span><strong>Read how this was designed and what changed</strong></span><svg data-dir-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+        <a class="project-related" href={`/case-studies/${d.caseStudy}`} style="max-inline-size: var(--measure-lead);"><span><span class="cory-overline" style="display: block;">Case study</span><strong>Read how this was designed and what changed</strong></span><svg data-dir-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
       </section>
     )}
 
     {(prev || next) && (
       <nav class="cory-container project-pager" aria-label="More projects">
         {prev ? <a data-link href={`/work/${prev.id}`} rel="prev"><span>Previous</span><strong>{prev.data.title}</strong></a> : <span></span>}
-        {next ? <a data-link href={`/work/${next.id}`} rel="next" style="text-align: end;"><span>Next</span><strong>{next.data.title}</strong></a> : <span></span>}
+        {next ? <a data-link href={`/work/${next.id}`} rel="next"><span>Next</span><strong>{next.data.title}</strong></a> : <span></span>}
       </nav>
     )}
   </article>

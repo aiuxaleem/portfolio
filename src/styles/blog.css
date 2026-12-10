@@ -25,7 +25,8 @@ a.ui-chip[aria-current="page"] { background: var(--action-ink); box-shadow: inse
 .post-body { min-inline-size: 0; }
 .post-body > * { min-inline-size: 0; }
 .prose h4 { margin: var(--space-2) 0 0; font-size: var(--text-h4); color: var(--text-strong); }
-.prose h2, .prose h3, .prose h4 { overflow-wrap: anywhere; text-wrap: balance; }
+.prose h2 { overflow-wrap: anywhere; text-wrap: balance; }
+.prose h3, .prose h4 { overflow-wrap: anywhere; text-wrap: pretty; } /* balance halved a two-line subheading to a narrow block (L-120) */
 .prose p { overflow-wrap: anywhere; text-wrap: pretty; }
 .prose img { max-inline-size: 100%; block-size: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); }
 .prose hr { inline-size: 100%; margin: var(--space-4) 0; border: 0; border-block-start: 1px solid var(--border-subtle); }
@@ -50,7 +51,9 @@ a.ui-chip[aria-current="page"] { background: var(--action-ink); box-shadow: inse
   @keyframes code-edge { from { opacity: 1; } 85%, to { opacity: 0; } }
 }
 .post-table { max-inline-size: 100%; overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-default); background: var(--surface-card); }
-/* A table keeps a readable minimum width and scrolls inside its box below that, instead of squeezing its columns. */
+/* A table keeps a readable minimum width and scrolls inside its box below that, instead of squeezing its columns. It has no
+   shadow at the edge that has more: drawn as the box's background (review of 6 December 2026) it sat under the cells that
+   pass that edge and left a link 2.88:1 at its worst point (2.2; the full gate of 9 December 2026, L-120). */
 .post-table table { inline-size: 100%; min-inline-size: 36rem; border-collapse: collapse; font-size: var(--text-body-sm); }
 .post-table th, .post-table td { padding: var(--space-3) var(--space-4); text-align: start; vertical-align: top; border-block-end: 1px solid var(--border-subtle); color: var(--text-body); }
 .post-table th { font-weight: var(--weight-bold); color: var(--text-strong); background: var(--surface-sunken); }

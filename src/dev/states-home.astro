@@ -1,9 +1,27 @@
 ---
 /* /_states-home: the landing pages' pieces and Home's Work bento, Process timeline and In public, in their states, in both
    themes. Split from /_states on 25 November 2026: with the Process drawings (L-88) /_states took more than the quality
-   run's 25 minutes a view on ten of its twenty views. The same component as /_states (states.astro), rendered with
-   part="home". Served in dev and in quality builds only (see astro.config.mjs). */
-import States from './states.astro';
+   run's 25 minutes a view on ten of its twenty views. Since 8 December 2026 (L-120) it has a frame of its own, the same
+   markup as the frame of states.astro: rendered through that component it also carried the stylesheets of every site and
+   admin fixture it never shows (the admin's alone 10 KB gzipped), and stood at 50.5 KB against the 50 KB budget (2.9).
+   No picture here opens the image preview, so the page leaves that dialog out (`preview={false}`): its buttons are drawn by
+   the icon button's stylesheet, which the site's header brings on a real page and this frame, with no header, does not have.
+   Served in dev and in quality builds only (see astro.config.mjs). */
+import BaseLayout from '../layouts/base-layout.astro';
 import HomePart from './states-home-part.astro';
+const note = 'margin: 0; font-size: var(--text-body-sm); color: var(--text-muted);';
 ---
-<States part="home">{(theme: 'light' | 'dark') => <HomePart theme={theme} />}</States>
+<BaseLayout title="Home and landing states · Aleem | AIUX" description="Development page listing components in their states, in both themes, with stress content. Excluded from production and the sitemap." noindex preview={false}>
+  <main id="main" style="display: grid;">
+    <div class="cory-container" style="padding-block: var(--space-12) var(--space-6); display: grid; gap: var(--space-3);">
+      <p class="cory-overline" style="margin: 0;">Development</p>
+      <h1 style="margin: 0; font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter);">Home and landing states</h1>
+      <p style={note}>Every block below is shown twice: light theme, then dark. Hover, press and keyboard focus are live states: move the pointer over a control or press Tab.</p>
+    </div>
+    {(['light', 'dark'] as const).map(theme => (
+      <section data-theme={theme} aria-label={`${theme} theme`} style="background: var(--surface-page); color: var(--text-body); border-block-start: 1px solid var(--border-subtle);">
+        <HomePart theme={theme} />
+      </section>
+    ))}
+  </main>
+</BaseLayout>

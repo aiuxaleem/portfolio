@@ -52,7 +52,7 @@ Much of the approach comes from Hardik Pandya's guide, How to Make Your Design S
 
 Design knowledge goes in a specs folder in the repository, where the agent reads it before it touches UI:
 
-```text
+```
 your-project/
   specs/
     foundations/   color.md, typography.md, spacing.md,
@@ -107,13 +107,10 @@ Before creating or modifying UI components:
 
 1. Read the relevant files in /specs.
 2. Reuse existing components and design tokens.
-3. Do not introduce hardcoded visual values
-   when an approved token exists.
-4. Follow documented accessibility and
-   responsive behavior guidelines.
+3. Do not introduce hardcoded visual values when an approved token exists.
+4. Follow documented accessibility and responsive behavior guidelines.
 5. Run the token audit after making changes.
-6. Report any missing specifications or
-   required exceptions before proceeding.
+6. Report any missing specifications or required exceptions before proceeding.
 ```
 
 The last line does the most work. An agent that reports a missing spec hands you a design decision to make. An agent that fills the gap on its own hands you drift.

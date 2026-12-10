@@ -62,21 +62,14 @@ I used Claude Design for the early thinking: who the site is for, how it is orga
 
 My first prompt invented its own colours and fonts. A portfolio built on generic tokens says "I can make a nice page". One built on my own system says "I build systems that hold up in real products". So I set up the Aleem Design System in Claude Design and changed the prompt from defining tokens to obeying them:
 
-```
-Use only Aleem Design System tokens and components. Never introduce a
-new hex value, font, spacing value or radius. Compose new patterns
-(bento tiles, intent switch, video facade) from existing primitives.
+```text
+Use only Aleem Design System tokens and components. Never introduce a new hex value, font, spacing value or radius. Compose new patterns (bento tiles, intent switch, video facade) from existing primitives.
 ```
 
 That still wasn't enough. "Use the design system" told the model what to do but never made it show that it had done it, so wherever it was unsure, it filled the gap with defaults. The fix was a step before any design work:
 
-```
-Before we build anything, read the Aleem Design System in full and
-write a System Brief. Do not design or code any pages in this step.
-List, using the exact token names: colour tokens for light and dark by
-role, the type scale, spacing, radii, motion, grid and breakpoints,
-every component with its states, and every gap a portfolio will need.
-Stop after the brief so I can review it.
+```text
+Before we build anything, read the Aleem Design System in full and write a System Brief. Do not design or code any pages in this step. List, using the exact token names: colour tokens for light and dark by role, the type scale, spacing, radii, motion, grid and breakpoints, every component with its states, and every gap a portfolio will need. Stop after the brief so I can review it.
 ```
 
 It is much harder for a model to drift from rules it has already written back in its own words, and I could correct any misreading before a single page existed.
@@ -95,12 +88,8 @@ Every fix prompt had four parts. The problem, located precisely: page, component
 
 Here is the shape of one:
 
-```
-On mobile at 375px, the four proof tiles stack into one long column and
-the numbers lose their impact. Apply Miller's Law and the Law of Common
-Region: group them as a 2x2 grid from 360px up, one number and one
-label per tile, using only Aleem Design System tokens. Check at 320,
-375 and 414px in light and dark mode and confirm nothing overflows.
+```text
+On mobile at 375px, the four proof tiles stack into one long column and the numbers lose their impact. Apply Miller's Law and the Law of Common Region: group them as a 2x2 grid from 360px up, one number and one label per tile, using only Aleem Design System tokens. Check at 320, 375 and 414px in light and dark mode and confirm nothing overflows.
 ```
 
 Naming the law is what makes the prompt precise. "Make it better" leaves the model to guess. "Apply Fitts's Law" gives it a target it can test: tap targets of at least 44 by 44 pixels, with space between them.

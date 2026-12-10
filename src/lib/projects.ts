@@ -20,6 +20,8 @@ export const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', 
 /** "Jan 2025 to present", "Jan 2025 to Mar 2026", or nothing when no start date is known. */
 export function timeline(p: Project['data']): string | undefined {
   if (!p.started) return undefined;
+  /* One month when the work started and ended in it: "Oct 2026 to Oct 2026" read as an error (L-120). */
+  if (p.ended && month(p.ended) === month(p.started)) return month(p.started);
   return `${month(p.started)} to ${p.ended ? month(p.ended) : 'present'}`;
 }
 

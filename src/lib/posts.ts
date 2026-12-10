@@ -60,8 +60,10 @@ export function readingTime(p: Post): string | undefined {
 }
 
 /** Up to three other posts that share the most tags with this one. */
-export function related(post: Post, all: Post[]): Post[] {
-  const others = all.filter(p => p.id !== post.id);
+/* The posts the page's Newer and Older links already offer are left out, so one screen never offers a post twice (review of
+   6 December 2026, L-120, round 3). */
+export function related(post: Post, all: Post[], skip: (Post | undefined)[] = []): Post[] {
+  const others = all.filter(p => p.id !== post.id && !skip.some(s => s?.id === p.id));
   const byTags = others
     .map(p => ({ p, shared: p.data.tags.filter(t => post.data.tags.includes(t)).length }))
     .filter(x => x.shared > 0).sort((a, b) => b.shared - a.shared || when(b.p) - when(a.p) || a.p.id.localeCompare(b.p.id)).map(x => x.p);

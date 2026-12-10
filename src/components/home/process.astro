@@ -196,11 +196,11 @@ const routeIcons = [
     .pr-step:not(:last-child)::before, .pr-step:not(:last-child)::after { inset-block-start: calc(var(--pr-node) / 2 - 1px); inset-inline-start: var(--pr-node); inline-size: calc(100% - var(--pr-node) + var(--space-4)); block-size: 2px; }
     .pr-pulse { inset-block-start: calc(var(--pr-node) / 2 - 1px); inset-inline-start: var(--pr-node); inline-size: calc(100% - var(--pr-node) + var(--space-4)); block-size: 2px; }
     .pr-steps > .pr-step::after { animation: none; transform: none; }
-    /* The row gives every card the tallest card's height: the spare height goes after the words, so the terms and the
-       design-system line make one band along the foot of every card. (Written as child selectors, since the base .pr-card
-       and .pr-system rules come later and would otherwise win.) */
+    /* The row gives every card the tallest card's height. (Written as child selectors, since the base .pr-card and
+       .pr-system rules come later and would otherwise win.) */
     .pr-step > .pr-card { display: flex; flex-direction: column; }
-    .pr-card > .pr-intro { margin-block-end: auto; }
+    /* One card shows at a time here, so there is no band along the row to keep: everything follows the words and the spare
+       height stays at the foot (review of 6 December 2026 and round 5, L-120: a hole in the middle of a card). */
   }
   .pr-node { position: relative; z-index: 1; display: grid; place-items: center; inline-size: var(--pr-node); block-size: var(--pr-node); border-radius: 50%; background: var(--surface-card); border: 1px solid var(--border-interactive); box-shadow: var(--shadow-sm); font-family: var(--font-mono); font-size: var(--text-mono-sm); font-weight: var(--weight-semibold); color: var(--text-link); }
   @container (min-width: 600px) { .pr-node { font-size: var(--text-mono); } }

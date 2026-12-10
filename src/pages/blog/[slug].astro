@@ -17,7 +17,7 @@ import { chrome } from '../../i18n/chrome';
 
 export async function getStaticPaths() {
   const all = await listedPosts();
-  return all.map((post, i) => ({ post, prev: all[i - 1], next: all[i + 1], more: related(post, all) }))
+  return all.map((post, i) => ({ post, prev: all[i - 1], next: all[i + 1], more: related(post, all, [all[i - 1], all[i + 1]]) }))
     .filter(x => !x.post.data.legacyPage).map(props => ({ params: { slug: props.post.id }, props }));
 }
 const { post, prev, next, more } = Astro.props;
@@ -62,7 +62,7 @@ const topics = await topicsOf(post);
     {(prev || next) && (
       <nav class="cory-container project-pager" aria-label="More posts" style="margin-block-start: var(--space-10);">
         {prev ? <a data-link href={postUrl(prev)} rel="prev"><span>Newer</span><strong>{prev.data.title}</strong></a> : <span></span>}
-        {next ? <a data-link href={postUrl(next)} rel="next" style="text-align: end;"><span>Older</span><strong>{next.data.title}</strong></a> : <span></span>}
+        {next ? <a data-link href={postUrl(next)} rel="next"><span>Older</span><strong>{next.data.title}</strong></a> : <span></span>}
       </nav>
     )}
   </article>
@@ -75,7 +75,7 @@ const topics = await topicsOf(post);
         <p style="margin: 0; color: var(--on-ink-body);">Tell me what you're building. I reply within 48 hours.</p>
       </div>
       <div style="display: grid; gap: var(--space-2); justify-items: start;">
-        <Button variant="on-ink-solid" size="lg" href={`mailto:${site.email}`}>Email me</Button>
+        <span style="display: flex; flex-wrap: wrap; gap: var(--space-3);"><Button variant="on-ink-solid" size="lg" href={site.calendarUrl} target="_blank" rel="noopener">{c.call}<span class="cory-visually-hidden"> (opens in a new tab)</span></Button><Button variant="on-ink" size="lg" href={`mailto:${site.email}`}>Email me</Button></span>
         <span style="color: var(--on-ink-body); font-size: var(--text-body-sm);"><EmailCopy copyLabel={c.copyEmail} copiedLabel={c.copied} fallbackLabel={c.pressCopy} /></span>
       </div>
     </div>

@@ -15,7 +15,8 @@
 .case-toc-toggle svg { transition: transform var(--duration-base) var(--ease-out); }
 .case-toc[data-open] .case-toc-toggle svg { transform: rotate(180deg); }
 .case-toc ol { display: grid; gap: var(--space-1); }
-.case-toc a { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--tap-target); padding-inline: var(--space-3); border-radius: var(--radius-md); border-inline-start: 3px solid transparent; color: var(--text-muted); font-size: var(--text-body-sm); font-weight: var(--weight-medium); text-decoration: none; }
+/* An entry of two lines keeps the same space above and below its words as an entry of one (L-120, round 3). */
+.case-toc a { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--tap-target); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); border-inline-start: 3px solid transparent; color: var(--text-muted); font-size: var(--text-body-sm); font-weight: var(--weight-medium); text-decoration: none; }
 .case-toc a bdi { flex-shrink: 0; font-family: var(--font-mono); font-size: var(--text-mono-sm); color: var(--text-subtle); }
 /* Current section: weight, a brand bar and a fill, never colour alone. */
 .case-toc a[aria-current="location"] { color: var(--text-strong); font-weight: var(--weight-bold); background: var(--surface-sunken); border-inline-start-color: var(--border-focus); }
@@ -28,6 +29,12 @@
 @media (min-width: 1024px) {
   .case-layout { grid-template-columns: minmax(0, 240px) minmax(0, 760px); justify-content: space-between; gap: var(--space-12); align-items: start; }
   .case-toc { position: sticky; inset-block-start: calc(var(--header-height) + var(--space-6)); padding: var(--space-4); }
+  /* A long contents list scrolls inside the room under the header, so its last entries are never off the screen (review of
+     6 December 2026, L-120: sixteen entries ran past a 900 px screen). */
+  .case-toc { max-block-size: calc(100vh - var(--header-height) - 2 * var(--space-6)); max-block-size: calc(100dvh - var(--header-height) - 2 * var(--space-6)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  /* No shadow at the edge that has more: drawn as the panel's background it sits under the entries that pass that edge, and
+     the same shadow on the tables left a link 2.88:1 at its worst point (2.2; the full gate of 9 December 2026, L-120). The
+     thin scroll bar is the cue. */
   .case-toc .case-toc-toggle, .case-toc[data-enhanced] .case-toc-toggle { display: none; }
   .case-toc .case-toc-title { display: block; padding: 0 var(--space-3) var(--space-3); }
   .case-toc[data-enhanced]:not([data-open]) ol { display: grid; }
@@ -36,23 +43,54 @@
 .case-section { display: grid; gap: var(--space-4); scroll-margin-block-start: calc(var(--header-height) + var(--space-6)); }
 .case-section > p, .case-section > :is(ul, ol):not(.case-steps, .case-decisions, .case-metrics, .case-numbered) > li { margin: 0; font-size: var(--text-body-md); line-height: var(--leading-relaxed); color: var(--text-body); max-inline-size: var(--measure-body); }
 .case-section > .cory-overline { margin: 0; }
+/* The study's own body sections take the numbered overline, the heading size and the spacing of the sections above them, so
+   the page has one heading system and matches its contents (review of 6 December 2026, L-120, round 2: sections 10 to 16 of
+   the long studies read as a second, smaller system). The number is the contents' number; like every overline it is
+   decoration beside the heading, so assistive technology is not given it. */
+.case-body > #notes > h2 { counter-increment: case-h2; font-size: var(--text-fluid-h2); }
+.case-body > #notes > h2:not(:first-child) { margin-block-start: var(--space-12); }
+.case-body > #notes > h2::before { content: counter(case-h2, decimal-leading-zero) " · In depth"; content: counter(case-h2, decimal-leading-zero) " · In depth" / ""; display: block; margin-block-end: var(--space-4); font-family: var(--font-sans); font-size: var(--text-body-md); font-weight: var(--weight-bold); line-height: var(--leading-relaxed); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-body); } /* drawn as the template sections' overlines render (their p takes the section's body size and colour), so the page has one overline (round 5, L-120) */
 .case-section h3 { margin: var(--space-4) 0 0; font-size: var(--text-h4); font-weight: var(--weight-bold); line-height: var(--leading-heading); color: var(--text-strong); }
 .case-section > ul:not(.case-steps, .case-decisions, .case-metrics) { display: grid; gap: var(--space-2); padding-inline-start: var(--space-5); list-style: disc; }
 .case-tldr { padding: var(--space-6); border-radius: var(--radius-xl); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); }
+/* An in-short line with lines of its own under it (a pasted list): a nested list, ring markers, one step in. */
+.case-tldr li > ul { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); list-style: circle; }
+.case-tldr li > ul > li { margin: 0; color: var(--text-body); }
 .case-numbered, .case-steps, .case-decisions { display: grid; gap: var(--space-3); }
+.case-numbered { max-inline-size: var(--measure-body); } /* the measure of the paragraphs above it (L-120) */
 .case-numbered li { display: flex; gap: var(--space-3); align-items: baseline; }
 .case-numbered bdi { flex: none; white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-mono); color: var(--text-subtle); }
-/* The step number sits above its text on a narrow phone and beside it from 520 px: beside it at 320 px the text had a 178 px
-   column, 19 to 21 characters a line (CLAUDE.md 2.8; mobile review, 16 November 2026, L-74). */
+/* On a narrow phone the step number sits on the title's line and the text runs the card's full width under both: beside a
+   column of text at 320 px the text had a 178 px column, 19 to 21 characters a line (CLAUDE.md 2.8; mobile review,
+   16 November 2026, L-74), and alone on its own row it made every card a row taller (review of 6 December 2026, L-120).
+   From 520 px the number sits beside the whole text. */
 .case-steps li, .case-decisions li { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); max-inline-size: none; }
-@media (min-width: 520px) { .case-steps li { flex-direction: row; gap: var(--space-4); } }
+.case-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-3); }
+.case-steps li > div { display: contents; }
+.case-steps li p { grid-column: 1 / -1; }
+@media (min-width: 520px) { .case-steps li { display: flex; flex-direction: row; align-items: flex-start; gap: var(--space-4); } .case-steps li > div { display: block; } }
 .case-decisions li { display: grid; gap: var(--space-2); }
 .case-steps h3, .case-decisions h3 { margin: 0; }
 .case-steps p, .case-decisions p { margin: var(--space-2) 0 0; line-height: var(--leading-relaxed); color: var(--text-body); }
 .case-step-num { flex-shrink: 0; display: inline-grid; place-items: center; inline-size: var(--tap-target); block-size: var(--tap-target); border-radius: var(--radius-md); background: var(--gradient-ink); color: var(--on-ink-strong); font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-semibold); }
+/* On the dark page the ink chip is navy on a navy card: its edge drawn as every ink mark's is there (profile.css), so it reads as the solid chip it is in light (L-120). */
+[data-theme="dark"] .case-step-num { box-shadow: inset 0 0 0 1px var(--on-ink-border-strong); }
 .case-figure { margin: 0; display: grid; gap: var(--space-3); }
-.case-figure figcaption { font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-muted); }
-.case-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: var(--grid-gap); }
+/* A tall picture is held to 64% of the screen's height and starts at the text's edge (round 4: a centred portrait left a screen of empty sides); its caption takes the picture's width, so it starts at the
+   picture's edge (review of 6 December 2026, L-120: "Reel still" sat far left of its picture). */
+.case-figure figcaption { inline-size: 100%; max-inline-size: var(--fig-max, none); font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-muted); }
+/* Metric cards in balanced rows (review of 6 December 2026, L-120): one column on a phone (three in two columns left one
+   alone), two by two for four (four across wrapped each label to seven lines), an odd last card the width of the row, and three
+   across only where a column is wide enough for them. A short figure ("76 to 0") stays on one line. */
+.case-metrics { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); }
+@media (min-width: 520px) {
+  .case-metrics:not([data-n="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-metrics:is([data-n="3"], [data-n="5"]) > :last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1280px) {
+  .case-metrics[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-metrics[data-n="3"] > :last-child { grid-column: auto; }
+}
 .case-metrics li { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-6); border-radius: var(--radius-xl); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); max-inline-size: none; }
 /* In a card narrower than 200 px (four in a row beside the contents panel) the figure steps down to the display size, so a
    number keeps its unit on one line (CLAUDE.md 2.3, L-57; eighth review, 27 November 2026: "70" and "%" split). */
@@ -61,3 +99,5 @@
 .case-metrics span { font-size: var(--text-body-sm); font-weight: var(--weight-semibold); line-height: var(--leading-normal); color: var(--text-body); }
 .case-metrics small { font-family: var(--font-mono); font-size: var(--text-mono-sm); color: var(--text-subtle); }
 .case-quote { margin: 0; padding: var(--space-8); border-radius: var(--radius-xl); background: var(--gradient-ink); color: var(--on-ink-strong); font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-snug); letter-spacing: var(--tracking-tight); box-shadow: var(--shadow-md); text-wrap: balance; }
+/* A prompt or other plain-text block keeps the reading column: at the full width its mono lines ran to about 110 characters (round 4, L-120). Code that scrolls keeps the wide box. */
+.case-body .post-code-box:has(code.language-text) { max-inline-size: var(--measure-body); }

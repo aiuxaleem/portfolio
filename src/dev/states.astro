@@ -176,13 +176,10 @@ const inkVariants = ['on-ink-solid', 'on-ink'] as const;
 const h2 = 'margin: 0; font-size: var(--text-h3); font-weight: var(--weight-bold); color: var(--text-strong);';
 /** Which part of the fixtures this page shows: the site's components, the admin's pieces (/_states-admin), or the admin
     dashboard's states (/_states-dashboard): eight dashboards on one page took about 15 minutes a view in the quality run and
-    crashed the browser at 844x390 (13 November 2026, L-66); or the landing pages' pieces and Home's Work bento, Process and
-    In public (/_states-home): with them, /_states ran past the 25 minutes a view (25 November 2026, L-88). */
-const part = ((Astro.props as { part?: 'site' | 'admin' | 'dashboard' | 'home' }).part ?? 'site');
+    crashed the browser at 844x390 (13 November 2026, L-66). The landing pages' pieces and Home's Work bento, Process and
+    In public are a page with its own frame (/_states-home, states-home.astro; L-88, L-120). */
+const part = ((Astro.props as { part?: 'site' | 'admin' | 'dashboard' }).part ?? 'site');
 const note = 'margin: 0; font-size: var(--text-body-sm); color: var(--text-muted);';
-/* The home part's blocks come from /_states-home as a function slot (states-home-part.astro), drawn once per theme: imported
-   here, their components' CSS was bundled into /_states as well, which then stood at the 50 KB budget (L-106). */
-const homeParts = part === 'home' ? { light: await Astro.slots.render('default', ['light']), dark: await Astro.slots.render('default', ['dark']) } : { light: '', dark: '' };
 const row = 'display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;';
 import DashboardView from '../admin/components/dashboard.astro';
 import AdminIcon from '../admin/components/admin-icon.astro';
@@ -226,11 +223,11 @@ const prevTail = dashPrev.slice(-5);
 const dashPartial = { ...dashFull, totals: { ...dashFull.totals, target: 0 }, previous: { series: dashPrev, totals: { views: prevTail.reduce((a, d) => a + d.views, 0), visits: prevTail.reduce((a, d) => a + d.visits, 0), target: 2 } }, previousCovered: 5, countingSince: '2026-09-12', sources: [{ source: 'LinkedIn', visits: 0, hosts: [] }, { source: 'Direct or app', visits: 185, hosts: [] }], countries: [{ country: 'SA', visits: 0 }, { country: 'AE', visits: 0 }, { country: 'IN', visits: 120 }, { country: 'GB', visits: 65 }], publishes: [], patternDays: 20, lastVisit: undefined };
 const dashEmpty = { days: 7, from: dashDays[0].day, to: dashDays[6].day, countingSince: dashDays[2].day, previousCovered: 0, series: dashSeries.slice(0, 7).map(d => ({ ...d, views: 0, visits: 0 })), totals: { views: 0, visits: 0, target: 0 }, previous: null, pages: [], sections: [], sources: [], countries: [{ country: 'SA', visits: 0 }, { country: 'AE', visits: 0 }], devices: [], hours: Array(24).fill(0), weekdays: Array(7).fill(0), patternDays: 0, publishes: [] };
 ---
-<BaseLayout title={part === 'admin' ? 'Admin component states · Aleem | AIUX' : part === 'dashboard' ? 'Dashboard states · Aleem | AIUX' : part === 'home' ? 'Home and landing states · Aleem | AIUX' : 'Component states · Aleem | AIUX'} description="Development page listing components in their states, in both themes, with stress content. Excluded from production and the sitemap." noindex>
+<BaseLayout title={part === 'admin' ? 'Admin component states · Aleem | AIUX' : part === 'dashboard' ? 'Dashboard states · Aleem | AIUX' : 'Component states · Aleem | AIUX'} description="Development page listing components in their states, in both themes, with stress content. Excluded from production and the sitemap." noindex>
   <main id="main" style="display: grid;">
     <div class="cory-container" style="padding-block: var(--space-12) var(--space-6); display: grid; gap: var(--space-3);">
       <p class="cory-overline" style="margin: 0;">Development</p>
-      <h1 style="margin: 0; font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter);">{part === 'admin' ? 'Admin component states' : part === 'dashboard' ? 'Dashboard states' : part === 'home' ? 'Home and landing states' : 'Component states'}</h1>
+      <h1 style="margin: 0; font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter);">{part === 'admin' ? 'Admin component states' : part === 'dashboard' ? 'Dashboard states' : 'Component states'}</h1>
       <p style={note}>Every block below is shown twice: light theme, then dark. Hover, press and keyboard focus are live states: move the pointer over a control or press Tab.</p>
     </div>
     {(['light', 'dark'] as const).map(theme => (
@@ -548,7 +545,6 @@ const dashEmpty = { days: 7, from: dashDays[0].day, to: dashDays[6].day, countin
           </div>
         </div>)}
         {part === 'site' && <div data-states-testimonials><Testimonials placeholders id={`testimonials-${theme}`} /></div>}
-        {part === 'home' && <Fragment set:html={homeParts[theme]} />}
         {(part === 'admin' || part === 'dashboard') && (<div class="cory-container" style="padding-block: var(--space-12); display: grid; gap: var(--space-10);">
           <p class="cory-overline" style="margin: 0;">{theme} theme</p>
 

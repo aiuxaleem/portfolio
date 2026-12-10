@@ -20,7 +20,7 @@ const { note = 'The moving dots show which way the work flows.' } = Astro.props;
 <style>
   .flow-control { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); margin-block-start: var(--space-3); min-inline-size: 0; }
   :global(html[data-motion="on"]) .flow-control { display: flex; }
-  .flow-note { margin: 0; flex: 1 1 16rem; min-inline-size: 0; color: var(--text-muted); font-size: var(--text-body-sm); line-height: var(--leading-normal); overflow-wrap: anywhere; }
+  .flow-note { margin: 0; flex: 1 1 16rem; min-inline-size: 0; color: var(--text-muted); font-size: var(--text-body-sm); line-height: var(--leading-normal); overflow-wrap: anywhere; text-wrap: pretty; }
   .flow-icon-play { display: none; }
   :global(html[data-flow-paused]) .flow-icon-play { display: inline; }
   :global(html[data-flow-paused]) .flow-icon-pause { display: none; }

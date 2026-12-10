@@ -38,6 +38,17 @@ const project = projectEntry && !projectEntry.data.draft && !projectEntry.data.f
 const toc = sections(d, hasBody).flatMap(s => (s.id === 'notes' && bodyHeads.length > 1 ? bodyHeads : [s]));
 const shown = new Set([...sections(d, hasBody).map(s => s.id)]);
 const num = (id: string) => String(toc.findIndex(s => s.id === id) + 1).padStart(2, '0');
+/* The body's own sections count on from the sections above them, as the contents number them (case-study.css). */
+const bodyFrom = toc.findIndex(s => s.id === (bodyHeads.length > 1 ? bodyHeads[0].id : 'notes'));
+/* A decision of more than one sentence is titled by its first and the rest is its first paragraph, the same words (review of
+   6 December 2026, L-120: a title of two bold sentences). */
+const firstSentence = (t: string) => { const m = /^(.+?[.!?])\s+(?=[A-Z0-9“"])(.+)$/s.exec(t); return m ? [m[1], m[2]] as const : [t, ''] as const; };
+/* In-short lines written as "- item" belong to the line before them: they are shown as its own list, not as a bullet followed by
+   a hyphen (review of 6 December 2026, L-120, round 3). The words are the entry's. */
+const tldr = d.tldr.reduce<{ t: string; sub: string[] }[]>((all, t) => { const m = /^-\s+(.+)$/s.exec(t); if (m && all.length) all[all.length - 1].sub.push(m[1]); else all.push({ t, sub: [] }); return all; }, []);
+/* A step whose title carries its own number ("0. Kickoff", phases counted from 0) shows that number in its badge, not a second
+   count beside it (review of 6 December 2026, L-120: a badge 01 beside "0. Kickoff"). */
+const stepNumber = (t: string) => { const m = /^(\d+)\.\s+(.+)$/.exec(t); return m ? { n: Number(m[1]), title: m[2] } : undefined; };
 const meta = [['Role', d.role], ['Company', d.confidential ? 'Confidential' : d.company], ['Timeline', d.timeline], ['Team', d.team], ['Tools', d.stack.join('\u00A0· ') || undefined], ['Platform', d.platform]].filter(([, v]) => v) as [string, string][];
 const verified = d.outcomes.metrics.filter(m => m.verified);
 /* A date stays on one line (CLAUDE.md 2.3, L-57): "5 October 2026" in a result's source note broke after the 5 on a 320 px phone
@@ -65,7 +76,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
           ? <FittedImage image={d.cover} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, 100vw" frame={coverFrame(d.cover.src)} loading="eager" fetchpriority="high" preview caption={d.title} />
           : <div data-cover-fallback="label" aria-hidden="true"><span>{['Case study', d.category].filter(Boolean).join(' · ')}</span></div>}
       </div>
-      {meta.length > 0 && <dl class="project-meta">{meta.map(([k, v]) => <div data-wide={String(v).length > 40 ? '' : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+      {meta.length > 0 && <dl class="project-meta" data-n={meta.length}>{meta.map(([k, v]) => <div data-wide={String(v).length > 120 ? '' : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
       {project && <p style="margin: 0;"><a data-link class="post-back" href={`/work/${project.id}`}><span>See the project: {project.data.title}</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></p>}
     </header>
 
@@ -82,7 +93,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
             <section id="summary" class="case-section case-tldr" aria-labelledby="summary-title">
               <p class="cory-overline">{num('summary')} · 30-&#8288;second read</p>
               <h2 id="summary-title" class="project-h2">In short</h2>
-              <ul>{d.tldr.map(t => <li>{t}</li>)}</ul>
+              <ul>{tldr.map(x => <li>{x.t}{x.sub.length > 0 && <ul>{x.sub.map(s => <li>{s}</li>)}</ul>}</li>)}</ul>
             </section>
           )}
           {shown.has('part') && (
@@ -117,9 +128,9 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
               <h2 id="process-title" class="project-h2">Process</h2>
               {paras(d.process.summary).map(p => <p>{p}</p>)}
               {d.process.diagram && <Diagram name={d.process.diagram} />}
-              {d.process.steps.length > 0 && <ol class="case-steps">{d.process.steps.map((s, i) => <li><span class="case-step-num" aria-hidden="true"><bdi>{String(i + 1).padStart(2, '0')}</bdi></span><div><h3>{s.title}</h3><p>{s.body}</p></div></li>)}</ol>}
+              {d.process.steps.length > 0 && <ol class="case-steps">{d.process.steps.map((s, i) => { const own = stepNumber(s.title); return <li><span class="case-step-num" aria-hidden="true"><bdi>{String(own ? own.n : i + 1).padStart(2, '0')}</bdi></span><div><h3>{own ? own.title : s.title}</h3><p>{s.body}</p></div></li>; })}</ol>}
               {d.process.beforeAfter && <BeforeAfter before={d.process.beforeAfter.before} after={d.process.beforeAfter.after} caption={d.process.beforeAfter.caption} />}
-              {d.process.images.map(g => <figure class="case-figure"><div class="project-cover" style={`aspect-ratio: ${g.src.width} / ${g.src.height}; inline-size: 100%; max-inline-size: min(100%, calc(80svh * ${g.src.width} / ${g.src.height})); margin-inline: auto;`}><PreviewLink src={g.src} alt={g.alt} caption={g.caption}><Image src={g.src} alt={g.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 760px, 100vw" loading="lazy" decoding="async" /></PreviewLink></div>{g.caption && <figcaption>{g.caption}</figcaption>}</figure>)}
+              {d.process.images.map(g => <figure class="case-figure" style={`--fig-max: min(100%, calc(64svh * ${g.src.width} / ${g.src.height}))`}><div class="project-cover" style={`aspect-ratio: ${g.src.width} / ${g.src.height}; inline-size: 100%; max-inline-size: var(--fig-max);`}><PreviewLink src={g.src} alt={g.alt} caption={g.caption}><Image src={g.src} alt={g.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 760px, 100vw" loading="lazy" decoding="async" /></PreviewLink></div>{g.caption && <figcaption>{g.caption}</figcaption>}</figure>)}
             </section>
           )}
           {shown.has('ai') && (
@@ -139,7 +150,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
             <section id="decisions" class="case-section" aria-labelledby="decisions-title">
               <p class="cory-overline">{num('decisions')} · Decisions</p>
               <h2 id="decisions-title" class="project-h2">Key decisions and trade-offs</h2>
-              <ul class="case-decisions">{d.decisions.map(x => <li><h3>{x.decision}</h3>{x.tradeoff && <p><strong>Trade-off:</strong> {x.tradeoff}</p>}</li>)}</ul>
+              <ul class="case-decisions">{d.decisions.map(x => { const [title, rest] = firstSentence(x.decision); return <li><h3>{title}</h3>{rest && <p>{rest}</p>}{x.tradeoff && <p><strong>Trade-off:</strong> {x.tradeoff}</p>}</li>; })}</ul>
             </section>
           )}
           {shown.has('outcomes') && (
@@ -147,7 +158,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
               <p class="cory-overline">{num('outcomes')} · Outcomes</p>
               <h2 id="outcomes-title" class="project-h2">{measured ? 'Outcomes and impact' : 'What was delivered'}</h2>
               {!measured && paras(d.outcomes.summary).map(p => <p>{p}</p>)}
-              {verified.length > 0 && <ul class="case-metrics">{verified.map(m => <li><bdi class="cory-metric">{m.value}</bdi><span>{m.label}</span>{m.source && <small>{keepDates(m.source)}</small>}</li>)}</ul>}
+              {verified.length > 0 && <ul class="case-metrics" data-n={verified.length}>{verified.map(m => <li><bdi class="cory-metric">{m.value.length <= 10 ? m.value.replace(/ /g, '\u00A0') : m.value}</bdi><span>{m.label}</span>{m.source && <small>{keepDates(m.source)}</small>}</li>)}</ul>}
               {measured && paras(d.outcomes.summary).map(p => <p>{p}</p>)}
               {d.quote && <blockquote class="case-quote">{d.quote}</blockquote>}
             </section>
@@ -160,7 +171,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
               {d.reflection.learnings.length > 0 && <ul>{d.reflection.learnings.map(x => <li>{x}</li>)}</ul>}
             </section>
           )}
-          {shown.has('notes') && <section id="notes" class="case-section prose" aria-label="Notes"><Content components={mdxComponents} /></section>}
+          {shown.has('notes') && <section id="notes" class="case-section prose" aria-label="Notes" style={`counter-reset: case-h2 ${Math.max(0, bodyFrom)}`}><Content components={mdxComponents} /></section>}
         </div>
       </div>
     )}
@@ -168,7 +179,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
     {(prev || next) && (
       <nav class="cory-container project-pager" aria-label="More case studies" style="margin-block-start: var(--space-10);">
         {prev ? <a data-link href={`/case-studies/${prev.id}`} rel="prev"><span>Previous</span><strong>{prev.data.title}</strong></a> : <span></span>}
-        {next ? <a data-link href={`/case-studies/${next.id}`} rel="next" style="text-align: end;"><span>Next</span><strong>{next.data.title}</strong></a> : <span></span>}
+        {next ? <a data-link href={`/case-studies/${next.id}`} rel="next"><span>Next</span><strong>{next.data.title}</strong></a> : <span></span>}
       </nav>
     )}
   </article>

@@ -17,10 +17,14 @@ const { name, caption } = Astro.props;
 const d = DIAGRAMS[name];
 const tall = portrait(d.tall);
 const routes = (flow: readonly string[]) => flow.map(p => `<path class="flow-route" data-flow="" d="${p}"/>`).join('');
+/* Every wide drawing at the same scale (review of 6 December 2026, L-120): one unit of its view box is one CSS pixel, so a
+   card, a word and an arrow are the same size in every diagram; only a drawing wider than its column is scaled down (round 2:
+   no other cap, so a 664-unit drawing is drawn at 664 px where its column allows). */
+const wideW = Number(d.viewBox.split(' ')[2]);
 ---
 <figure class="post-figure" data-live-flow="">
   <div class="art-canvas post-diagram" data-cq="" role="img" aria-label={d.label}>
-    <svg class="diagram-wide" viewBox={d.viewBox} aria-hidden="true" focusable="false" set:html={routes(d.flow) + d.svg} />
+    <svg class="diagram-wide" viewBox={d.viewBox} style={`--wide-w: ${wideW / 16}rem`} aria-hidden="true" focusable="false" set:html={routes(d.flow) + d.svg} />
     <svg class="diagram-tall" viewBox={tall.viewBox} aria-hidden="true" focusable="false" set:html={routes(tall.flow) + tall.svg} />
   </div>
   {caption && <figcaption>{caption}</figcaption>}
@@ -28,10 +32,14 @@ const routes = (flow: readonly string[]) => flow.map(p => `<path class="flow-rou
 </figure>
 
 <style>
-  .post-diagram { padding: var(--space-4); }
+  /* On the narrowest phones the canvas gives its side padding to the drawing (the portrait has its own margins inside), so the
+     portrait is scaled down as little as possible: 16 px of padding from a 320 px figure, 4 px at 288 px (round 2). */
+  .post-diagram { padding: var(--space-4) clamp(var(--space-1), (100% - 18rem) / 2, var(--space-4)); }
   .post-diagram > svg { max-inline-size: 36rem; margin-inline: auto; }
-  .post-diagram > .diagram-wide { display: none; }
+  .post-diagram > .diagram-wide { display: none; max-inline-size: var(--wide-w, 36rem); }
   .post-diagram > .diagram-tall { max-inline-size: 26rem; }
+  /* A caption keeps the measure of body text (2.8), its lines balanced. */
+  figcaption { max-inline-size: 65ch; text-wrap: pretty; }
   @container (min-width: 520px) {
     .post-diagram > .diagram-wide { display: block; }
     .post-diagram > .diagram-tall { display: none; }

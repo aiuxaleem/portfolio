@@ -58,6 +58,10 @@
 .art-canvas .pa-label { fill: var(--text-strong); font-family: var(--font-display); font-size: var(--text-body); font-weight: var(--weight-bold); user-select: none; }
 .art-canvas .pa-label.pa-num { fill: var(--text-on-brand); }
 .art-canvas .pa-loop { stroke-dasharray: 6 6; }
+/* In a process diagram the arrows and a planned step's dashes carry meaning (which way the work runs, what is not done yet), so
+   they meet 3:1 against the canvas (2.2, review of 6 December 2026, L-120): border-strong measured 2.0:1 on the dark canvas and
+   1.69:1 on the light one; text-subtle measures at least 4.5:1 on both. The illustrations elsewhere are decorative and keep theirs. */
+.post-diagram :is(.pa-stroke, .pa-dashed) { stroke: var(--text-subtle); }
 .art-canvas .pa-mono { fill: var(--text-subtle); font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-semibold); }
 
 /* A section head that holds a strip (components/art/section-art.astro): from 1024 px the heading and lead keep the left

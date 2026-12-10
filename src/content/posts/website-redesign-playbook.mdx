@@ -82,14 +82,7 @@ Shorten a page by editing, not by hiding the work it exists to show. Reviewers f
 Make a folder for the new site, open Claude Code in it, fill in the braces and send this:
 
 ```text
-I am redesigning {site name} ({address}). The owner is {who}, and the site's goal is {one sentence}.
-Its visitors are {audiences}; the one who decides is {audience}. Tone: {e.g. credible, specific, calm}.
-Before anything else, ask me which design system to use: the link to a design-system artifact
-(Path A), or "extract the site's own" (Path B). Wait for my answer.
-Then write CLAUDE.md for this project: the design lock (existing tokens and components only),
-WCAG 2.2 AA in both themes at every width from 320 px, never invent a fact (mark an unknown one for me to fill in),
-no "done" without a measured value or a passing check, and a finish routine for every phase:
-build, checks, commit, report, stop. Show it to me. Do not change any other file yet.
+I am redesigning {site name} ({address}). The owner is {who}, and the site's goal is {one sentence}. Its visitors are {audiences}; the one who decides is {audience}. Tone: {e.g. credible, specific, calm}. Before anything else, ask me which design system to use: the link to a design-system artifact (Path A), or "extract the site's own" (Path B). Wait for my answer. Then write CLAUDE.md for this project: the design lock (existing tokens and components only), WCAG 2.2 AA in both themes at every width from 320 px, never invent a fact (mark an unknown one for me to fill in), no "done" without a measured value or a passing check, and a finish routine for every phase: build, checks, commit, report, stop. Show it to me. Do not change any other file yet.
 ```
 
 Then correct every fact in the rules file it writes before you let it touch a page. From there, the next prompt is a read-only audit that changes nothing and numbers every finding for your approval. Every phase's prompt, the rules-file template and the definition of done are in the full [Website Redesign Playbook](https://claude.ai/artifact/1rK4bhVMKut6rQzBW8XBvL) on claude.ai. The whole process, with the ten rules, the phases and the decisions behind them, is in the case study [A website redesign playbook I now run on every project](/case-studies/website-redesign-playbook). How the gate works in detail is in [The quality gate behind my portfolio](/blog/portfolio-quality-gate).

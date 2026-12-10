@@ -51,6 +51,7 @@ research:
     - "The last points of a rating come from the owner, not the code. In the second round of usability testing every participant completed every task, yet ratings stayed at 6 to 8. What held them down was mine to supply: a resume file that disagreed with the site, the booking page, a customer-facing AI case study and a price signal for clients."
 process:
   summary: "Nine phases, each ending the same way: the checks pass, the work is committed, a short report, and the agent stops until I approve. Phase 7 is a loop that runs until every rating reaches 9 or what is missing is mine to supply, and every lesson goes back into the rules file."
+  diagram: redesignPlaybook
   steps:
     - title: 0. Kickoff and the rules file
       body: "Before any code, the agent asks which design system to use, then writes CLAUDE.md for the project from a template: the design lock, the accessibility, contrast, overflow, state and performance bars, the evidence rule and the finish routine. It reads this file at the start of every session, so a one-line prompt later carries the whole standard."
@@ -160,10 +161,6 @@ seo:
 
 This case study is about a process, not a single screen. The process came out of redesigning this portfolio with Claude Code between 4 October and 2 December 2026, written down as a playbook on 1 December, and I now use it as the starting point for my projects at work. A person can read it top to bottom. An agent can follow **The playbook in short** below as steps to carry out. The full playbook, with every prompt and the rules-file template, is [Website Redesign Playbook](https://claude.ai/artifact/1rK4bhVMKut6rQzBW8XBvL), a page on claude.ai set in my design system; the pictures in the process section show it.
 
-## The process in one picture
-
-<Diagram name="redesignPlaybook" caption="The nine phases. Every phase stops for approval; Review loops until every rating reaches 9 or what is missing is the owner's material; the lessons of each project go back into the rules file." />
-
 Phases 0 to 3 change no page. They produce the rules, the evidence and the plan, so that by the time the first page changes, everyone knows what the design is, what is wrong with it, what will be fixed in which order, and how a fix will be proven.
 
 ## The one question at kickoff
@@ -197,22 +194,13 @@ Every phase is one prompt with placeholders. This is the one that starts a proje
 ```text
 We are redesigning {site name} ({address}) using my Website Redesign Playbook:
 https://claude.ai/artifact/1rK4bhVMKut6rQzBW8XBvL
-Read the whole playbook first. We follow its phases in order, starting with Phase 0.
-Before anything else, ask me which design system to use for this redesign: the link to a
-design-system artifact (Path A), or extract the site's own (Path B). Wait for my answer.
-The owner is {who}; the goal is {one sentence}; the visitors are {audiences}.
-Run Prompt 0.1 now: write CLAUDE.md for this project from the playbook's template, then stop.
+Read the whole playbook first. We follow its phases in order, starting with Phase 0. Before anything else, ask me which design system to use for this redesign: the link to a design-system artifact (Path A), or extract the site's own (Path B). Wait for my answer. The owner is {who}; the goal is {one sentence}; the visitors are {audiences}. Run Prompt 0.1 now: write CLAUDE.md for this project from the playbook's template, then stop.
 ```
 
 And this is the judge brief that keeps the ratings honest, one copy per judge:
 
 ```text
-You are an independent senior {role} rating {aspect} of {site} for {audiences}.
-Judge the rendered pages in a real browser; do not read the source code. Be demanding and
-calibrated: 9 means a demanding expert in your field finds nothing above minor polish; 7 means
-several real problems a visitor would notice. Take screenshots and look at each one before you
-judge. Never submit a form, never sign in. Report your rating with a one-paragraph justification,
-then findings, most severe first, each with a fix inside the site's existing look.
+You are an independent senior {role} rating {aspect} of {site} for {audiences}. Judge the rendered pages in a real browser; do not read the source code. Be demanding and calibrated: 9 means a demanding expert in your field finds nothing above minor polish; 7 means several real problems a visitor would notice. Take screenshots and look at each one before you judge. Never submit a form, never sign in. Report your rating with a one-paragraph justification, then findings, most severe first, each with a fix inside the site's existing look.
 ```
 
 ## The playbook in short

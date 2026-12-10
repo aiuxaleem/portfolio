@@ -28,6 +28,9 @@ interface Props {
   jsonLd?: (Record<string, unknown> | undefined)[];
   /** The web app manifest, for the admin pages only (a phone can install the admin as an app). Public pages have none. */
   manifest?: string;
+  /** false leaves the image preview's dialog out: for a page with no picture that opens it and no site header, whose icon
+      button stylesheet draws the dialog's buttons (the dev frame of /_states-home). */
+  preview?: boolean;
 }
 const { title, description, page = '', langs = 'en', lang = 'en', dir = 'ltr' } = Astro.props;
 const noindex = Astro.props.noindex;
@@ -119,7 +122,7 @@ const field = !Astro.url.pathname.startsWith('/admin');
   <body>
     {field && <AiField />}
     <slot />
-    {field && <ImagePreview />}
+    {field && Astro.props.preview !== false && <ImagePreview />}
     <script>
       import '../components/islands/site-chrome.ts';
       import '../components/islands/pointer.ts';

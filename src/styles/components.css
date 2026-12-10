@@ -15,21 +15,32 @@
 .project-empty-title { margin: 0; font-size: var(--text-h4); font-weight: var(--weight-bold); color: var(--text-strong); }
 .project-empty-body { margin: 0; color: var(--text-muted); }
 /* Dated updates log (project page and /_states). */
-.project-updates { display: grid; gap: var(--space-4); }
-.project-updates li { display: grid; gap: var(--space-2); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); }
+/* Updates sit in columns of a reading width, so a short update is not a full-width card with its right half empty (review of
+   6 December 2026, L-120, round 3). */
+.project-updates { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); }
+.project-updates > li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no card stands alone at half width under a full row (L-59, L-120) */
+/* A card the width of the row sets its date and title beside its words, so the row is used, not half of it (round 5, L-120). */
+@media (min-width: 1280px) { .project-updates > li:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; column-gap: var(--space-8); } .project-updates > li:last-child:nth-child(odd) > :is(time, h3) { grid-column: 1; } .project-updates > li:last-child:nth-child(odd) > :is(p, a) { grid-column: 2; } .project-updates > li:last-child:nth-child(odd) > p { grid-row: 1 / span 2; } }
+.project-updates li { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); }
 .project-updates time { font-family: var(--font-mono); font-size: var(--text-mono); color: var(--text-subtle); }
 .project-updates h3 { margin: 0; font-size: var(--text-h4); font-weight: var(--weight-bold); color: var(--text-strong); overflow-wrap: anywhere; }
-.project-updates p { margin: 0; line-height: var(--leading-relaxed); color: var(--text-body); }
-.project-updates a { inline-size: fit-content; min-block-size: var(--tap-target); display: inline-flex; align-items: center; font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none; }
+.project-updates p { margin: 0; max-inline-size: var(--measure-body); line-height: var(--leading-relaxed); color: var(--text-body); }
+/* The link carries the arrow of the page's other text links ("See the project"), so the page has one look for a link that stands alone (round 6, L-120). */
+.project-updates a { inline-size: fit-content; min-block-size: var(--tap-target); display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none; }
+.project-updates a svg { flex-shrink: 0; }
 
 
 /* Detail-page pieces shared by project and case study pages: section heading, meta strip, cover, related link, pager, ink panel, prose. */
 .project-h2 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight); color: var(--text-strong); }
-.project-meta { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: var(--space-4) var(--space-6); padding-block: var(--space-5); border-block: 1px solid var(--border-subtle); }
+/* Columns of one width, three from 1024 px, in the facts' own order (Role, Company, Timeline / Team, Tools, Platform), a value
+   wrapping inside its column, so every page's facts sit on the same grid (review of 6 December 2026, L-120, round 2). */
+.project-meta { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-4) var(--space-6); padding-block: var(--space-5); border-block: 1px solid var(--border-subtle); }
 .project-meta dt { font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-subtle); }
 .project-meta dd { margin: 0; font-size: var(--text-body-md); font-weight: var(--weight-semibold); color: var(--text-strong); overflow-wrap: anywhere; }
-/* A long value (a list of tools) takes the whole row: in a half-width column it ran to five ragged lines on a phone (mobile review, 16 November 2026, L-74). */
+@media (min-width: 1024px) { .project-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); } .project-meta[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* four facts: one row, not three and one */
+/* A very long value (a long list of tools) takes the whole row: in a narrow column it ran to five ragged lines on a phone (mobile review, 16 November 2026, L-74). */
 .project-meta > [data-wide] { grid-column: 1 / -1; }
+.project-meta > [data-wide] dd { max-inline-size: var(--measure-body); } /* a full-row value keeps the reading measure (2.8; round 6, L-120: one bold line of about 120 characters) */
 .project-cover { position: relative; aspect-ratio: var(--aspect-video); border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-sunken); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); }
 .project-cover img { inline-size: 100%; block-size: 100%; object-fit: contain; object-position: center; } /* whole, never cut (L-60) */
 /* A picture whose shape differs from its frame: shown whole over a soft, blurred copy of itself (ui/fitted-image.astro). */
@@ -42,15 +53,22 @@
 .project-related { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-xl); border: 1px solid var(--border-default); color: var(--text-link); text-decoration: none; transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out); }
 .project-related strong { display: block; font-size: var(--text-h4); color: var(--text-strong); }
 @media (hover: hover) { .project-related:hover { transform: translateY(var(--lift-hover)); box-shadow: var(--shadow-lg); } }
-.project-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); padding-block: var(--space-6); border-block-start: 1px solid var(--border-subtle); }
+/* The rule above the pager spans the content, not the container's gutters: as a border it ran 28 px past the grid on each side
+   (review of 6 December 2026, L-120, round 3). */
+.project-pager { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-6); background: linear-gradient(var(--border-subtle), var(--border-subtle)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+/* On a phone Newer and Older stack, both at the start: side by side each title ran to four ragged lines, and an end-aligned second link zigzagged (round 4 and 5, L-120). From 520 px each link keeps its own side, alone or not, so Next and Older are found in one place on every page (round 6: a lone Next sat where Previous sits elsewhere). */
+@media (min-width: 520px) { .project-pager { grid-template-columns: repeat(2, minmax(0, 1fr)); } .project-pager > a[rel="prev"] { grid-column: 1; } .project-pager > a[rel="next"] { grid-column: 2; text-align: end; } }
 .project-pager a { display: grid; gap: var(--space-1); min-block-size: var(--tap-target); text-decoration: none; color: var(--text-link); }
 .project-pager a span { font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-subtle); }
-.project-pager a strong { font-size: var(--text-body-md); overflow-wrap: anywhere; }
-/* With no previous page, the next link takes the whole row: beside an empty slot it had half and its title ran to three
-   ragged lines on a phone (mobile review, 16 November 2026, L-74). */
+.project-pager a strong { font-size: var(--text-body-md); overflow-wrap: anywhere; text-wrap: balance; } /* no lone last word (L-120) */
+.project-pager a { align-content: start; } /* both titles start on one line when one wraps (L-120) */
+/* An empty slot takes no row on a phone, where the links stack (mobile review, 16 November 2026, L-74: beside an empty slot a
+   lone link had half the row and its title ran to three ragged lines). */
 .project-pager > span:empty { display: none; }
-.project-pager:has(> span:empty) > a { grid-column: 1 / -1; }
 .project-cta { background: var(--gradient-ink); color: var(--on-ink-body); border-radius: var(--radius-2xl); }
+/* On a phone the closing panel's buttons stack at one width, the panel's, not at two widths of their own words (round 5, L-120). */
+.project-cta .ui-button { flex: 1 1 100%; }
+@media (min-width: 520px) { .project-cta .ui-button { flex: 0 1 auto; } }
 /* The decorative title on a missing-cover fallback is clamped; the full title is the heading next to it. */
 .project-cover [data-cover-fallback] > span, .project-card-media [data-cover-fallback] > span, .embed-frame [data-cover-fallback] > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; max-inline-size: 100%; }
 .project-card-media [data-cover-fallback="label"] { padding: var(--space-6); } /* the label shares the card body's left edge */
@@ -71,6 +89,7 @@ html [data-deck-kicker], html [data-deck-kicker] span { overflow-wrap: anywhere;
 .prose h2 { margin: var(--space-6) 0 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight); color: var(--text-strong); }
 .prose h3 { margin: var(--space-4) 0 0; font-size: var(--text-h3); color: var(--text-strong); }
 .prose p, .prose li { margin: 0; font-size: var(--text-body-md); line-height: var(--leading-relaxed); color: var(--text-body); max-inline-size: var(--measure-body); }
+.prose :is(h3, h4) { max-inline-size: var(--measure-body); text-wrap: pretty; } /* a subheading keeps the column of the text under it (L-120) */
 .prose ul, .prose ol { display: grid; gap: var(--space-2); padding-inline-start: var(--space-5); list-style: revert; }
 /* Plain links in running text. Components inside the body (buttons, cards) keep their own link styles. */
 .prose a:not([class]) { color: var(--text-link); text-decoration: underline; text-underline-offset: 0.22em; }

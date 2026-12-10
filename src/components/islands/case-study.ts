@@ -26,6 +26,14 @@ if (toc) {
     for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t;
     const atTop = targets.length > 0 && targets[0].getBoundingClientRect().top > line;
     links.forEach(a => { if (!atTop && current && a.hash === '#' + current.id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    // A long list scrolls inside its panel (L-120): keep the current entry in view there, without moving the page. With the
+    // page back above the first section, or on it, the panel goes back to its start, so its title is not left cut off.
+    const on = links.find(a => a.hasAttribute('aria-current'));
+    if (toc.scrollHeight > toc.clientHeight) {
+      if (!on || on === links[0]) { if (toc.scrollTop) toc.scrollTop = 0; }
+      else { const box = toc.getBoundingClientRect(), r = on.getBoundingClientRect();
+        if (r.top < box.top) toc.scrollTop -= box.top - r.top + 8; else if (r.bottom > box.bottom) toc.scrollTop += r.bottom - box.bottom + 8; }
+    }
   };
   let ticking = false;
   addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { mark(); ticking = false; }); }, { passive: true });
