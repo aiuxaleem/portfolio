@@ -14,6 +14,7 @@ import LandingFaq from '../components/landing/landing-faq.astro';
 import WorkBento from '../components/home/work-bento.astro';
 import InPublic from '../components/home/in-public.astro';
 import Process from '../components/home/process.astro';
+import CoreSkills from '../components/home/core-skills.astro';
 import { processSteps } from '../lib/process';
 import HeroArt from '../components/art/hero-art.astro';
 import SectionArt from '../components/art/section-art.astro';
@@ -100,6 +101,28 @@ const note = 'margin: 0; font-size: var(--text-body-sm); color: var(--text-muted
           { phase: 'Empathise', title: "Fixture step", body: "A timeline with no branch after it." },
           { phase: 'Implement', title: "Fixture last step", body: "The rail stops at the last node." },
         ]} />
+        <div class="cory-container" style="padding-block: var(--space-12) 0; display: grid; gap: var(--space-4);">
+          <h2 style={h2}>Home: Core AI skills</h2>
+          <p style={note}>The seven skills as Home shows them (from 1024 px the heading and the index, each link a plate of the stack, deeper from the person to the tooling, with its layer and skill, lit for the skill in view with motion on and unlit here, beside a list of rows; from 600 px the rows alone, each its drawing beside its words from 520 px of container; on a phone the index is a wrap of numbered links naming every skill above the sideways row of cards), each row with its own plate at its depth, its number out of seven and its drawing on its dot canvas; a number never splits across lines, even beside an unbroken layer. Then partial: four skills, one without a drawing, one without a layer whose proof is a course ("Studied", not "In practice"), one whose "In practice" names work with no page (plain words, not a link) and one with nothing optional. Then the stress content: eight skills (eight plates), a 120-⁠character title and skill, an unbroken string as lead, brief and link, and a one-word skill. Empty: with no skills the section is not drawn, so nothing shows under this note's last line.</p>
+        </div>
+        <CoreSkills fixture={`states-${theme}`} />
+        <CoreSkills fixture={`states-partial-${theme}`} skills={[
+          { title: 'Fixture skill without a drawing', layer: 'The product', body: 'A skill that leaves out its drawing keeps its layer, brief and link.', art: '', proof: 'WebClonerDS', href: '/work/webclonerds' },
+          { title: 'Fixture skill without a layer', layer: '', body: 'The number stands alone where the layer would be, and its proof is a course.', art: 'agent', proof: 'A course taken', proofKind: 'study', href: '/about#certs-title' },
+          { title: 'Fixture skill with work but no page', layer: 'The model', body: 'In practice names the work as plain words when it has no page.', art: 'model', proof: 'Work with no page yet', href: '' },
+          { title: stress.oneWord, layer: '', body: '', art: '', proof: '', href: '' },
+        ]} />
+        <CoreSkills fixture={`states-stress-${theme}`} title={stress.longTitle} lead={stress.unbroken} skills={[
+          { title: stress.longTitle, layer: stress.longTitle, body: stress.unbroken, art: 'product', proof: stress.longTitle, href: '/work' },
+          { title: stress.unbroken, layer: stress.unbroken, body: stress.longTitle, art: 'agent', proof: stress.unbroken, href: '/blog' },
+          { title: stress.oneWord, layer: 'The instructions', body: stress.oneWord, art: 'prompt', proof: '', href: '' },
+          { title: 'Fixture skill four', layer: 'The model', body: 'A short brief.', art: 'model', proof: '', href: '' },
+          { title: 'Fixture skill five', layer: 'The knowledge', body: 'A short brief.', art: 'knowledge', proof: '', href: '' },
+          { title: 'Fixture skill six', layer: 'The workflow', body: 'A short brief.', art: 'workflow', proof: '', href: '' },
+          { title: 'Fixture skill seven', layer: 'The tooling', body: 'A short brief.', art: 'code', proof: '', href: '' },
+          { title: 'Fixture skill eight', layer: 'The tooling', body: 'A short brief.', art: 'code', proof: '', href: '' },
+        ]} />
+        <CoreSkills fixture={`states-empty-${theme}`} skills={[]} />
         <div class="cory-container" style="padding-block: var(--space-12) 0; display: grid; gap: var(--space-4);">
           <h2 style={h2}>Home: In public</h2>
           <p style={note}>With fixtures first (a 120-⁠character video and post title, an unbroken string, a video with no poster or date), then empty: no channel set (each says it is opening soon and is not a link), no video and no post (each group says why and where to look).</p>

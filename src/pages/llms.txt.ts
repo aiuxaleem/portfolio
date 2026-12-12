@@ -31,7 +31,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '## Start here',
     '',
     line('About', '/about', 'career, principles, expertise, how I work with AI, certifications'),
-    line('Resume', '/resume', 'experience, expertise, tools, education and certifications on one page'),
+    line('Resume', '/resume', 'core AI skills, experience, expertise, tools, education and certifications on one page'),
     line('Services', '/services', 'AI product design, design system builds and UX audits, as a role or a project'),
     line('Contact', '/contact', 'book a 15-minute call or send a message'),
     line('Now', '/now', 'what is being built and learned at the moment'),

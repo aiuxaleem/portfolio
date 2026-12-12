@@ -141,6 +141,71 @@
       "body": "Mentoring designers, running design QA and working across product, marketing, sales and engineering."
     }
   ],
+  "coreSkills": [
+    {
+      "title": "AI product building and designing",
+      "layer": "The product",
+      "body": "I design AI products end to end: the flow, the states and the trust cues, through to a working build.",
+      "art": "product",
+      "proof": "WebClonerDS",
+      "proofKind": "practice",
+      "href": "/work/webclonerds"
+    },
+    {
+      "title": "Agentic AI",
+      "layer": "The agent",
+      "body": "I design how agents work for people: the plan they follow, the gates where they stop, and the approval before each step.",
+      "art": "agent",
+      "proof": "Redesign playbook",
+      "proofKind": "practice",
+      "href": "/case-studies/website-redesign-playbook"
+    },
+    {
+      "title": "AI automation",
+      "layer": "The workflow",
+      "body": "I automate repeatable work with agent pipelines, such as a branded ad reel made in hours, a person approving each stage.",
+      "art": "workflow",
+      "proof": "AI ad reel pipeline",
+      "proofKind": "practice",
+      "href": "/case-studies/ai-ad-reel-pipeline"
+    },
+    {
+      "title": "Prompt engineering",
+      "layer": "The instructions",
+      "body": "I write prompts like specs, with a role, a scope, a quality bar and a test, so each change is measured, not guessed.",
+      "art": "prompt",
+      "proof": "Iterative prompting",
+      "proofKind": "practice",
+      "href": "/case-studies/iterative-prompting-design-method"
+    },
+    {
+      "title": "LLM integration",
+      "layer": "The model",
+      "body": "I build language models into products: the API call, a structured answer the interface reads, and a state for when it is unsure.",
+      "art": "model",
+      "proof": "LinkedIn post generator",
+      "proofKind": "practice",
+      "href": "/work/al-linkedin-gen"
+    },
+    {
+      "title": "RAG systems",
+      "layer": "The knowledge",
+      "body": "I completed a course on retrieval: how a model finds the right passage in a team’s documents and cites it for a person to check.",
+      "art": "knowledge",
+      "proof": "Multimodal RAG with Gemini",
+      "proofKind": "study",
+      "href": "/about#courses"
+    },
+    {
+      "title": "Python development",
+      "layer": "The tooling",
+      "body": "I write Python for my tools, such as scripts that turn a video’s frames and captions into images, packaged as skills.",
+      "art": "code",
+      "proof": "Reel to LinkedIn post",
+      "proofKind": "practice",
+      "href": "/skills#skill-reel-to-linkedin-post"
+    }
+  ],
   "aiWorkflow": [
     {
       "title": "Understand the workflow",

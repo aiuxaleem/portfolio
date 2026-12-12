@@ -422,6 +422,24 @@ export const siteSchema = z.object({
 
 const month = z.string().regex(/^(\d{4}-\d{2})?$/, 'Use YYYY-MM, or leave empty');
 const item = z.object({ title: z.string(), body: z.string() });
+/* The drawings a core AI skill can show (components/home/core-skills-art.ts), one per layer of an AI product. */
+export const CORE_SKILL_ART = ['product', 'agent', 'prompt', 'model', 'knowledge', 'workflow', 'code'] as const;
+/* Core AI skills (owner request, 12 December 2026, L-127): Home's Core AI skills section and the resume. `layer` is the
+   part of an AI product the skill serves; `proof` and `href` name real work that shows it, and are left blank where none
+   is on the site yet. */
+const coreSkill = z.object({
+  title: z.string().min(1),
+  layer: z.string().default(''),
+  body: z.string().default(''),
+  art: z.union([z.enum(CORE_SKILL_ART), z.literal('')]).default(''),
+  proof: z.string().default(''),
+  /** What the proof is: work that shows the skill ("In practice") or a course taken in it ("Studied"). */
+  proofKind: z.enum(['practice', 'study']).default('practice'),
+  href: z.string().regex(/^(\/[^\s]*)?$/, 'A page of this site, starting with /, or leave empty').default(''),
+});
+export type CoreSkill = z.infer<typeof coreSkill>;
+/** A skill as written, before the schema fills in its defaults (the fixtures on /_states-home). */
+export type CoreSkillInput = z.input<typeof coreSkill>;
 export const profileSchema = z.object({
   headline: z.string(),
   positioning: z.string(),
@@ -429,6 +447,7 @@ export const profileSchema = z.object({
   principles: z.array(item),
   career: z.array(z.object({ company: z.string(), role: z.string(), start: month, end: month, location: z.string(), summary: z.string(), highlights: z.array(z.string()), verify: z.string() })),
   expertise: z.array(item),
+  coreSkills: z.array(coreSkill).default([]),
   aiWorkflow: z.array(item),
   tools: z.array(z.string()),
   education: z.array(z.object({ school: z.string(), qualification: z.string(), verify: z.string() })),

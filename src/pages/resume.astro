@@ -9,7 +9,7 @@ import { profile } from '../content/profile';
 import { personLd } from '../lib/seo';
 import { site, resumePdf, resumeAttrs, resumeExternal, resumeFileUrl, availabilityLine } from '../content/site';
 ---
-<PageLayout hideCta title="Resume · Mohammad Abdul Aleem · Aleem | AIUX" description="Resume of Mohammad Abdul Aleem, Lead AI Product Designer: experience at Colaberry, NTT DATA and Teqsar, expertise, tools and certifications." page="resume" ogType="profile" jsonLd={[personLd()]} bg="grid" mainStyle="outline: none; overflow: clip;">
+<PageLayout hideCta title="Resume · Mohammad Abdul Aleem · Aleem | AIUX" description="Resume of Mohammad Abdul Aleem, Lead AI Product Designer: core AI skills, experience at Colaberry, NTT DATA and Teqsar, tools and certifications." page="resume" ogType="profile" jsonLd={[personLd()]} bg="grid" mainStyle="outline: none; overflow: clip;">
   <article class="cory-container cory-container-narrow resume-page" style="position: relative; padding-block: var(--space-12) var(--section-y);">
     <header style="display: grid; gap: var(--space-5); padding-block-end: var(--space-8);">
       <p class="cory-overline" style="margin: 0;">Resume</p>
@@ -30,6 +30,7 @@ import { site, resumePdf, resumeAttrs, resumeExternal, resumeFileUrl, availabili
     </header>
 
     <section class="resume-block" aria-labelledby="cv-summary"><h2 id="cv-summary">Summary</h2><div><p>{profile.positioning}</p>{profile.summary.map(p => <p>{p}</p>)}</div></section>
+    {profile.coreSkills.length > 0 && <section class="resume-block" aria-labelledby="cv-core-ai"><h2 id="cv-core-ai">Core AI skills</h2><div><ul style="display: grid; gap: var(--space-4);">{profile.coreSkills.map(s => <li><p><strong style="color: var(--text-strong);">{s.title}.</strong> {s.body}</p></li>)}</ul></div></section>}
     <section class="resume-block" aria-labelledby="cv-experience"><h2 id="cv-experience">Experience</h2><div><Career level={3} /></div></section>
     <section class="resume-block" aria-labelledby="cv-expertise"><h2 id="cv-expertise">Expertise</h2><div><ul style="display: grid; gap: var(--space-4);">{profile.expertise.map(e => <li><p><strong style="color: var(--text-strong);">{e.title}.</strong> {e.body}</p></li>)}</ul></div></section>
     <section class="resume-block" aria-labelledby="cv-tools"><h2 id="cv-tools">Tools</h2><div><ul class="tool-list">{profile.tools.map(t => <li><span class="ui-badge">{t}</span></li>)}</ul></div></section>

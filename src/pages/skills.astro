@@ -47,7 +47,7 @@ import HeroArt from '../components/art/hero-art.astro';
       <div class="page-section-head"><p class="cory-overline" style="margin: 0;">Made by me</p><h2 id="mine-title" class="page-h2">The skills</h2><p class="project-filter-count">Each one encodes how I work: the rules, the checks, the order of steps. Before you add any skill, mine included, read its SKILL.md: a skill gives Claude instructions and code, so treat it like installing software.</p></div>
       {mine.length === 0
         ? <div class="project-empty"><p class="project-empty-title">No skills of mine are listed yet.</p><p class="project-empty-body">Meanwhile, Claude Skills lists the best ones published by others.</p><div><Button variant="secondary" href="/claude-skills">See Claude Skills</Button></div></div>
-        : <div data-cq><ul class="skills-show-list" data-stack-scroll>{mine.map((s, i) => <li><SkillShowcase skill={s} id={`skill-${i + 1}`} /></li>)}</ul></div>}
+        : <div data-cq><ul class="skills-show-list" data-stack-scroll>{mine.map((s, i) => <li id={`skill-${s.id}`} style="scroll-margin-block-start: calc(var(--header-height) + var(--space-6));"><SkillShowcase skill={s} id={`skill-${i + 1}`} /></li>)}</ul></div>}
     </div>
   </section>
 

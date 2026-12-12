@@ -7,7 +7,9 @@
    and the closing panel is the last thing a visitor meets. Now keeps its Building half; Learning is on About.
    In public is built from the collections (in-public.astro). Beyond the canvas left Home on the owner's word (16 November
    2026, L-77: "does not make sense"), so Point of view is followed by Two users. Process follows Two users (owner request, 22 November 2026): his six
-   steps as a timeline, with the design system in every step (home/process.astro). */
+   steps as a timeline, with the design system in every step (home/process.astro). Core AI skills follows Work, so the work comes
+   first and the skills behind it next (owner request, 12 December 2026, L-127): the seven skills as the layers of an AI product
+   (home/core-skills.astro). */
 import BaseLayout from '../layouts/base-layout.astro';
 import SiteHeader from '../components/layout/site-header.astro';
 import SiteFooter from '../components/layout/site-footer.astro';
@@ -17,6 +19,7 @@ import WorkedWith from '../components/home/worked-with.astro';
 import TwoUsers from '../components/home/two-users.astro';
 import Process from '../components/home/process.astro';
 import Skills from '../components/home/skills.astro';
+import CoreSkills from '../components/home/core-skills.astro';
 import DesignSection from '../components/home/design-section.astro';
 import WorkBento from '../components/home/work-bento.astro';
 import InPublic from '../components/home/in-public.astro';
@@ -34,6 +37,7 @@ import { personLd, websiteLd } from '../lib/seo';
         <Hero />
         <WorkedWith />
         <WorkBento />
+        <CoreSkills />
         <DesignSection name="about" />
         <TwoUsers />
         <Process />

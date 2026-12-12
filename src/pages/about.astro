@@ -55,7 +55,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       )}
       <div class="about-verified"><Certifications only={['verified']} /></div>
       {completed > 0 && (
-        <details class="resource-disclosure about-courses">
+        <details id="courses" class="resource-disclosure about-courses" style="scroll-margin-block-start: calc(var(--header-height) + var(--space-6));">
           <summary><span class="project-filter-label" style="flex-basis: auto; margin: 0;">Courses completed</span><span data-disclosure-state>{completed}</span><svg data-chevron width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
           <div class="about-courses-body"><Certifications only={['completed']} compact /></div>
         </details>
@@ -91,6 +91,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   <Testimonials />
 
   <ContactBlock id="contact" overline="Say hello" title="Hiring, or building something people need to trust?" lead={"Send a message below, or book a 15-\u2060minute call. I reply within 48 hours."} />
+<script>
+  /* A link to #courses (Home's Core AI skills, the RAG course) lands on the closed fold of completed courses: open it. */
+  const openCourses = () => { const d = document.getElementById('courses'); if (location.hash === '#courses' && d instanceof HTMLDetailsElement) d.open = true; };
+  openCourses();
+  addEventListener('hashchange', openCourses);
+</script>
 </PageLayout>
 
 <style>

@@ -1,0 +1,164 @@
+---
+/* Home's Core AI skills (owner request, 12 December 2026, L-127: "add these as my core AI skills ... in the homepage showcase
+   these skills with little brief and illustrations ... you can choose the layout"). The skills are read as the layers of an
+   AI product, from the product a person uses down to the code that runs it, each layer driving the one below (the product,
+   the agent, the workflow it runs, the instructions, the model, the knowledge it draws on, the code), and the stack of those
+   layers is the layout: from 1024 px the heading and an exploded drawing of the stack hold the left column and stay in view
+   while the skills pass beside them, with an index of the layers, each a link to its skill, lit (and aria-current) while
+   that skill is in the middle of the screen (islands/core-skills.ts; a colour change only, so it runs in fade mode too, and
+   not in an automated browser, where nothing is lit). Second review, 12 December 2026 (7/10): shorter rows and briefs, a
+   drawing of its own for each skill with no words in it, the index on a phone too. Third review, 12 December 2026 (7/10):
+   the index names the layers (the skills are in the rows beside it), the plates deepen from the person to the code, the briefs are one sentence, a
+   proof is work ("In practice") or a course ("Studied"), and a jump from the index lands below the header. The section and
+   Home's Skills ("What I bring to a product team", the owner's own design) both speak of skills: this one is the AI layers,
+   that one the areas of a product team and the tools. Each skill
+   is a row: its own drawing (core-skills-art.ts) on the Process cards' dot canvas, its layer, its name, a brief and, where
+   the site holds work that shows it, an "In practice" link, the Process cards' ghost button. Under 1024 px the stack is
+   not drawn and each row keeps its number out of the whole and its layer ("02/07 The agent"); the rows keep drawing and words
+   side by side down to 520 px of container, and on a phone they are the site's sideways card row (site.css
+   [data-scroll-row]), each card numbered out of the whole ("01/07"), under the index, which there names every skill, so
+   all seven are in view at once and a tap brings its card.
+   The skills come from src/content/site/profile.json (coreSkills, editable in the admin), which the resume reads too.
+   States: a skill without a drawing, a layer or a link keeps its other parts (partial); with no skills the section is not
+   drawn (empty; /_states-home shows the note). Built from the site's tokens, tiles and drawing vocabulary only. */
+import '../../styles/art.css';
+import Button from '../ui/button.astro';
+import { profile } from '../../content/profile';
+import type { CoreSkillInput } from '../../lib/content-schemas';
+import { CORE_SKILL_DRAWINGS } from './core-skills-art';
+
+interface Props {
+  /** On /_states-home the section is drawn once per state and theme: its ids get this ending and it is not a landmark. */
+  fixture?: string;
+  skills?: CoreSkillInput[];
+  title?: string;
+  lead?: string;
+}
+const {
+  fixture,
+  skills = profile.coreSkills,
+  title = 'From the person to the code',
+  lead = 'One skill for each layer of an AI product, from what a person sees down to the code and tools beneath it.',
+} = Astro.props;
+const id = (s: string) => (fixture ? `${s}-${fixture}` : s);
+const Tag: any = fixture ? 'div' : 'section';
+const n = skills.length;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+const total = String(n).padStart(2, '0');
+/* The exploded stack: each link of the index carries its own plate, so a plate always sits beside its link however its words
+   wrap, and a dashed rail runs through them. The plates deepen from the top, the person's side, to the code at the foot:
+   each a step more of the action colour. */
+/* The arrow of Home's other calls (home/work-bento.astro), so a proof link reads as one. */
+const ARROW = '<svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>';
+const depth = (k: number) => `--depth: ${Math.round(12 + (k * 60) / Math.max(1, n - 1))}%`;
+---
+{n > 0 && (
+  <Tag id={id('core-skills')} data-section={fixture ? undefined : ''} data-core-skills="" aria-labelledby={fixture ? undefined : id('core-skills-title')} class="cs">
+    <div class="cory-container cs-inner">
+      <div class="cs-side">
+        <div class="cs-head">
+          <p class="cory-overline" style="margin: 0;">Core AI skills</p>
+          <h2 id={id('core-skills-title')} class="page-h2">{title}</h2>
+          <p class="cs-lead">{lead}</p>
+        </div>
+        <div class="cs-stack">
+          <ol class="cs-index" role="list">
+            {skills.map((s, i) => <li style={depth(i)}><a href={`#${id(`core-skill-${i + 1}`)}`} data-index-link={i}><svg class="cs-plates" viewBox="0 0 120 34" width="120" height="34" aria-hidden="true" focusable="false"><path class="cs-plate-side" d="M4 14v6L60 32L116 20v-6L60 26z" /><path class="cs-plate" d="M4 14L60 2L116 14L60 26z" /></svg><bdi class="cs-num">{num(i)}</bdi><span class="cs-ix-text">{s.layer && <span class="cs-ix-layer">{s.layer}</span>}<span class="cs-ix-title">{s.title}</span></span></a></li>)}
+          </ol>
+        </div>
+      </div>
+      <div data-cq class="cs-main">
+        <ol class="cs-list" role="list" data-reveal-group="" data-scroll-row="Core AI skills, scroll sideways for more">
+          {skills.map((s, i) => (
+            <li id={id(`core-skill-${i + 1}`)} class="cs-row" data-skill-row={i}>
+              {s.art && <div class="art-canvas section-art cs-art" aria-hidden="true" data-glow={i % 4}><svg viewBox="0 0 240 100" width="240" height="100" focusable="false" set:html={CORE_SKILL_DRAWINGS[s.art]} /></div>}
+              <div class="cs-words">
+                <p class="cs-layer" style={depth(i)}><svg class="cs-mark" viewBox="0 0 30 18" width="30" height="18" aria-hidden="true" focusable="false"><path class="cs-plate-side" d="M2 7v3L15 16L28 10v-3L15 13z" /><path class="cs-plate" d="M2 7L15 1L28 7L15 13z" /></svg><bdi class="cs-num">{num(i)}</bdi><span class="cs-of" aria-hidden="true">/{total}</span>{s.layer && <span class="cs-layer-name">{s.layer}</span>}</p>
+                <h3>{s.title}</h3>
+                {s.body && <p class="cs-body">{s.body}</p>}
+                {s.proof && (s.href
+                  ? <p class="cs-proof"><Button variant="ghost" size="sm" href={s.href}>{s.proofKind === 'study' ? 'Studied' : 'In practice'}: {s.proof}<Fragment slot="icon-right" set:html={ARROW} /></Button></p>
+                  : <p class="cs-proof cs-proof-text">{s.proofKind === 'study' ? 'Studied' : 'In practice'}: {s.proof}</p>)}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Tag>
+)}
+
+<script>
+  import '../islands/core-skills';
+</script>
+
+<style>
+  .cs { position: relative; padding-block: var(--section-y); border-block-start: 1px solid var(--border-subtle); }
+  .cs-inner { display: grid; gap: var(--space-10); }
+  .cs-side, .cs-head { display: grid; gap: var(--space-3); min-inline-size: 0; align-content: start; }
+  .cs-side { gap: var(--space-8); }
+  .cs-lead { margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-body); }
+  .cs-num { font-family: var(--font-mono); font-weight: var(--weight-semibold); color: var(--text-link); white-space: nowrap; flex: none; } /* a number never splits: overflow-wrap: anywhere on the line would let a squeezed flex item break "01" */
+
+  /* The stack and its index. On a phone the index alone, naming every skill above the sideways row of cards; from 600 px
+     the rows are side by side and nothing is needed above them; from 1024 px the stack with its index of layers, beside the
+     rows, held in view while they pass when the screen is tall enough to show it whole under the header. */
+  .cs-plates { display: none; }
+  .cs-ix-layer { display: none; }
+  .cs-ix-text { display: grid; min-inline-size: 0; }
+  /* On a phone the index is a wrap of plain numbered links, number and skill, so seven take a few lines, not seven. */
+  .cs-index { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  @media (min-width: 600px) { .cs-index { display: none; } }
+  @media (min-width: 1024px) {
+    .cs-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--space-10); align-items: start; }
+    .cs-plates { display: block; flex: none; inline-size: 7.5rem; block-size: auto; overflow: visible; }
+    .cs-index { position: relative; display: grid; gap: var(--space-2); }
+    .cs-index::before { content: ""; position: absolute; inset-block: 22px; inset-inline-start: 3.75rem; border-inline-start: 1.5px dashed var(--border-strong); } /* the rail through the plates' centres, first to last */
+    .cs-index li { position: relative; }
+    .cs-ix-layer { display: block; }
+    .cs-ix-title { display: none; }
+    .cs-row .cs-layer-name { display: none; } /* the index beside names the layer */
+    .cs-index a { gap: var(--space-4); }
+  }
+  @media (min-width: 1024px) and (min-height: 760px) { .cs-side { position: sticky; inset-block-start: calc(var(--header-height) + var(--space-6)); } }
+  .cs-plate-side { fill: color-mix(in srgb, var(--action-solid) calc(var(--depth, 0%) + 25%), var(--surface-card)); stroke: var(--border-strong); stroke-width: 1.5; stroke-linejoin: round; }
+  .cs-index a[aria-current] .cs-plate-side { fill: var(--action-solid); stroke: var(--action-solid); }
+  .cs-index a:focus-visible .cs-plate { fill: color-mix(in srgb, var(--action-solid) 70%, var(--surface-card)); }
+  @media (hover: hover) { .cs-index a:hover .cs-plate { fill: color-mix(in srgb, var(--action-solid) 70%, var(--surface-card)); } }
+  .cs-plate { fill: color-mix(in srgb, var(--action-solid) var(--depth, 0%), var(--surface-card)); stroke: var(--border-strong); stroke-width: 1.5; stroke-linejoin: round; transition: fill var(--duration-base) var(--ease-out), stroke var(--duration-base) var(--ease-out); }
+  .cs-index a[aria-current] .cs-plate { fill: var(--action-solid); stroke: var(--action-solid); }
+  .cs-index { margin: 0; padding: 0; list-style: none; }
+  .cs-index a { display: flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); font-size: var(--text-body-sm); line-height: var(--leading-snug); color: var(--text-muted); text-decoration: none; overflow-wrap: anywhere; transition: color var(--duration-base) var(--ease-out); }
+  .cs-index a .cs-num { color: var(--text-subtle); transition: color var(--duration-base) var(--ease-out); }
+  .cs-index a[aria-current] { color: var(--text-strong); font-weight: var(--weight-semibold); }
+  .cs-index a[aria-current] .cs-num { color: var(--text-link); }
+  .cs-index a:focus-visible { color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; }
+  @media (hover: hover) { .cs-index a:hover { color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; } }
+
+  /* The rows. On a phone (the sideways row, 320 to 519 px of container) each is a card with its drawing on top; from 520 px
+     of container the drawing and the words sit side by side, rows divided by a hairline, with no card around them. */
+  .cs-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--grid-gap); }
+  .cs-row { display: flex; flex-direction: column; gap: var(--space-4); min-inline-size: 0; padding: var(--space-5); scroll-margin-block-start: calc(var(--header-height) + var(--space-6)); border-radius: var(--radius-xl); background: var(--surface-glass-strong); border: 1px solid var(--border-default); box-shadow: var(--shadow-sm); }
+  @container (min-width: 520px) {
+    .cs-list { gap: 0; }
+    .cs-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; padding: var(--space-5) 0; border: 0; border-block-start: 1px solid var(--border-subtle); border-radius: 0; background: none; box-shadow: none; }
+    .cs-row:first-child { border-block-start: 0; padding-block-start: 0; }
+    .cs-row:last-child { padding-block-end: 0; }
+    .cs-row > .cs-words:only-child { grid-column: 2; }
+  }
+  .cs-words { display: flex; flex-direction: column; gap: var(--space-2); min-inline-size: 0; }
+  .cs-words h3 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-h4); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .cs-body { margin: 0; font-size: var(--text-body-md); line-height: var(--leading-relaxed); color: var(--text-body); text-wrap: pretty; overflow-wrap: anywhere; }
+  .cs-layer { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-subtle); overflow-wrap: anywhere; }
+  .cs-of { margin-inline-start: calc(-1 * var(--space-2)); }
+  /* The row's own plate, at its depth in the stack, so the stack reads at every width and a row matches its layer in the index. */
+  .cs-mark { align-self: center; flex: none; inline-size: 1.875rem; block-size: auto; overflow: visible; }
+  .cs-proof { margin: 0; }
+  .cs-proof :global(.ui-button-ghost) { margin-inline-start: calc(-1 * var(--space-1)); } /* the ghost's own padding, so its words line up with the brief */
+  .cs-proof-text { font-size: var(--text-body-sm); color: var(--text-muted); }
+  /* The drawing sits on the Process cards' dot canvas (home/process.astro .pr-art), not on the bare strip of a section head. */
+  .cs-art.art-canvas { display: grid; place-items: center; padding: var(--space-3); border-radius: var(--radius-lg); background-color: var(--surface-tile); background-image: radial-gradient(var(--border-default) 1px, transparent 1.5px); background-size: 12px 12px; background-position: center; border: 1px solid var(--border-subtle); }
+  .cs-art.art-canvas::after { content: none; }
+  .cs-art > svg { inline-size: 100%; max-inline-size: 20rem; block-size: auto; aspect-ratio: 12 / 5; }
+  @media (forced-colors: active) { .cs-index a[aria-current] .cs-plate { fill: Highlight; stroke: Highlight; } }
+</style>

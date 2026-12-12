@@ -51,6 +51,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
 
   push('## About', '', ...profile.summary.map(p => `${p}\n`));
   push('### Experience', '', ...profile.career.map(r => [`#### ${r.role}, ${r.company}`, [period(r), r.location].filter(Boolean).join(' · '), '', r.summary, list(r.highlights), ''].filter(l => l !== undefined).join('\n')));
+  if (profile.coreSkills.length) push('### Core AI skills', '', list(profile.coreSkills.map(s => `${s.title}: ${s.body}`)), '');
   push('### Expertise', '', list(profile.expertise.map(e => `${e.title}: ${e.body}`)), '');
   push('### Principles', '', list(profile.principles.map(e => `${e.title}: ${e.body}`)), '');
   push('### How I work with AI', '', list(profile.aiWorkflow.map(e => `${e.title}: ${e.body}`)), '');
