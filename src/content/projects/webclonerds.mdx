@@ -1,0 +1,52 @@
+---
+title: "WebClonerDS: from a website's link to an editable design system"
+summary: "A tool I designed and built in Claude Design: paste a website's address and it reads the page's colours, type and shape, then rebuilds them as tokens, live components and a landing page you can export."
+status: in-progress
+role: Designer and builder
+stack: [Claude Design, Colaberry DS Business tokens and components, HTML, CSS and JavaScript, GSAP, WebGL, Claude for the analysis]
+cover:
+  src: ../../assets/projects/webclonerds-landing-dark.jpg
+  alt: "The WebClonerDS start page, dark theme: the headline Turn any website into your own design system, a field for a website's address with the button Analyze site, example addresses to try, and a grid of dotted tiles in cyan beside it"
+gallery:
+  - src: ../../assets/projects/webclonerds-landing-light.jpg
+    alt: "The same start page in the light theme, with the dotted tiles in pale cyan"
+    caption: "The start page, light theme"
+  - src: ../../assets/projects/webclonerds-system-dark.jpg
+    alt: "The section What you get, dark theme: six cards for colour ramps, typography, spacing and shape, components, the landing page and the export of tokens.css"
+    caption: "What you get: six editable surfaces"
+  - src: ../../assets/projects/webclonerds-system-light.jpg
+    alt: "The same section What you get in the light theme"
+    caption: "The same section, light theme"
+tags: [Design systems, AI]
+order: 10
+seo:
+  title: "WebClonerDS: turn a website into a design system"
+  description: "A tool I designed and built in Claude Design that reads a website's colours, type and shape and rebuilds them as tokens, live components and a landing page."
+---
+
+## What it does
+
+WebClonerDS takes the address of a website and turns what it sees into a design system of your own. It works in three steps:
+
+1. **Paste a URL.** Any landing page or site you admire.
+2. **It analyses the page.** It fetches the live HTML and its stylesheets, reads the colours, type and shape, and sorts them into roles. When a page can't be fetched directly, it says so on screen and analyses the brand from Claude's knowledge of it instead, and every value stays editable.
+3. **You own the system.** Editable tokens, live components and a rebuilt page, ready to export.
+
+## What you get
+
+Six surfaces, all editable, where a change to one token updates every ramp, component and page at once:
+
+- **Colour:** core roles, full tonal ramps and colours for charts.
+- **Typography:** the families it found, set on a modular scale.
+- **Spacing and shape:** a 4 px grid, a radius scale and elevation.
+- **Components:** 20 live components, re-skinned in the new system.
+- **Landing page:** the page rebuilt in the new system, beside the captured original.
+- **Export:** `tokens.css` and `tokens.json`, ready for code.
+
+## How it is built
+
+I designed and built it in Claude Design, on the Colaberry DS Business design system: every surface, text and border takes its colour from the system's tokens, so the whole tool works in a light and a dark theme.
+
+I built it to the same kind of rules I hold my own site to: WCAG 2.2 AA contrast in both themes, layouts that reflow at 320, 768 and 1280 px, and a visible focus ring for anyone using a keyboard. The animated tiles on the start page have a Pause control, rest when the tab is hidden, and stay still for anyone who asks for reduced motion.
+
+More of the systems I build are on [My Design Systems](/my-design-systems).
