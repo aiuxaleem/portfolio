@@ -24,9 +24,8 @@
 .header-nav-link:focus-visible, .footer-link:focus-visible { text-decoration-line: underline !important; text-underline-offset: 0.22em; }
 @media (hover: hover) { .header-nav-link:hover, .footer-link:hover { text-decoration-line: underline !important; text-underline-offset: 0.22em; } }
 
-/* M-18: the current page in the mobile menu uses the same treatment as the desktop nav (weight plus a brand underline). */
-.menu-nav-link[aria-current="page"] { background: var(--gradient-brand) no-repeat left bottom 4px / 100% 3px; }
-[dir="rtl"] .menu-nav-link[aria-current="page"] { background-position: right bottom 4px; }
+/* M-18: the current page in the mobile menu uses the same treatment as the desktop nav (weight plus a brand underline).
+   Since L-125 the rule lives with the menu (layout/site-header.astro): under the name of a page, along the foot of a tile. */
 
 /* M-03 (continued): at the narrowest widths the header gaps tighten so the menu button stays inside the gutter in both directions. */
 /* The theme and language controls keep 8 px between them, the space touch targets need (CLAUDE.md 2.4; L-74): at 4 px they

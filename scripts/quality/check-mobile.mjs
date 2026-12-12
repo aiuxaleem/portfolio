@@ -295,7 +295,14 @@ async function touchTests() {
       await visibleOne(page, '[data-menu-open]').tap(); await pause(page, 500);
       /* The groups start closed (L-106): each is opened by a tap on its name, as a reader would, so the menu is measured at
          its longest, with every link in it. */
+      /* A closed group says what it holds (L-125), and every entry of the menu has its icon. */
+      const scent = await page.evaluate(() => [...document.querySelectorAll('[data-menu] details.menu-group')].map(d => { const h = d.querySelector('.menu-group-hint'); return { name: d.querySelector('.menu-group-name')?.textContent.trim(), open: d.open, hint: !!h && h.getBoundingClientRect().height > 0 && h.textContent.trim().length > 0, icon: !!d.querySelector('summary > .menu-icon > svg') }; }));
+      for (const g of scent) { if (!g.open && !g.hint) fail(`menu ${dev}: the closed group ${g.name} does not say what it holds`); if (!g.icon) fail(`menu ${dev}: the group ${g.name} has no icon`); }
       for (const s of await page.locator('[data-menu] details > summary').all()) { if (!(await s.evaluate(e => e.parentElement.open))) { await s.tap(); await pause(page, 150); } }
+      const tiles = await page.evaluate(() => [...document.querySelectorAll('[data-menu] .menu-nav-child')].map(a => { const r = a.getBoundingClientRect(); return { name: a.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), icon: !!a.querySelector(':scope > svg') }; }));
+      for (const t of tiles) { if (!t.icon) fail(`menu ${dev}: the tile ${t.name} has no icon`); if (t.h < 44 || t.w < 44) fail(`menu ${dev}: the tile ${t.name} is ${t.w}x${t.h}`); }
+      const hintsLeft = await page.evaluate(() => [...document.querySelectorAll('[data-menu] details[open] .menu-group-hint')].filter(h => h.getBoundingClientRect().height > 0).length);
+      if (hintsLeft) fail(`menu ${dev}: ${hintsLeft} open group(s) still show the line that says what they hold, above the tiles that show it`);
       const shut = await page.evaluate(() => [...document.querySelectorAll('[data-menu] details:not([open]) > summary')].map(s => s.textContent.trim()));
       if (shut.length) fail(`menu ${dev}: a tap did not open the group(s) ${shut.join(', ')}`);
       const res = await page.evaluate(async () => {
@@ -359,6 +366,19 @@ async function touchTests() {
         await Promise.all([page.waitForURL(u => new URL(u).pathname === href, { timeout: 30000 }).catch(() => {}), link.tap()]);
         res.navigated = new URL(page.url()).pathname === href;
         if (!res.navigated) fail(`${k}: a tap on the card link ${href} did not open it`);
+        /* The cards' icons and arrow keys (L-125): every page in a card has its icon, and with a keyboard Down from a group's
+           button opens the card on its first page, End and Home jump, and Up from the first page goes back to the button. */
+        const cards = await page.evaluate(() => [...document.querySelectorAll('[data-nav-group]')].map(g => ({ name: g.querySelector('.nav-group-button').textContent.trim(), links: g.querySelectorAll('.nav-panel-link').length, icons: g.querySelectorAll('.nav-panel-link > .nav-panel-icon > svg').length })));
+        res.cardIcons = cards;
+        for (const c of cards) if (!c.links || c.icons !== c.links) fail(`${k}: the card ${c.name} has ${c.icons} icon(s) for ${c.links} page(s)`);
+        const first = page.locator('[data-nav-group] .nav-group-button').filter({ visible: true }).first();
+        await first.focus();
+        const at = () => page.evaluate(() => { const el = document.activeElement; if (el?.classList.contains('nav-group-button')) return 'button'; const g = el?.closest('[data-nav-group]'); const links = g ? [...g.querySelectorAll('.nav-panel-link')] : []; return `${links.indexOf(el)} of ${links.length}`; });
+        const walk = []; for (const key of ['ArrowDown', 'ArrowDown', 'End', 'Home', 'ArrowUp']) { await page.keyboard.press(key); await pause(page, 120); walk.push(await at()); }
+        const n = cards[0]?.links ?? 0, want = [`0 of ${n}`, `1 of ${n}`, `${n - 1} of ${n}`, `0 of ${n}`, 'button'];
+        res.arrowKeys = walk;
+        if (walk.join('|') !== want.join('|')) fail(`${k}: the arrow keys walked the first card as ${walk.join(', ')} and not ${want.join(', ')}`);
+        await page.keyboard.press('Escape'); await pause(page, 200);
       }
       out.touch[k] = res;
       await ctx.close();

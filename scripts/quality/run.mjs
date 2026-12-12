@@ -16,7 +16,7 @@ const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const target = arg('target', 'dist');
 const quick = !!arg('quick', false);
-const PORT = 4400;
+const PORT = Number(process.env.QUALITY_PORT) || 4400; // QUALITY_PORT moves the server when another program holds 4400 (10 December 2026: another session's server did)
 const VIEW_LIMIT = 25; // minutes for one route at one size and theme
 const failures = [];
 const started = Date.now(), elapsed = since => Math.round((Date.now() - since) / 1000) + ' s';

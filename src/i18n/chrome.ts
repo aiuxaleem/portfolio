@@ -27,9 +27,9 @@ export const chrome = {
 
 /** Arabic navigation from the legacy site: only Home and case studies exist in Arabic, so the rest point at Home sections. */
 export const arNav: NavItem[] = [
-  { key: 'work', label: 'الأعمال', href: '/ar#projects' }, /* in Arabic, as the other items and the case study's breadcrumb; the English list is offered, marked as English, in the hero (L-100) */
-  { key: 'content', label: 'المحتوى', href: '/ar#content' },
-  { key: 'guides', label: 'الأدلة', href: '/ar#guides' },
-  { key: 'services', label: 'الخدمات', href: '/ar#services' },
-  { key: 'about', label: 'نبذة عني', href: '/ar#about' },
+  { key: 'work', label: 'الأعمال', href: '/ar#projects', icon: 'briefcase' }, /* in Arabic, as the other items and the case study's breadcrumb; the English list is offered, marked as English, in the hero (L-100) */
+  { key: 'content', label: 'المحتوى', href: '/ar#content', icon: 'message-square-text' },
+  { key: 'guides', label: 'الأدلة', href: '/ar#guides', icon: 'pencil-line' },
+  { key: 'services', label: 'الخدمات', href: '/ar#services', icon: 'handshake' },
+  { key: 'about', label: 'نبذة عني', href: '/ar#about', icon: 'user-round' },
 ];

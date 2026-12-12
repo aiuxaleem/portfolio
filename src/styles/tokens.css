@@ -409,7 +409,12 @@
 
   /* --- Layout --- */
   --tap-target: 44px; /* minimum hit target (CLAUDE.md 2.4) */
-  --container-max: 1200px;
+  /* Side room (owner's rule, 9 December 2026, L-124; CLAUDE.md 2.4): content never runs to the edges of a wide screen. The
+     column is 1200px at most and always leaves this much on each side beyond the gutter: nothing up to 1024px, where the
+     gutter is the margin a tablet or a phone gets, then a third of every pixel past 1024px, up to 120px. A 1280px laptop
+     had 68px beside its content and has 113px; 1366px has 142px; from 1440px the column is its full 1200px, as before. */
+  --container-side: clamp(0px, calc((100vw - 1024px) / 3), 120px); /* @kind spacing */
+  --container-max: min(1200px, calc(100vw - 2 * var(--container-side))); /* @kind spacing */
   --container-wide: 1400px;
   --container-narrow: 760px;
   --container-prose: 68ch;

@@ -81,6 +81,18 @@ groups.forEach(group => {
     setOpen(group, mouse || !isOpen(group));
   });
   group.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen(group)) { setOpen(group, false); button.focus(); } });
+  // Arrow keys walk the card (L-125): Down from the button opens it and lands on its first page, Down and Up move between
+  // the pages and stop at the ends, Up from the first goes back to the button, Home and End jump. Tab works as before.
+  group.addEventListener('keydown', e => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+    const links = [...group.querySelectorAll<HTMLElement>('.nav-panel-link')]; if (!links.length) return;
+    const at = links.indexOf(document.activeElement as HTMLElement);
+    if (at < 0 && (document.activeElement !== button || e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    if (at < 0) { setOpen(group, true); links[0].focus(); return; }
+    if (e.key === 'ArrowUp' && at === 0) { button.focus(); return; }
+    links[e.key === 'Home' ? 0 : e.key === 'End' ? links.length - 1 : Math.max(0, Math.min(links.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+  });
   group.addEventListener('focusout', e => { if (!group.contains(e.relatedTarget as Node | null) && isOpen(group)) setOpen(group, false); });
 });
 document.addEventListener('click', e => { if (!(e.target as HTMLElement).closest?.('[data-nav-group]')) shut(); });

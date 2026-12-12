@@ -18,7 +18,7 @@ A checklist for any new page, so it meets the standards in `CLAUDE.md` section 2
 ## 2. Structure
 
 - [ ] Exactly one `<h1>`. Headings go in order: no `<h3>` straight after an `<h1>`.
-- [ ] Page width comes from `.cory-container` (add `.cory-container-narrow` for a reading page). Do not hand-build a width.
+- [ ] Page width comes from `.cory-container` (add `.cory-container-narrow` for a reading page). Do not hand-build a width: on a screen 1024 px wide or more the column keeps room on both sides (CLAUDE.md 2.4, L-124), and the gate's `side-room` check fails anything read or pressed that leaves it.
 - [ ] Each section starts with `<p class="cory-overline">` and a heading.
 - [ ] Sections alternate between the page surface and the card surface (`.page-section` with `data-surface="card"`). Two card-surface sections never touch.
 - [ ] Above the fold at 1280×720 and 390×844: what the page is, one sentence of value, and one primary button. One primary button per view.

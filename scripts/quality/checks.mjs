@@ -22,6 +22,35 @@ export function pageChecks() {
   // 2.4 No horizontal scroll
   if (de.scrollWidth > iw + 1) fails.push({ check: 'horizontal-scroll', detail: `document is ${de.scrollWidth}px wide in a ${iw}px viewport` });
 
+  // 2.4 Side room (owner's rule, 9 December 2026, L-124): on a screen 1024px wide or more, nothing read or pressed inside <main>
+  //     comes closer to the screen's edge than the page's column, which is where the header's row puts the logo and the menu
+  //     button (.cory-container: --container-max and the gutter). A background or a decorative band (aria-hidden) may run edge
+  //     to edge; what a sideways scroller holds is reached by scrolling; a fixed layer and a dialog are not part of the column.
+  //     One failure a page, naming the piece that comes closest. The admin has a frame of its own and no such header row.
+  const sideRow = document.querySelector('[data-site-header] .cory-container'), sideMain = document.querySelector('main');
+  if (sideRow && sideMain && iw >= 1024) {
+    const hr = sideRow.getBoundingClientRect(), hs = getComputedStyle(sideRow);
+    const edge = Math.min(hr.left + parseFloat(hs.paddingLeft), iw - hr.right + parseFloat(hs.paddingRight));
+    const outOfColumn = el => { for (let p = el; p && p !== sideMain; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.position === 'fixed' || /(auto|scroll)/.test(cs.overflowX) || p.matches('[aria-hidden="true"], .cory-visually-hidden, dialog, [role="dialog"], [hidden]')) return true; } return false; };
+    let worst = null;
+    // Only what shows counts: a piece is measured inside every ancestor that clips it (a picture's blurred backdrop is wider than
+    // its frame, and the frame cuts it).
+    const take = (r, el, what) => {
+      let left = r.left, right = r.right;
+      for (let p = el.parentElement; p && p !== sideMain.parentElement; p = p.parentElement) { if (/(hidden|clip)/.test(getComputedStyle(p).overflowX)) { const pr = p.getBoundingClientRect(); left = Math.max(left, pr.left); right = Math.min(right, pr.right); } }
+      if (right - left < 2 || r.height < 2) return;
+      const room = Math.min(left, iw - right); if (room < edge - 1.5 && (!worst || room < worst.room)) worst = { room, what, el };
+    };
+    const sideWalker = document.createTreeWalker(sideMain, NodeFilter.SHOW_TEXT);
+    while (sideWalker.nextNode()) {
+      const node = sideWalker.currentNode; if (!node.nodeValue.trim()) continue;
+      const el = node.parentElement; if (!el || !visible(el) || el.closest('script, style, template, noscript') || outOfColumn(el)) continue;
+      const range = document.createRange(); range.selectNodeContents(node); for (const r of range.getClientRects()) take(r, el, `"${node.nodeValue.trim().slice(0, 40)}"`);
+    }
+    sideMain.querySelectorAll('a[href], button, input, select, textarea, summary, img, video, iframe').forEach(el => { if (!visible(el) || outOfColumn(el)) return; take(el.getBoundingClientRect(), el, el.tagName === 'IMG' ? 'the picture ' + (el.currentSrc || el.src).split('/').pop() : `"${label(el)}"`); });
+    if (worst) fails.push({ check: 'side-room', detail: `${worst.what} is ${Math.max(0, Math.round(worst.room))}px from the screen's edge, inside the ${Math.round(edge)}px the page's column keeps, in ${where(worst.el)}` });
+  }
+
   // 2.3 No clipped or off-screen text
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const seen = new Set();

@@ -297,6 +297,11 @@
     @starting-style { :root:not([data-nav-ready]) .nav-group:hover > .nav-panel { opacity: 0; translate: 0 calc(-1 * var(--space-2)); } }
   }
   .nav-panel-list > li { transition: opacity var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out); }
+  /* A page's icon in the header's card and a group's in the phone menu (L-125) lean and grow a little when the row is
+     pointed at or focused, on the spring the tile icons of Home use. */
+  :is(.nav-panel-icon, .menu-icon) > svg { transition: rotate var(--duration-spring-pop) var(--ease-spring-pop), scale var(--duration-spring-pop) var(--ease-spring-pop); }
+  .nav-panel-link:focus-visible .nav-panel-icon > svg, :is(.menu-group-summary, .menu-nav-link):focus-visible .menu-icon > svg { rotate: -8deg; scale: 1.1; }
+  @media (hover: hover) { .nav-panel-link:hover .nav-panel-icon > svg { rotate: -8deg; scale: 1.1; } }
   .nav-panel-list > li:nth-child(2) { transition-delay: var(--stagger-menu); }
   .nav-panel-list > li:nth-child(3) { transition-delay: calc(2 * var(--stagger-menu)); }
   .nav-panel-list > li:nth-child(4) { transition-delay: calc(3 * var(--stagger-menu)); }

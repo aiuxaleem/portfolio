@@ -34,11 +34,11 @@ export const SUB_SITES: Record<SubSite, SubSiteConfig> = {
     key: 'job', prefix: '/job', label: 'For hiring managers',
     origin: ON_DOMAIN ? 'https://job.aiuxaleem.com' : JOB_LIVE, live: JOB_LIVE,
     nav: [
-      { key: 'home', label: 'Home', href: '/' },
-      { key: 'case-studies', label: 'Case studies', href: '/case-studies' },
-      { key: 'work', label: 'Projects', href: '/work' },
-      { key: 'experience', label: 'Experience', href: '/experience' },
-      { key: 'resume', label: 'Resume', href: '/resume' },
+      { key: 'home', label: 'Home', href: '/', icon: 'house' },
+      { key: 'case-studies', label: 'Case studies', href: '/case-studies', icon: 'book-open' },
+      { key: 'work', label: 'Projects', href: '/work', icon: 'briefcase' },
+      { key: 'experience', label: 'Experience', href: '/experience', icon: 'milestone' },
+      { key: 'resume', label: 'Resume', href: '/resume', icon: 'file-text' },
     ],
     cta: { label: "Let's talk", href: '/contact' },
     footer: [
@@ -51,11 +51,11 @@ export const SUB_SITES: Record<SubSite, SubSiteConfig> = {
     key: 'clients', prefix: '/clients', label: 'For clients',
     origin: ON_DOMAIN ? 'https://clients.aiuxaleem.com' : CLIENTS_LIVE, live: CLIENTS_LIVE,
     nav: [
-      { key: 'home', label: 'Services', href: '/' },
-      { key: 'case-studies', label: 'Case studies', href: '/case-studies' },
-      { key: 'work', label: 'Projects', href: '/work' },
+      { key: 'home', label: 'Services', href: '/', icon: 'handshake' },
+      { key: 'case-studies', label: 'Case studies', href: '/case-studies', icon: 'book-open' },
+      { key: 'work', label: 'Projects', href: '/work', icon: 'briefcase' },
       /* The UX Library and AI tools are in the footer's Resources column, not the header (L-111, as on the main site). */
-      { key: 'about', label: 'About', href: '/about' },
+      { key: 'about', label: 'About', href: '/about', icon: 'user-round' },
     ],
     cta: { label: "Let's talk", href: '/contact' },
     footer: [
