@@ -149,7 +149,11 @@
       "art": "product",
       "proof": "WebClonerDS",
       "proofKind": "practice",
-      "href": "/work/webclonerds"
+      "href": "/work/webclonerds",
+      "titleAr": "بناء منتجات الذكاء الاصطناعي وتصميمها",
+      "layerAr": "المنتج",
+      "bodyAr": "أصمّم منتجات الذكاء الاصطناعي من أولها إلى آخرها: المسار والحالات وإشارات الثقة، حتى نسخة تعمل فعلًا.",
+      "proofAr": "WebClonerDS"
     },
     {
       "title": "Agentic AI",
@@ -158,7 +162,11 @@
       "art": "agent",
       "proof": "Redesign playbook",
       "proofKind": "practice",
-      "href": "/case-studies/website-redesign-playbook"
+      "href": "/case-studies/website-redesign-playbook",
+      "titleAr": "الذكاء الاصطناعي الوكيلي",
+      "layerAr": "الوكيل",
+      "bodyAr": "أصمّم طريقة عمل الوكلاء لصالح الناس: الخطة التي يتبعونها، والمواضع التي يتوقفون عندها، والموافقة قبل كل خطوة.",
+      "proofAr": "دليل إعادة التصميم"
     },
     {
       "title": "AI automation",
@@ -167,7 +175,11 @@
       "art": "workflow",
       "proof": "AI ad reel pipeline",
       "proofKind": "practice",
-      "href": "/case-studies/ai-ad-reel-pipeline"
+      "href": "/case-studies/ai-ad-reel-pipeline",
+      "titleAr": "الأتمتة بالذكاء الاصطناعي",
+      "layerAr": "سير العمل",
+      "bodyAr": "أؤتمت العمل المتكرر بسلاسل من الوكلاء، مثل إعلان فيديو قصير بهوية العلامة يُنجَز في ساعات، ويوافق شخص على كل مرحلة منه.",
+      "proofAr": "سلسلة إعلانات الفيديو بالذكاء الاصطناعي"
     },
     {
       "title": "Prompt engineering",
@@ -176,7 +188,11 @@
       "art": "prompt",
       "proof": "Iterative prompting",
       "proofKind": "practice",
-      "href": "/case-studies/iterative-prompting-design-method"
+      "href": "/case-studies/iterative-prompting-design-method",
+      "titleAr": "هندسة الأوامر",
+      "layerAr": "التعليمات",
+      "bodyAr": "أكتب الأوامر كما تُكتب المواصفات، بدور ونطاق ومعيار جودة واختبار، فيُقاس كل تغيير ولا يُخمَّن.",
+      "proofAr": "الأوامر التكرارية"
     },
     {
       "title": "LLM integration",
@@ -185,7 +201,11 @@
       "art": "model",
       "proof": "LinkedIn post generator",
       "proofKind": "practice",
-      "href": "/work/al-linkedin-gen"
+      "href": "/work/al-linkedin-gen",
+      "titleAr": "دمج النماذج اللغوية الكبيرة",
+      "layerAr": "النموذج",
+      "bodyAr": "أدمج النماذج اللغوية في المنتجات: استدعاء الواجهة البرمجية، وإجابة منظّمة تقرؤها الواجهة، وحالة لما يكون النموذج غير متأكد.",
+      "proofAr": "مولّد منشورات LinkedIn"
     },
     {
       "title": "RAG systems",
@@ -194,7 +214,11 @@
       "art": "knowledge",
       "proof": "Multimodal RAG with Gemini",
       "proofKind": "study",
-      "href": "/about#courses"
+      "href": "/about#courses",
+      "titleAr": "أنظمة RAG",
+      "layerAr": "المعرفة",
+      "bodyAr": "أتممت دورة في الاسترجاع: كيف يجد النموذج المقطع الصحيح في مستندات الفريق ويستشهد به ليتحقق منه شخص.",
+      "proofAr": "RAG متعدد الوسائط مع Gemini"
     },
     {
       "title": "Python development",
@@ -203,7 +227,11 @@
       "art": "code",
       "proof": "Reel to LinkedIn post",
       "proofKind": "practice",
-      "href": "/skills#skill-reel-to-linkedin-post"
+      "href": "/skills#skill-reel-to-linkedin-post",
+      "titleAr": "التطوير بلغة Python",
+      "layerAr": "الأدوات",
+      "bodyAr": "أكتب Python لأدواتي، مثل نصوص برمجية تحوّل لقطات الفيديو وتعليقاته إلى صور، وأجمعها في مهارات.",
+      "proofAr": "من فيديو قصير إلى منشور LinkedIn"
     }
   ],
   "aiWorkflow": [

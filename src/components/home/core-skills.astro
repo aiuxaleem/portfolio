@@ -20,7 +20,12 @@
    all seven are in view at once and a tap brings its card.
    The skills come from src/content/site/profile.json (coreSkills, editable in the admin), which the resume reads too.
    States: a skill without a drawing, a layer or a link keeps its other parts (partial); with no skills the section is not
-   drawn (empty; /_states-home shows the note). Built from the site's tokens, tiles and drawing vocabulary only. */
+   drawn (empty; /_states-home shows the note). Built from the site's tokens, tiles and drawing vocabulary only.
+   L-128 (owner request, 13 December 2026: "add the section to the Arabic Home and landing pages"): `lang="ar"` gives the
+   Arabic Home its words (each skill's Arabic fields in the profile; a skill without them keeps its English words, marked
+   lang="en"; links to English pages say so, as markEnglishLinks does on the snapshot), and `index` gives the audience
+   sites' head: the numbered pill and the statement heading of landing/landing-section.astro, on the band of glass with
+   `surface="card"`, so the section keeps those pages' rhythm. */
 import '../../styles/art.css';
 import Button from '../ui/button.astro';
 import { profile } from '../../content/profile';
@@ -33,13 +38,25 @@ interface Props {
   skills?: CoreSkillInput[];
   title?: string;
   lead?: string;
+  /** The Arabic Home: Arabic words, each skill's Arabic fields where it has them. */
+  lang?: 'en' | 'ar';
+  /** The audience sites: the section's number on the page ("04"), shown as the landing sections' pill before the overline. */
+  index?: string;
+  /** The audience sites' band of glass (.page-section[data-surface="card"]). */
+  surface?: 'card';
 }
-const {
-  fixture,
-  skills = profile.coreSkills,
-  title = 'From the person to the code',
-  lead = 'One skill for each layer of an AI product, from what a person sees down to the code and tools beneath it.',
-} = Astro.props;
+const { fixture, skills = profile.coreSkills, lang = 'en', index, surface } = Astro.props;
+const ar = lang === 'ar';
+const T = ar
+  ? { overline: 'مهارات الذكاء الاصطناعي الأساسية', title: 'من الإنسان إلى الشيفرة', lead: 'مهارة لكل طبقة من طبقات منتج الذكاء الاصطناعي، من أول ما يراه الإنسان حتى الشيفرة والأدوات التي تعمل تحته.', practice: 'في الممارسة', study: 'دراسة', row: 'مهارات الذكاء الاصطناعي الأساسية، مرّر جانبًا لرؤية المزيد', english: ' (بالإنجليزية)' }
+  : { overline: 'Core AI skills', title: 'From the person to the code', lead: 'One skill for each layer of an AI product, from what a person sees down to the code and tools beneath it.', practice: 'In practice', study: 'Studied', row: 'Core AI skills, scroll sideways for more', english: '' };
+const { title = T.title, lead = T.lead } = Astro.props;
+/* A skill's words in the page's language; in Arabic a field without its Arabic words shows the English ones, marked lang="en". */
+const words = (s: CoreSkillInput) => {
+  const pick = (a: string | undefined, e: string | undefined) => (ar && a ? { text: a, lang: undefined } : { text: e ?? '', lang: ar && e ? 'en' : undefined });
+  return { title: pick(s.titleAr, s.title), layer: pick(s.layerAr, s.layer), body: pick(s.bodyAr, s.body), proof: pick(s.proofAr, s.proof) };
+};
+const W = skills.map(words);
 const id = (s: string) => (fixture ? `${s}-${fixture}` : s);
 const Tag: any = fixture ? 'div' : 'section';
 const n = skills.length;
@@ -53,32 +70,32 @@ const ARROW = '<svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fil
 const depth = (k: number) => `--depth: ${Math.round(12 + (k * 60) / Math.max(1, n - 1))}%`;
 ---
 {n > 0 && (
-  <Tag id={id('core-skills')} data-section={fixture ? undefined : ''} data-core-skills="" aria-labelledby={fixture ? undefined : id('core-skills-title')} class="cs">
+  <Tag id={id('core-skills')} data-section={fixture ? undefined : ''} data-core-skills="" aria-labelledby={fixture ? undefined : id('core-skills-title')} class:list={['cs', { 'page-section cs-landing': index }]} data-surface={surface}>
     <div class="cory-container cs-inner">
       <div class="cs-side">
         <div class="cs-head">
-          <p class="cory-overline" style="margin: 0;">Core AI skills</p>
-          <h2 id={id('core-skills-title')} class="page-h2">{title}</h2>
+          <p class="cory-overline cs-overline" style="margin: 0;">{index && <bdi class="cs-pill" aria-hidden="true">{index}</bdi>}<span>{T.overline}</span></p>
+          <h2 id={id('core-skills-title')} class="page-h2 cs-h2">{title}</h2>
           <p class="cs-lead">{lead}</p>
         </div>
         <div class="cs-stack">
           <ol class="cs-index" role="list">
-            {skills.map((s, i) => <li style={depth(i)}><a href={`#${id(`core-skill-${i + 1}`)}`} data-index-link={i}><svg class="cs-plates" viewBox="0 0 120 34" width="120" height="34" aria-hidden="true" focusable="false"><path class="cs-plate-side" d="M4 14v6L60 32L116 20v-6L60 26z" /><path class="cs-plate" d="M4 14L60 2L116 14L60 26z" /></svg><bdi class="cs-num">{num(i)}</bdi><span class="cs-ix-text">{s.layer && <span class="cs-ix-layer">{s.layer}</span>}<span class="cs-ix-title">{s.title}</span></span></a></li>)}
+            {skills.map((s, i) => <li style={depth(i)}><a href={`#${id(`core-skill-${i + 1}`)}`} data-index-link={i}><svg class="cs-plates" viewBox="0 0 120 34" width="120" height="34" aria-hidden="true" focusable="false"><path class="cs-plate-side" d="M4 14v6L60 32L116 20v-6L60 26z" /><path class="cs-plate" d="M4 14L60 2L116 14L60 26z" /></svg><bdi class="cs-num">{num(i)}</bdi><span class="cs-ix-text">{W[i].layer.text && <span class="cs-ix-layer" lang={W[i].layer.lang}>{W[i].layer.text}</span>}<span class="cs-ix-title" lang={W[i].title.lang}>{W[i].title.text}</span></span></a></li>)}
           </ol>
         </div>
       </div>
       <div data-cq class="cs-main">
-        <ol class="cs-list" role="list" data-reveal-group="" data-scroll-row="Core AI skills, scroll sideways for more">
+        <ol class="cs-list" role="list" data-reveal-group="" data-scroll-row={T.row}>
           {skills.map((s, i) => (
             <li id={id(`core-skill-${i + 1}`)} class="cs-row" data-skill-row={i}>
               {s.art && <div class="art-canvas section-art cs-art" aria-hidden="true" data-glow={i % 4}><svg viewBox="0 0 240 100" width="240" height="100" focusable="false" set:html={CORE_SKILL_DRAWINGS[s.art]} /></div>}
               <div class="cs-words">
-                <p class="cs-layer" style={depth(i)}><svg class="cs-mark" viewBox="0 0 30 18" width="30" height="18" aria-hidden="true" focusable="false"><path class="cs-plate-side" d="M2 7v3L15 16L28 10v-3L15 13z" /><path class="cs-plate" d="M2 7L15 1L28 7L15 13z" /></svg><bdi class="cs-num">{num(i)}</bdi><span class="cs-of" aria-hidden="true">/{total}</span>{s.layer && <span class="cs-layer-name">{s.layer}</span>}</p>
-                <h3>{s.title}</h3>
-                {s.body && <p class="cs-body">{s.body}</p>}
-                {s.proof && (s.href
-                  ? <p class="cs-proof"><Button variant="ghost" size="sm" href={s.href}>{s.proofKind === 'study' ? 'Studied' : 'In practice'}: {s.proof}<Fragment slot="icon-right" set:html={ARROW} /></Button></p>
-                  : <p class="cs-proof cs-proof-text">{s.proofKind === 'study' ? 'Studied' : 'In practice'}: {s.proof}</p>)}
+                <p class="cs-layer" style={depth(i)}><svg class="cs-mark" viewBox="0 0 30 18" width="30" height="18" aria-hidden="true" focusable="false"><path class="cs-plate-side" d="M2 7v3L15 16L28 10v-3L15 13z" /><path class="cs-plate" d="M2 7L15 1L28 7L15 13z" /></svg><bdi class="cs-num">{num(i)}</bdi><span class="cs-of" aria-hidden="true">/{total}</span>{W[i].layer.text && <span class="cs-layer-name" lang={W[i].layer.lang}>{W[i].layer.text}</span>}</p>
+                <h3 lang={W[i].title.lang}>{W[i].title.text}</h3>
+                {W[i].body.text && <p class="cs-body" lang={W[i].body.lang}>{W[i].body.text}</p>}
+                {W[i].proof.text && (s.href
+                  ? <p class="cs-proof"><Button variant="ghost" size="sm" href={s.href} hreflang={ar ? 'en' : undefined}>{ar ? <span>{s.proofKind === 'study' ? T.study : T.practice}: <span lang={W[i].proof.lang}>{W[i].proof.text}</span><span class="cory-visually-hidden">{T.english}</span></span> : <Fragment>{s.proofKind === 'study' ? T.study : T.practice}: {W[i].proof.text}</Fragment>}<Fragment slot="icon-right" set:html={ARROW} /></Button></p>
+                  : <p class="cs-proof cs-proof-text">{s.proofKind === 'study' ? T.study : T.practice}: {W[i].proof.lang ? <span lang={W[i].proof.lang}>{W[i].proof.text}</span> : W[i].proof.text}</p>)}
               </div>
             </li>
           ))}
@@ -94,6 +111,13 @@ const depth = (k: number) => `--depth: ${Math.round(12 + (k * 60) / Math.max(1, 
 
 <style>
   .cs { position: relative; padding-block: var(--section-y); border-block-start: 1px solid var(--border-subtle); }
+  /* The audience sites (L-128): their sections' head, as landing/landing-section.astro draws it (the numbered pill, the
+     statement heading), and no rule above: their bands of glass divide the sections. */
+  .cs-landing { border-block-start: 0; }
+  .cs-overline { display: inline-flex; align-items: center; gap: var(--space-3); }
+  .cs-pill { display: inline-grid; place-items: center; min-inline-size: 2.6em; padding: 2px var(--space-2); border-radius: var(--radius-pill); border: 1px solid var(--border-default); font-family: var(--font-mono); font-size: var(--text-mono-sm); letter-spacing: 0; color: var(--text-muted); }
+  .cs-landing .cs-h2 { max-inline-size: 14ch; font-size: var(--text-fluid-statement); line-height: var(--leading-tight); overflow-wrap: anywhere; }
+  .cs-landing .cs-lead { color: var(--text-muted); }
   .cs-inner { display: grid; gap: var(--space-10); }
   .cs-side, .cs-head { display: grid; gap: var(--space-3); min-inline-size: 0; align-content: start; }
   .cs-side { gap: var(--space-8); }
@@ -151,6 +175,9 @@ const depth = (k: number) => `--depth: ${Math.round(12 + (k * 60) / Math.max(1, 
   .cs-body { margin: 0; font-size: var(--text-body-md); line-height: var(--leading-relaxed); color: var(--text-body); text-wrap: pretty; overflow-wrap: anywhere; }
   .cs-layer { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-subtle); overflow-wrap: anywhere; }
   .cs-of { margin-inline-start: calc(-1 * var(--space-2)); }
+  /* Right to left, "01/07" still reads as one figure, number first: the total goes before the number in the line's order. */
+  :global([dir="rtl"]) .cs-mark { order: -2; }
+  :global([dir="rtl"]) .cs-of { order: -1; direction: ltr; unicode-bidi: isolate; } /* "/07" keeps its slash in front, so the pair reads 01/07 as a date does in Arabic text; left to right, its own start margin still pulls it to the number */
   /* The row's own plate, at its depth in the stack, so the stack reads at every width and a row matches its layer in the index. */
   .cs-mark { align-self: center; flex: none; inline-size: 1.875rem; block-size: auto; overflow: visible; }
   .cs-proof { margin: 0; }

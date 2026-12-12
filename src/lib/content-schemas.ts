@@ -436,6 +436,11 @@ const coreSkill = z.object({
   /** What the proof is: work that shows the skill ("In practice") or a course taken in it ("Studied"). */
   proofKind: z.enum(['practice', 'study']).default('practice'),
   href: z.string().regex(/^(\/[^\s]*)?$/, 'A page of this site, starting with /, or leave empty').default(''),
+  /** The Arabic Home's words for the same skill (L-128); a skill without them shows its English words there, marked as English. */
+  titleAr: z.string().default(''),
+  layerAr: z.string().default(''),
+  bodyAr: z.string().default(''),
+  proofAr: z.string().default(''),
 });
 export type CoreSkill = z.infer<typeof coreSkill>;
 /** A skill as written, before the schema fills in its defaults (the fixtures on /_states-home). */

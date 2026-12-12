@@ -1,6 +1,6 @@
 ---
 /* The resume on the website for hiring managers (docs/SITES.md): a first screen with the resume's first lines drawn as a sheet
-   beside the words, then the same sections as the main site's /resume (summary, experience, expertise, tools, education,
+   beside the words, then the same sections as the main site's /resume (summary, core AI skills (L-128), experience, expertise, tools, education,
    certifications). Every fact comes from the profile, site settings and the certifications collection. */
 import PageLayout from '../../layouts/page-layout.astro';
 import SiteHero from '../../components/sites/site-hero.astro';
@@ -17,7 +17,7 @@ const open = resumePdf
   : { label: resumeExternal ? 'Open on Google Drive' : 'Download resume', href: resumeFileUrl, newTab: resumeExternal };
 const stack = await resumeCards();
 ---
-<PageLayout hideCta title="Resume · Aleem, for hiring managers" description={`Resume of ${site.name}, ${profile.headline}: experience at Colaberry, NTT DATA and Teqsar, expertise, tools and certifications.`} page="resume" ogType="profile" jsonLd={[personLd()]} bg="grid" mainStyle="outline: none; overflow: clip;">
+<PageLayout hideCta title="Resume · Aleem, for hiring managers" description={`Resume of ${site.name}, ${profile.headline}: experience at Colaberry, NTT DATA and Teqsar, core AI skills, expertise, tools and certifications.`} page="resume" ogType="profile" jsonLd={[personLd()]} bg="grid" mainStyle="outline: none; overflow: clip;">
   <SiteHero id="resume" overline="Resume" title={site.name} lead={`${profile.headline}. ${site.location}, on GCC hours. ${availabilityLine}.`} primary={open} secondary={{ label: 'Email me', href: `mailto:${site.email}` }}>
     <ul slot="after" class="resume-contact">
       <li><a href={`mailto:${site.email}`}><bdi>{site.email}</bdi><span class="cory-visually-hidden"> (opens your email app)</span></a></li>
@@ -29,6 +29,7 @@ const stack = await resumeCards();
 
   <article class="cory-container cory-container-narrow resume-page" aria-label="Resume" style="position: relative; padding-block: var(--space-8) var(--section-y);">
     <section class="resume-block" aria-labelledby="cv-summary"><h2 id="cv-summary">Summary</h2><div><p>{profile.positioning}</p>{profile.summary.map(p => <p>{p}</p>)}</div></section>
+    {profile.coreSkills.length > 0 && <section class="resume-block" aria-labelledby="cv-core-ai"><h2 id="cv-core-ai">Core AI skills</h2><div><ul style="display: grid; gap: var(--space-4);">{profile.coreSkills.map(s => <li><p><strong style="color: var(--text-strong);">{s.title}.</strong> {s.body}</p></li>)}</ul></div></section>}
     <section class="resume-block" aria-labelledby="cv-experience"><h2 id="cv-experience">Experience</h2><div><Career level={3} /></div></section>
     <section class="resume-block" aria-labelledby="cv-expertise"><h2 id="cv-expertise">Expertise</h2><div><ul style="display: grid; gap: var(--space-4);">{profile.expertise.map(e => <li><p><strong style="color: var(--text-strong);">{e.title}.</strong> {e.body}</p></li>)}</ul></div></section>
     <section class="resume-block" aria-labelledby="cv-tools"><h2 id="cv-tools">Tools</h2><div><ul class="tool-list">{profile.tools.map(t => <li><span class="ui-badge">{t}</span></li>)}</ul></div></section>

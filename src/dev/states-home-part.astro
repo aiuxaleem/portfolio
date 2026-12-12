@@ -124,6 +124,16 @@ const note = 'margin: 0; font-size: var(--text-body-sm); color: var(--text-muted
         ]} />
         <CoreSkills fixture={`states-empty-${theme}`} skills={[]} />
         <div class="cory-container" style="padding-block: var(--space-12) 0; display: grid; gap: var(--space-4);">
+          <h2 style={h2}>Core AI skills: the Arabic Home and the audience sites</h2>
+          <p style={note}>Arabic (L-128), right to left: the seven skills with their Arabic words, then partial: a skill with no Arabic words keeps its English ones, marked as English, and a link to an English page says so to a screen reader. Then the audience sites' head: the numbered pill, the statement heading, on the band of glass.</p>
+        </div>
+        <div lang="ar" dir="rtl"><CoreSkills fixture={`states-ar-${theme}`} lang="ar" /></div>
+        <div lang="ar" dir="rtl"><CoreSkills fixture={`states-ar-partial-${theme}`} lang="ar" skills={[
+          { title: 'Fixture skill with no Arabic words', layer: 'The agent', body: 'Its English words show, marked as English.', art: 'agent', proof: 'Redesign playbook', href: '/case-studies/website-redesign-playbook' },
+          { title: 'Fixture skill', titleAr: 'مهارة تجريبية', layer: 'The model', layerAr: 'النموذج', body: 'English brief', bodyAr: 'مهارة بكلماتها العربية كلها، ودليلها دورة.', art: '', proof: 'A course', proofAr: 'دورة', proofKind: 'study', href: '/about#courses' },
+        ]} /></div>
+        <CoreSkills fixture={`states-landing-${theme}`} index="04" surface="card" />
+        <div class="cory-container" style="padding-block: var(--space-12) 0; display: grid; gap: var(--space-4);">
           <h2 style={h2}>Home: In public</h2>
           <p style={note}>With fixtures first (a 120-⁠character video and post title, an unbroken string, a video with no poster or date), then empty: no channel set (each says it is opening soon and is not a link), no video and no post (each group says why and where to look).</p>
         </div>

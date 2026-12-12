@@ -4,7 +4,8 @@
    Services snapshot with a new first screen; the offer is now read from that snapshot as data (lib/services-content.ts), so
    /services and this page still say the same thing. In order: the hero over the live field with the index of the three
    services, the idea (what a model produces, made something a person can check), the three services with their fit, what
-   you get and the proof, the numbers, the case studies, the four moves of the process, the questions before you write, then the call. The website for hiring managers is
+   you get and the proof, the numbers, the case studies, the core AI skills with the work that shows each (L-128, 13 December 2026; on the band of glass, so the
+   process and the questions after it take the other surface in turn), the four moves of the process, the questions before you write, then the call. The website for hiring managers is
    named once, in the questions, besides the bar of websites at the top: a founder read three invitations to it as "he wants
    a full-time job" (usability test, 29 November 2026, L-99). */
 import PageLayout from '../../layouts/page-layout.astro';
@@ -18,6 +19,7 @@ import LandingFigures from '../../components/landing/landing-figures.astro';
 import LandingRows from '../../components/landing/landing-rows.astro';
 import LandingSteps from '../../components/landing/landing-steps.astro';
 import LandingFaq from '../../components/landing/landing-faq.astro';
+import CoreSkills from '../../components/home/core-skills.astro';
 import Button from '../../components/ui/button.astro';
 import ContactBlock from '../../components/profile/contact-block.astro';
 import { site } from '../../content/site';
@@ -67,11 +69,13 @@ const call = { label: 'Book a 15-⁠min call', href: site.calendarUrl, newTab: t
     </LandingSection>
   )}
 
-  <LandingSection id="services-process" art="fourMoves" anchor="process" index="04" overline="How I work" title={processTitle} lead={processLead} surface="card">
+  <CoreSkills index="04" surface="card" />
+
+  <LandingSection id="services-process" art="fourMoves" anchor="process" index="05" overline="How I work" title={processTitle} lead={processLead}>
     <LandingSteps steps={steps} />
   </LandingSection>
 
-  <LandingSection id="services-faq" index="05" overline="Good to know" title="Before you write" split art="askFirst">
+  <LandingSection id="services-faq" index="06" overline="Good to know" title="Before you write" split art="askFirst" surface="card">
     <LandingFaq items={questions} />
   </LandingSection>
 

@@ -3,7 +3,8 @@
    18 November 2026 (owner request, L-83: "modern, awwwards-worthy … GSAP and/or Three.js"; brand kept, layout new, the
    field a hand-written shader). Everything a recruiter or a hiring manager screens for, in the order they screen: who, what
    level, where and what for (the hero with its four facts over the live field), the idea of the work (two users), the case
-   studies (a stack of wide cards), the numbers with their sources, what he brings, the experience in short, the
+   studies (a stack of wide cards), the numbers with their sources, what he brings, his core AI skills with the work that
+   shows each (L-128, 13 December 2026; on the band of glass, so the sections after it take the other surface in turn), the experience in short, the
    certifications, how he works and what he will ask, then the call. No client offer: the band before the call leads to the
    website for clients. Every fact comes from the profile, the site settings and the case studies. */
 import PageLayout from '../../layouts/page-layout.astro';
@@ -16,6 +17,7 @@ import { caseInsidePictures } from '../../lib/site-stacks';
 import LandingFigures from '../../components/landing/landing-figures.astro';
 import LandingRows from '../../components/landing/landing-rows.astro';
 import Career from '../../components/profile/career.astro';
+import CoreSkills from '../../components/home/core-skills.astro';
 import Certifications from '../../components/profile/certifications.astro';
 import ContactBlock from '../../components/profile/contact-block.astro';
 import DoorSwitch from '../../components/sites/door-switch.astro';
@@ -82,16 +84,18 @@ const heroStatus = site.availability.notice ? `${site.availability.label} · Not
     <LandingRows rows={profile.expertise.map(e => ({ title: e.title, body: e.body }))} />
   </LandingSection>
 
-  <LandingSection id="hiring-career" art="careerSpan" index="04" overline="Work experience" title="Enterprise UX to AI product design" lead="Newest first. Each role, with what it shipped, is on the Experience page." surface="card">
+  <CoreSkills index="04" surface="card" />
+
+  <LandingSection id="hiring-career" art="careerSpan" index="05" overline="Work experience" title="Enterprise UX to AI product design" lead="Newest first. Each role, with what it shipped, is on the Experience page.">
     <Career highlights={false} />
     <a data-link class="post-back hiring-all" href="/experience"><span>The full experience, with what each role shipped</span><svg data-dir-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
   </LandingSection>
 
-  <LandingSection id="hiring-certs" art="certs" index="05" overline="Learning" title="Certifications" lead="Verified certificates and the ones in progress. The full list is on the Experience page.">
+  <LandingSection id="hiring-certs" art="certs" index="06" surface="card" overline="Learning" title="Certifications" lead="Verified certificates and the ones in progress. The full list is on the Experience page.">
     <Certifications only={['in-progress', 'verified']} />
   </LandingSection>
 
-  <LandingSection id="hiring-how" art="conversation" index="06" overline="How I work" title="Where I do my best work, and what I'll ask you" lead="Hiring is a decision on both sides. These are the conditions I do my best work in, and the questions I bring to a first call." surface="card">
+  <LandingSection id="hiring-how" art="conversation" index="07" overline="How I work" title="Where I do my best work, and what I'll ask you" lead="Hiring is a decision on both sides. These are the conditions I do my best work in, and the questions I bring to a first call.">
     <div class="hiring-how">
       <LandingRows rows={conditions.map(([t, b]) => ({ title: t, body: b }))} />
       <div class="project-cta hiring-ask" role="region" aria-labelledby="hiring-ask-title">
