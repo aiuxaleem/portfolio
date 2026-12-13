@@ -48,8 +48,8 @@ interface Props {
 const { fixture, skills = profile.coreSkills, lang = 'en', index, surface } = Astro.props;
 const ar = lang === 'ar';
 const T = ar
-  ? { overline: 'مهارات الذكاء الاصطناعي الأساسية', title: 'من الإنسان إلى الشيفرة', lead: 'مهارة لكل طبقة من طبقات منتج الذكاء الاصطناعي، من أول ما يراه الإنسان حتى الشيفرة والأدوات التي تعمل تحته.', practice: 'في الممارسة', study: 'دراسة', row: 'مهارات الذكاء الاصطناعي الأساسية، مرّر جانبًا لرؤية المزيد', english: ' (بالإنجليزية)' }
-  : { overline: 'Core AI skills', title: 'From the person to the code', lead: 'One skill for each layer of an AI product, from what a person sees down to the code and tools beneath it.', practice: 'In practice', study: 'Studied', row: 'Core AI skills, scroll sideways for more', english: '' };
+  ? { overline: 'مهاراتي الأساسية في الذكاء الاصطناعي – 2027', title: 'من الإنسان إلى الشيفرة', lead: 'مهارة لكل طبقة من طبقات منتج الذكاء الاصطناعي، من أول ما يراه الإنسان حتى الشيفرة والأدوات التي تعمل تحته.', practice: 'في الممارسة', study: 'دراسة', row: 'مهاراتي الأساسية في الذكاء الاصطناعي – 2027، مرّر جانبًا لرؤية المزيد', english: ' (بالإنجليزية)' }
+  : { overline: 'My Core AI Skills – 2027', title: 'From the person to the code', lead: 'One skill for each layer of an AI product, from what a person sees down to the code and tools beneath it.', practice: 'In practice', study: 'Studied', row: 'My Core AI Skills – 2027, scroll sideways for more', english: '' };
 const { title = T.title, lead = T.lead } = Astro.props;
 /* A skill's words in the page's language; in Arabic a field without its Arabic words shows the English ones, marked lang="en". */
 const words = (s: CoreSkillInput) => {
