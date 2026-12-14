@@ -1,0 +1,113 @@
+---
+/* One skill on Resources > Latest Skills (owner request, 13 December 2026, L-130), as a section of its own so it can be
+   linked to (#its-id) from Home's preview and the page's index:
+   - beside the words (from 960 px of container; stacked below): its number and the day it was added, the maker's mark,
+     name and maker, what it does, why a designer should know it, what to check first, its badges, and its two links
+     (where it is published, and the maker's docs);
+   - in a panel: the install line and a first command, each with a Copy button, and what is inside, in the maker's own
+     groups, by name.
+   Everything optional is left out when the entry has none (partial state on /_states); the words are the entry's own,
+   neutral by the owner's choice. One section call to action, so it is secondary (L-59). */
+import Button from '../ui/button.astro';
+import CodeBlock from '../content/code-block.astro';
+import { type Skill, skillCategoryLabel, hostOf, skillDay } from '../../lib/skills';
+import { cardIcon, SKILL_ICONS, SKILL_ITEM_ICONS, CARD_ICON_PATHS } from '../cards/card-icons';
+
+interface Props {
+  skill: Skill;
+  /** Its place in the list, from 1. */
+  index: number;
+  /** The section's surface, alternating down the page. */
+  surface?: 'card';
+  /** On /_states: ids made unique and the block is not a landmark. */
+  fixture?: string;
+}
+const { skill, index, surface, fixture } = Astro.props;
+const d = skill.data;
+const id = fixture ? `${skill.id}-${fixture}` : skill.id;
+const Tag: any = fixture ? 'div' : 'section';
+const host = hostOf(d.source);
+const docsHost = hostOf(d.docs);
+const icon = CARD_ICON_PATHS[SKILL_ITEM_ICONS[skill.id] ?? ''] ?? cardIcon(SKILL_ICONS, d.category);
+const num = String(index).padStart(2, '0');
+const hasPanel = Boolean(d.install || d.tryFirst || d.inside.length);
+---
+<Tag id={id} class="page-section ls-skill" data-surface={surface} aria-labelledby={fixture ? undefined : `${id}-title`} style="scroll-margin-block-start: var(--header-height);">
+  <div class="cory-container ls-cq">
+    <div class="ls-wrap" data-panel={hasPanel ? '' : undefined}>
+      <div class="ls-words">
+        <p class="ls-meta"><bdi class="ls-num" aria-hidden="true">{num}</bdi><span>Added <time datetime={d.added.toISOString().slice(0, 10)}>{skillDay(d.added)}</time></span>{index === 1 && <span class="ui-badge" data-tone="brand">Newest</span>}</p>
+        <div class="ls-head">
+          <span class="ls-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" set:html={icon} /></span>
+          <div class="ls-name">
+            <h2 id={`${id}-title`} class="ls-title">{d.title}</h2>
+            <p class="ls-maker">by {d.maker}</p>
+          </div>
+        </div>
+        <p class="ls-summary">{d.summary}</p>
+        {d.why && <div class="ls-why"><h3 class="ls-label">Why it is worth knowing</h3><p>{d.why}</p></div>}
+        {d.note && <div class="ls-note"><h3 class="ls-label">Before you install</h3><p>{d.note}</p></div>}
+        <p class="project-card-meta ls-badges"><span class="ui-badge" data-tone={d.official ? 'success' : undefined}>{d.official ? 'Official' : 'Community'}</span><span class="ui-badge">{skillCategoryLabel[d.category]}</span>{d.license && <span class="ui-badge">{d.license}</span>}{d.tags.map(t => <span class="ui-badge">{t}</span>)}</p>
+        <div class="ls-actions">
+          {d.source && <Button variant="secondary" href={d.source} target="_blank" rel="noopener">View on <bdi>{host}</bdi><span class="cory-visually-hidden">: {d.title} (opens in a new tab)</span></Button>}
+          {d.docs && <a class="ls-link" href={d.docs} target="_blank" rel="noopener">Read the docs<span class="cory-visually-hidden"> for {d.title} on {docsHost} (opens in a new tab)</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>}
+        </div>
+      </div>
+
+      {hasPanel && <div class="tile ls-panel">
+        {d.install && <div class="ls-block"><h3 class="ls-label">Install</h3><CodeBlock copy what={`the install command for ${d.title}`}><code>{d.install}</code></CodeBlock></div>}
+        {d.tryFirst && <div class="ls-block"><h3 class="ls-label">Try this first</h3><CodeBlock copy what={`the first command for ${d.title}`}><code>{d.tryFirst}</code></CodeBlock></div>}
+        {d.inside.length > 0 && <div class="ls-block">
+          <h3 class="ls-label">What's inside</h3>
+          <ul class="ls-groups" role="list">
+            {d.inside.map(g => (
+              <li class="ls-group">
+                <p class="ls-group-name">{g.name}</p>
+                {g.text && <p class="ls-group-text">{g.text}</p>}
+                {g.items.length > 0 && <ul class="ls-items" role="list" aria-label={`${g.name}: commands`}>{g.items.map(i => <li><code dir="ltr" lang="en">{i}</code></li>)}</ul>}
+              </li>
+            ))}
+          </ul>
+        </div>}
+      </div>}
+    </div>
+  </div>
+</Tag>
+
+<style>
+  .ls-skill { padding-block: var(--section-y); }
+  .ls-cq { container-type: inline-size; }
+  .ls-wrap { display: grid; gap: var(--space-8); min-inline-size: 0; }
+  @container (min-width: 960px) { .ls-wrap[data-panel] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; } }
+  .ls-words { display: grid; gap: var(--space-5); align-content: start; min-inline-size: 0; }
+  .ls-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--text-body-sm); color: var(--text-muted); }
+  .ls-meta time { white-space: nowrap; }
+  .ls-num { flex: none; white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-semibold); color: var(--text-link); }
+  .ls-head { display: flex; align-items: center; gap: var(--space-4); min-inline-size: 0; }
+  .ls-mark { flex-shrink: 0; display: grid; place-items: center; inline-size: calc(var(--tap-target) + var(--space-3)); block-size: calc(var(--tap-target) + var(--space-3)); border-radius: var(--radius-lg); background: var(--gradient-ink); color: var(--on-ink-strong); }
+  .ls-name { display: grid; gap: var(--space-1); min-inline-size: 0; }
+  .ls-title { margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .ls-maker { margin: 0; font-size: var(--text-body-md); color: var(--text-muted); overflow-wrap: anywhere; }
+  .ls-summary { margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-body); overflow-wrap: anywhere; }
+  .ls-why, .ls-note { display: grid; gap: var(--space-2); max-inline-size: var(--measure-body); }
+  .ls-why p, .ls-note p { margin: 0; font-size: var(--text-body-md); line-height: var(--leading-relaxed); color: var(--text-body); overflow-wrap: anywhere; }
+  .ls-note { padding-inline-start: var(--space-4); border-inline-start: 2px solid var(--border-default); }
+  .ls-note p { color: var(--text-muted); }
+  .ls-label { margin: 0; font-size: var(--text-body-sm); font-weight: var(--weight-bold); line-height: var(--leading-heading); color: var(--text-strong); overflow-wrap: anywhere; }
+  .ls-badges { margin: 0; }
+  .ls-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+  .ls-link { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-target); font-size: var(--text-body-sm); font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none; }
+  @media (hover: hover) { .ls-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+  .ls-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+  .ls-panel { display: grid; gap: var(--space-6); min-inline-size: 0; align-content: start; }
+  .ls-block { display: grid; gap: var(--space-3); min-inline-size: 0; }
+  .ls-groups { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-5); }
+  .ls-group { display: grid; gap: var(--space-2); min-inline-size: 0; padding-block-start: var(--space-4); border-block-start: 1px solid var(--border-subtle); }
+  .ls-group:first-child { padding-block-start: 0; border-block-start: 0; }
+  .ls-group-name { margin: 0; font-size: var(--text-body-md); font-weight: var(--weight-bold); color: var(--text-strong); overflow-wrap: anywhere; }
+  .ls-group-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--leading-relaxed); color: var(--text-muted); overflow-wrap: anywhere; }
+  .ls-items { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ls-items li { min-inline-size: 0; max-inline-size: 100%; }
+  .ls-items code { display: inline-block; max-inline-size: 100%; padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); background: var(--surface-sunken); border: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-strong); overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,12 @@
+title: Fixture latest skill with only the required fields
+name: fixture-latest-partial
+mine: false
+maker: Fixture maker
+official: true
+category: design-to-code
+summary: A latest skill with no why, nothing inside, no install, licence, note, first command or docs, so each part of the showcase is checked without them.
+source: https://example.com/fixture-latest-partial
+latest: true
+added: 2026-12-01
+order: 998
+fixture: true

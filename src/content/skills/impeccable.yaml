@@ -12,3 +12,23 @@ install: npx impeccable install
 added: 2026-11-09
 order: 30
 tags: ["Critique", "Polish", "Audit"]
+latest: true
+why: "Asked for a page with no other guidance, coding agents tend to repeat the same safe look: one font everywhere, purple-to-blue gradients, cards inside cards. Impeccable gives you a named move for each change you want and two reviewers to check the result, so you can ask for something specific instead of \"make it better\"."
+inside:
+  - name: Steer
+    text: Push a design in one direction.
+    items: [bolder, quieter, distill, colorize, typeset, layout, animate, delight, overdrive]
+  - name: Review
+    text: A scored UX critique and a technical audit, with findings ranked by priority.
+    items: [critique, audit]
+  - name: Finish
+    text: The passes before shipping, from edge cases and copy to performance and first-run states.
+    items: [polish, harden, clarify, adapt, optimize, onboard]
+  - name: Iterate live
+    text: Try variants of an element on the running page.
+    items: [live, generate]
+  - name: Plan and set up
+    text: Plan the UX before code, and write the product and design context every command reads.
+    items: [shape, init, document, extract]
+tryFirst: /impeccable critique the pricing cards
+docs: https://impeccable.style/docs

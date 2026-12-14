@@ -72,13 +72,14 @@ export const site = {
     { key: 'ai-tools', label: 'AI tools', href: '/ai-tools', blurb: 'AI tools for designers, by what they help with' },
     { key: 'design-systems', label: 'Public Design Systems', href: '/design-systems', blurb: 'The public design systems worth studying' },
     { key: 'claude-skills', label: 'Claude Skills Directory', href: '/claude-skills', blurb: 'The best Claude skills for designers, kept up to date' },
+    { key: 'latest-skills', label: 'Latest Skills', href: '/latest-skills', blurb: 'New and trending skills for designers, newest first' },
   ] } as NavGroup,
   cta: { label: "Let's talk", href: '/contact' },
   /** The footer's columns: every page a visitor may look for, grouped the way the header groups them. */
   footer: [
     { label: 'Work', links: [{ label: 'My Projects', href: '/work' }, { label: 'My Case Studies', href: '/case-studies' }, { label: 'My Design Systems', href: '/my-design-systems' }, { label: 'My Claude Skills', href: '/skills' }, { label: 'Services', href: '/services' }] },
     { label: 'Writing', links: [{ label: 'Blog', href: '/blog' }, { label: 'Posts', href: '/posts' }, { label: 'Articles', href: '/articles' }, { label: 'Videos', href: '/videos' }] },
-    { label: 'Resources', links: [{ label: 'UX Library', href: '/resources' }, { label: 'AI tools', href: '/ai-tools' }, { label: 'Public Design Systems', href: '/design-systems' }, { label: 'Claude Skills Directory', href: '/claude-skills' }] },
+    { label: 'Resources', links: [{ label: 'UX Library', href: '/resources' }, { label: 'AI tools', href: '/ai-tools' }, { label: 'Public Design Systems', href: '/design-systems' }, { label: 'Claude Skills Directory', href: '/claude-skills' }, { label: 'Latest Skills', href: '/latest-skills' }] },
     { label: 'About', links: [{ label: 'About me', href: '/about' }, { label: 'Resume', href: '/resume' }, { label: 'Now', href: '/now' }, { label: "Let's talk", href: '/contact' }, { label: 'Sitemap', href: '/sitemap' }, { label: 'For hiring managers', href: SITE_LINKS.job }, { label: 'For clients', href: SITE_LINKS.clients }] },
   ],
 };
@@ -115,6 +116,7 @@ export function currentKey(pathname: string, legacy = parity): string {
   if (p === '/ai-tools') return 'ai-tools';
   if (p === '/skills') return 'skills';
   if (p === '/claude-skills') return 'claude-skills';
+  if (p === '/latest-skills') return 'latest-skills';
   if (p === '/my-design-systems') return 'my-design-systems';
   if (p === '/design-systems') return 'design-systems';
   if (p === '/contact') return 'contact';

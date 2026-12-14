@@ -30,6 +30,7 @@ export async function ogEntries(): Promise<OgEntry[]> {
     { path: 'ai-tools', title: 'AI tools for product designers.', kicker: 'Resources · AI tools' },
     { path: 'design-systems', title: 'The design systems worth studying.', kicker: 'Resources · Design Systems' },
     { path: 'claude-skills', title: 'The Claude skills worth knowing.', kicker: 'Resources · Claude Skills' },
+    { path: 'latest-skills', title: 'New skills worth knowing.', kicker: 'Resources · Latest Skills' },
     { path: 'sitemap', title: 'Every page, in one place.', kicker: 'Sitemap' },
     { path: 'about', title: 'I make AI products people can rely on.', kicker: 'About' },
     { path: 'resume', title: site.name, kicker: 'Resume' },

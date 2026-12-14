@@ -25,6 +25,15 @@ export async function listedSkills(): Promise<Skill[]> {
   return (await getCollection('skills', ({ data }) => !data.draft && (showFixtures || !data.fixture))).sort(byOrder);
 }
 
+/** Latest Skills (L-130): skills from others marked `latest`, newest first by the day they were added, fixtures last. */
+export async function latestSkills(): Promise<Skill[]> {
+  const byNewest = (a: Skill, b: Skill) => Number(a.data.fixture) - Number(b.data.fixture) || b.data.added.getTime() - a.data.added.getTime() || byOrder(a, b);
+  return (await listedSkills()).filter(s => s.data.latest && !s.data.mine).sort(byNewest);
+}
+
+/** A day as the site writes it: 13 December 2026. */
+export const skillDay = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 /** Every category with how many real skills from others it holds, in the order the categories are defined. */
 export function skillCategoryCounts(skills: Skill[]): { slug: SkillCategory; label: string; blurb: string; count: number }[] {
   const real = skills.filter(s => !s.data.fixture && !s.data.mine);

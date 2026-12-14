@@ -324,6 +324,23 @@ export const skillSchema = S({
     added: z.coerce.date(),
     order: z.number().int().default(100),
     tags: z.array(z.string()).default([]),
+    /* Latest Skills (owner request, 13 December 2026, L-130): a skill from someone else shown on Resources > Latest Skills
+       (/latest-skills) and in Home's preview, newest first by `added`. Every fact is read where the skill is published; the
+       words are neutral (what it does and why a designer should know it), never a claim that I use it. */
+    latest: z.boolean().default(false),
+    /* Why a designer should know it, in two or three plain sentences. */
+    why: z.string().max(400).optional(),
+    /* What is inside, in the maker's own groups: a group's name, one line on what the group is for, and its commands or
+       skills by name. */
+    inside: z.array(z.object({
+      name: z.string().max(60),
+      text: z.string().max(200).optional(),
+      items: z.array(z.string().max(60)).max(16).default([]),
+    })).max(8).default([]),
+    /* A first thing to type, taken from the maker's own docs, never made up. */
+    tryFirst: z.string().max(160).optional(),
+    /* The maker's documentation, when it is not the repository. */
+    docs: z.string().url().max(300).optional(),
     ...flags,
   }).superRefine((d, ctx) => {
     const v = d as { mine?: boolean; source?: string };

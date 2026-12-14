@@ -13,3 +13,26 @@ added: 2026-11-09
 order: 999
 tags: [One, Two, Three, Four, Five, Six, Seven, Eight, Nine]
 fixture: true
+latest: true
+why: A deliberately long reason that fills the why field to test how the showcase wraps at every width, with an unbroken token https://example.com/an-unbroken-string-of-sixty-characters-x1 and more words after it.
+inside:
+  - name: A deliberately long group name that runs to the limit x1
+    text: A deliberately long line about what the group is for, with an unbroken token https://example.com/an-unbroken-string-x1
+    items: [one, two, three, four, five, six, seven, eight, nine, ten, an-unbroken-command-name-of-sixty-characters-to-test-wrap-x1]
+  - name: Two
+    items: [one]
+  - name: Three
+    items: [one, two]
+  - name: Four
+    text: A short line.
+    items: [one, two, three]
+  - name: Five
+    items: [one]
+  - name: Six
+    items: [one]
+  - name: Seven
+    items: [one]
+  - name: Eight
+    items: [one]
+tryFirst: /an-unbroken-command-that-is-deliberately-long-to-test-wrapping-x1 the pricing cards
+docs: https://example.com/an-unbroken-string-of-sixty-characters-x1

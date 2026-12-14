@@ -1,0 +1,29 @@
+title: Skills for Designers and Engineers
+name: emil-design-eng
+mine: false
+maker: Emil Kowalski
+official: false
+category: motion
+summary: "Twenty-two skills that teach an agent the small decisions behind good motion and interface detail: the right easing and timing, gestures, layout shift, and which animations to leave out."
+why: "Motion is where agent-built interfaces most often feel slightly off: an ease-in on something entering the screen, a delay on every tooltip, an animation that jumps when it is interrupted. These skills write down those judgements, drawn from the maker's work at Vercel and Linear, and use them to build, review and fix the motion an agent writes."
+source: https://github.com/emilkowalski/skills
+docs: https://aiforui.dev/skills
+license: MIT
+install: npx skills@latest add emilkowalski/skills
+inside:
+  - name: Build motion
+    text: Animations with the right curve, duration and properties, on the web and in React Native.
+    items: [animate, animate-expo, choreograph, gestures, animation-vocabulary, apple-design]
+  - name: Review and fix
+    text: Check the motion you have, fix what drops frames or jumps, and remove what is not needed.
+    items: [review-animations, improve-animations, animation-performance, interrupt-ui, fix-layout-shift, find-animation-opportunities, remove-animations]
+  - name: Test and build UI
+    text: Try versions side by side, stress a UI with worst-case data, and make a web app feel native on a phone.
+    items: [prototype, break-ui, mobile-native, pick-ui-library]
+  - name: Taste and guides
+    text: The main design-engineering skill, a way to turn your corrections into rules, and guides.
+    items: [emil-design-eng, learn-taste, ask-emil, ask-sonner, write-swift]
+latest: true
+added: 2026-12-13
+order: 15
+tags: ["Animation", "Interaction", "Review"]

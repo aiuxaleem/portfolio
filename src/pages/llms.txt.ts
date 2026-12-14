@@ -60,6 +60,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     line('My Claude Skills', '/skills', 'the Claude skills I built, each with what it does, what to say to start it, and how to install it'),
     line('Design Systems', '/design-systems', 'the public design systems worth studying, what each teaches best, and which publish code, Figma kits, tokens and help for AI agents'),
     line('Claude Skills', '/claude-skills', 'what Claude skills (SKILL.md) are, how to install one, picks for designers, and the official Anthropic directory, refreshed every week'),
+    line('Latest Skills', '/latest-skills', 'new and trending agent skills for designers, newest first: what each does, why a designer should know it, what is inside and how to install it'),
     line('Blog feed', '/rss.xml', 'RSS'),
     line('Writing feed', '/writing/rss.xml', 'RSS of the blog, posts and articles'),
     '',

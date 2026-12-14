@@ -15,6 +15,7 @@ import WorkBento from '../components/home/work-bento.astro';
 import InPublic from '../components/home/in-public.astro';
 import Process from '../components/home/process.astro';
 import CoreSkills from '../components/home/core-skills.astro';
+import LatestSkills from '../components/home/latest-skills.astro';
 import { processSteps } from '../lib/process';
 import HeroArt from '../components/art/hero-art.astro';
 import SectionArt from '../components/art/section-art.astro';
@@ -133,6 +134,14 @@ const note = 'margin: 0; font-size: var(--text-body-sm); color: var(--text-muted
           { title: 'Fixture skill', titleAr: 'مهارة تجريبية', layer: 'The model', layerAr: 'النموذج', body: 'English brief', bodyAr: 'مهارة بكلماتها العربية كلها، ودليلها دورة.', art: '', proof: 'A course', proofAr: 'دورة', proofKind: 'study', href: '/about#courses' },
         ]} /></div>
         <CoreSkills fixture={`states-landing-${theme}`} index="04" surface="card" />
+        <div class="cory-container" style="padding-block: var(--space-12) 0; display: grid; gap: var(--space-4);">
+          <h2 style={h2}>Home: Latest Skills</h2>
+          <p style={note}>The preview after My Core AI Skills (home/latest-skills.astro, L-130): with the fixtures first, three cards (the stress fixture: a 120-⁠character title and unbroken strings; the partial fixture: no tags), then two cards in halves, then one, then empty, which Home leaves out and which says why here.</p>
+        </div>
+        <LatestSkills fixture={`states-${theme}`} />
+        <LatestSkills fixture={`states-two-${theme}`} limit={2} />
+        <LatestSkills fixture={`states-one-${theme}`} limit={1} />
+        <LatestSkills fixture={`states-empty-${theme}`} empty />
         <div class="cory-container" style="padding-block: var(--space-12) 0; display: grid; gap: var(--space-4);">
           <h2 style={h2}>Home: In public</h2>
           <p style={note}>With fixtures first (a 120-⁠character video and post title, an unbroken string, a video with no poster or date), then empty: no channel set (each says it is opening soon and is not a link), no video and no post (each group says why and where to look).</p>

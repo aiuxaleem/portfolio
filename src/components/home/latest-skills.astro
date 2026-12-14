@@ -1,0 +1,77 @@
+---
+/* Latest Skills on Home (owner request and choice, 13 December 2026, L-130): after My Core AI Skills, the three newest
+   skills from Resources > Latest Skills, each a card whose one link opens its section on that page (/latest-skills#id),
+   and one secondary action to the page (L-59: a section's own call is a secondary). On a phone the cards are the sideways
+   row (site.css [data-scroll-row]) only from three: of two cards at 84% the second can never come to rest at the row's
+   start, so the snap stops between cards (check-mobile test 5); two stack. The skills come from the skills
+   collection (lib/skills.ts, latestSkills); fixtures only on /_states-home.
+   States: one to three cards (two in halves, L-59), a card without tags or licence (partial), the stress fixture, and
+   empty: on Home the section is left out, as Home offers nothing to follow; on /_states-home `empty` shows what it would
+   say. */
+import Button from '../ui/button.astro';
+import { latestSkills, skillDay, type Skill } from '../../lib/skills';
+import { cardIcon, SKILL_ICONS, SKILL_ITEM_ICONS, CARD_ICON_PATHS } from '../cards/card-icons';
+
+interface Props {
+  /** On /_states-home: fixtures first, ids made unique, and the section is not a landmark. */
+  fixture?: string;
+  /** On /_states-home: show the empty state. */
+  empty?: boolean;
+  /** On /_states-home: how many cards to show (default three). */
+  limit?: number;
+}
+const { fixture, empty = false, limit = 3 } = Astro.props;
+const all = await latestSkills();
+const list: Skill[] = empty ? [] : (fixture ? [...all.filter(s => s.data.fixture), ...all.filter(s => !s.data.fixture)] : all.filter(s => !s.data.fixture)).slice(0, limit);
+const total = all.filter(s => !s.data.fixture).length;
+const id = (s: string) => (fixture ? `${s}-${fixture}` : s);
+const Tag: any = fixture ? 'div' : 'section';
+const iconOf = (s: Skill) => CARD_ICON_PATHS[SKILL_ITEM_ICONS[s.id] ?? ''] ?? cardIcon(SKILL_ICONS, s.data.category);
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>';
+---
+{(list.length > 0 || fixture) && <Tag id={id('latest-skills')} data-section={fixture ? undefined : ''} aria-labelledby={fixture ? undefined : id('latest-skills-title')} class="lsh">
+  <div class="cory-container lsh-inner">
+    <div class="lsh-head" data-reveal="">
+      <p class="cory-overline" style="margin: 0px;">Latest Skills</p>
+      <h2 id={id('latest-skills-title')} class="lsh-title">New skills worth knowing</h2>
+      <p class="lsh-lead">Skills that teach coding agents better design work, as they come out: what each does and why a designer should know it.</p>
+    </div>
+    {list.length > 0
+      ? <div data-cq><ul {...(list.length === 2 ? { 'data-cq-grid': '' } : { 'data-cq-balance': '' })} data-scroll-row={list.length >= 3 ? 'Latest skills, scroll sideways for more' : undefined} role="list" class="lsh-grid">
+          {list.map(s => (
+            <li>
+              <article class="project-card lsh-card">
+                <div class="project-card-body">
+                  <div class="lsh-card-top">
+                    <span class="lsh-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" set:html={iconOf(s)} /></span>
+                    <p class="lsh-added">Added <time datetime={s.data.added.toISOString().slice(0, 10)}>{skillDay(s.data.added)}</time></p>
+                  </div>
+                  <h3 class="project-card-title"><a class="project-card-link" href={`/latest-skills#${s.id}`}>{s.data.title}</a></h3>
+                  <p class="case-kicker lsh-maker">by {s.data.maker}</p>
+                  <p class="project-card-summary">{s.data.summary}</p>
+                  {s.data.tags.length > 0 && <p class="project-card-meta">{s.data.tags.slice(0, 3).map(t => <span class="ui-badge">{t}</span>)}</p>}
+                  <span class="project-card-cta" aria-hidden="true">What's inside <Fragment set:html={arrow} /></span>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul></div>
+      : <div class="project-empty"><p class="project-empty-title">No skills are listed yet.</p><p class="project-empty-body">New skills show here as soon as they are added. Meanwhile, the Claude Skills Directory lists the picks for designers.</p><div><Button variant="secondary" href="/claude-skills">Browse the directory</Button></div></div>}
+    {list.length > 0 && <div><Button variant="secondary" href="/latest-skills">{total > list.length ? `See all ${total} latest skills` : 'See the Latest Skills page'}</Button></div>}
+  </div>
+</Tag>}
+
+<style>
+  .lsh { padding-block: var(--section-y); }
+  .lsh-inner { display: grid; gap: var(--space-10); }
+  .lsh-head { display: grid; gap: var(--space-3); }
+  .lsh-title { margin: 0; max-inline-size: 24ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .lsh-lead { margin: 0; max-inline-size: 34em; font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-body); }
+  .lsh-grid { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--grid-gap); }
+  .lsh-grid > li { display: grid; min-inline-size: 0; }
+  .lsh-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-inline-size: 0; }
+  .lsh-mark { flex-shrink: 0; display: grid; place-items: center; inline-size: var(--tap-target); block-size: var(--tap-target); border-radius: var(--radius-md); background: var(--gradient-ink); color: var(--on-ink-strong); }
+  .lsh-added { margin: 0; font-size: var(--text-body-sm); color: var(--text-muted); text-align: end; }
+  .lsh-added time { white-space: nowrap; }
+  .lsh-maker { overflow-wrap: anywhere; }
+</style>
