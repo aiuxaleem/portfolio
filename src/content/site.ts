@@ -9,7 +9,7 @@ const SITE_LINKS = { job: JOB_LIVE, clients: CLIENTS_LIVE };
 
 export interface NavItem { key: string; label: string; href: string; /** One line under the link in a menu. */ blurb?: string; /** Its icon in the menus, a name from layout/nav-icons.ts (L-125). */ icon?: string }
 /** A heading in the navigation that is not a page: it opens a menu of its pages. */
-export interface NavGroup { key: string; label: string; children: NavItem[]; /** Its icon in the phone menu (L-125). */ icon?: string; /** What it holds, in a few words: shown under its name in the phone menu while it is closed. */ hint?: string }
+export interface NavGroup { key: string; label: string; children: NavItem[]; /** Its icon beside its name in the phone menu (L-125). */ icon?: string }
 export type NavEntry = NavItem | NavGroup;
 export const isGroup = (n: NavEntry): n is NavGroup => 'children' in n;
 
@@ -42,14 +42,14 @@ export const site = {
   rss: '/rss.xml',
   nav: [
     { key: 'home', label: 'Home', href: '/', icon: 'house' },
-    { key: 'recent-work', label: 'Work', icon: 'layout-grid', hint: 'Projects, case studies, design systems, skills, services', children: [
+    { key: 'recent-work', label: 'Work', icon: 'layout-grid', children: [
       { key: 'work', label: 'My Projects', href: '/work', blurb: 'What I am building and what has shipped', icon: 'briefcase' },
       { key: 'case-studies', label: 'My Case Studies', href: '/case-studies', blurb: 'How the work was designed, and what changed', icon: 'book-open' },
       { key: 'my-design-systems', label: 'My Design Systems', href: '/my-design-systems', blurb: 'The systems I built, and how to build with them', icon: 'swatch-book' },
       { key: 'skills', label: 'My Claude Skills', href: '/skills', blurb: 'The skills I built, and how to use them', icon: 'skill-mark' },
       { key: 'services', label: 'Services', href: '/services', blurb: 'What I take on as a project, and how it runs', icon: 'handshake' },
     ] },
-    { key: 'my-resources', label: 'Writing', icon: 'pen-tool', hint: 'Blog, posts, articles, videos', children: [
+    { key: 'my-resources', label: 'Writing', icon: 'pen-tool', children: [
       { key: 'blog', label: 'Blog', href: '/blog', blurb: 'Guides and longer pieces written for this site', icon: 'pencil-line' },
       { key: 'posts', label: 'Posts', href: '/posts', blurb: 'Short posts and series from LinkedIn', icon: 'message-square-text' },
       { key: 'articles', label: 'Articles', href: '/articles', blurb: 'Longer pieces published on LinkedIn', icon: 'newspaper' },
@@ -58,7 +58,7 @@ export const site = {
     /* Every page has one place, the same in the header, the footer and the sitemap (task 2 of the owner's programme, 29 November
        2026, L-100): Videos is writing in video; Resume, Now and Services sit under About, so the header shows them and its
        underline on those pages points to a menu that holds them. */
-    { key: 'about-group', label: 'About', icon: 'person-agent', hint: 'About me, resume, now', children: [
+    { key: 'about-group', label: 'About', icon: 'person-agent', children: [
       { key: 'about', label: 'About me', href: '/about', blurb: 'Career, expertise and how I work with AI', icon: 'user-round' },
       { key: 'resume', label: 'Resume', href: '/resume', blurb: 'Experience, skills and certifications on one page', icon: 'file-text' },
       { key: 'now', label: 'Now', href: '/now', blurb: 'What I am building and learning now', icon: 'clock' },

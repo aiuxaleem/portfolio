@@ -179,9 +179,9 @@
     [data-stack-card][data-pos="2"] { animation: fan-2 linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
     @keyframes fan-1 { to { translate: 6% -2%; rotate: 4deg; } }
     @keyframes fan-2 { to { translate: -6% -3%; rotate: -4deg; } }
-    /* A line in the brand gradient under the header follows the reading position, on every page that has no reading bar. */
-    [data-site-header]::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 2px; background: var(--gradient-brand); transform-origin: var(--origin-inline-start); animation: progress linear both; animation-timeline: scroll(root); pointer-events: none; }
-    body:has([data-progress]) [data-site-header]::after { display: none; }
+    /* A line in the brand gradient along the island’s foot (L-131) follows the reading position, on every page that has no reading bar. */
+    .hdr-island::after { content: ""; position: absolute; inset-inline: var(--space-6); inset-block-end: 0; block-size: 2px; background: var(--gradient-brand); transform-origin: var(--origin-inline-start); animation: progress linear both; animation-timeline: scroll(root); pointer-events: none; }
+    body:has([data-progress]) .hdr-island::after { display: none; }
     @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     /* With the script (html[data-motion="on"]) a section heading rises line by line instead (islands/motion.ts): the wipe is
        for the page without it. */
@@ -297,10 +297,10 @@
     @starting-style { :root:not([data-nav-ready]) .nav-group:hover > .nav-panel { opacity: 0; translate: 0 calc(-1 * var(--space-2)); } }
   }
   .nav-panel-list > li { transition: opacity var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out); }
-  /* A page's icon in the header's card and a group's in the phone menu (L-125) lean and grow a little when the row is
+  /* A page's icon in the header's panel and in a phone menu tile (L-125, L-131) lean and grow a little when the row is
      pointed at or focused, on the spring the tile icons of Home use. */
-  :is(.nav-panel-icon, .menu-icon) > svg { transition: rotate var(--duration-spring-pop) var(--ease-spring-pop), scale var(--duration-spring-pop) var(--ease-spring-pop); }
-  .nav-panel-link:focus-visible .nav-panel-icon > svg, :is(.menu-group-summary, .menu-nav-link):focus-visible .menu-icon > svg { rotate: -8deg; scale: 1.1; }
+  :is(.nav-panel-icon, .menu-nav-child) > svg { transition: rotate var(--duration-spring-pop) var(--ease-spring-pop), scale var(--duration-spring-pop) var(--ease-spring-pop); }
+  .nav-panel-link:focus-visible .nav-panel-icon > svg, .menu-nav-child:focus-visible > svg { rotate: -8deg; scale: 1.1; }
   @media (hover: hover) { .nav-panel-link:hover .nav-panel-icon > svg { rotate: -8deg; scale: 1.1; } }
   .nav-panel-list > li:nth-child(2) { transition-delay: var(--stagger-menu); }
   .nav-panel-list > li:nth-child(3) { transition-delay: calc(2 * var(--stagger-menu)); }
@@ -311,12 +311,12 @@
   [data-menu] { transition: opacity var(--duration-slow) var(--ease-out), display var(--duration-slow) allow-discrete; }
   [data-menu][hidden] { opacity: 0; }
   @starting-style { [data-menu]:not([hidden]) { opacity: 0; } }
-  [data-menu] :is(.menu-group, .menu-nav > li, .menu-foot) { transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-spring-soft) var(--ease-spring-soft); }
-  [data-menu] :is(.menu-group, .menu-nav > li):nth-child(2) { transition-delay: calc(2 * var(--stagger-menu)); }
-  [data-menu] :is(.menu-group, .menu-nav > li):nth-child(3) { transition-delay: calc(4 * var(--stagger-menu)); }
-  [data-menu] :is(.menu-group, .menu-nav > li):nth-child(4) { transition-delay: calc(6 * var(--stagger-menu)); }
-  [data-menu] :is(.menu-group, .menu-nav > li):nth-child(n + 5), [data-menu] .menu-foot { transition-delay: calc(8 * var(--stagger-menu)); }
-  @starting-style { [data-menu]:not([hidden]) :is(.menu-group, .menu-nav > li, .menu-foot) { opacity: 0; translate: 0 var(--space-4); } }
+  [data-menu] :is(.site-segments, .menu-section, .menu-foot) { transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-spring-soft) var(--ease-spring-soft); }
+  [data-menu] .menu-section:nth-child(2) { transition-delay: calc(2 * var(--stagger-menu)); }
+  [data-menu] .menu-section:nth-child(3) { transition-delay: calc(4 * var(--stagger-menu)); }
+  [data-menu] .menu-section:nth-child(4) { transition-delay: calc(6 * var(--stagger-menu)); }
+  [data-menu] .menu-section:nth-child(n + 5), [data-menu] .menu-foot { transition-delay: calc(8 * var(--stagger-menu)); }
+  @starting-style { [data-menu]:not([hidden]) :is(.site-segments, .menu-section, .menu-foot) { opacity: 0; translate: 0 var(--space-4); } }
 
   /* ---------- Changing theme: the page cross-fades to its new colours, header included (islands/site-chrome.ts starts the
      transition and marks the root while it runs) ---------- */

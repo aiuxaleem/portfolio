@@ -23,13 +23,11 @@ if (lists.length && root.dataset.motion === 'on') {
   type Row = { items: HTMLElement[]; natural: number; height: number; top: number; recede: number };
   const state = new Map<HTMLElement, Row[]>();
 
-  /* Where the header's foot is once the page has scrolled, which is when cards stick: scrolled, the header slides the bar of
-     websites away (site.css, by --tap-target), so a measure taken at the top of the page would leave a band under it. */
+  /* Where the header's foot is, which is where cards stick (the island's band, layout/site-header.astro, L-131). */
   const headerFoot = () => {
     if (!header) return 0;
     const t = getComputedStyle(header).transform;
     let foot = header.getBoundingClientRect().bottom - (t && t !== 'none' ? new DOMMatrixReadOnly(t).m42 : 0);
-    if (header.querySelector('[data-site-switch]')) foot -= parseFloat(getComputedStyle(root).getPropertyValue('--tap-target')) || 0;
     return foot;
   };
 

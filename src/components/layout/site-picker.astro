@@ -1,0 +1,70 @@
+---
+/* The three websites, Full portfolio · For hiring managers · For clients (owner request, 25 October 2026: "all three …
+   interconnected"). Since the header became a floating island (owner's choice, 14 December 2026, L-131: "Fold it into the
+   bar") they are no longer a strip above the header but one control inside it, in two forms:
+   - `header`: beside the logo, the current website's name with a chevron; it opens a small card of the three, built as a
+     header group (data-nav-group), so it opens, closes and walks by arrow keys exactly as Work, Writing and About do
+     (islands/site-chrome.ts). Each website has its icon and one line on what it holds (from its own menu, lib/sites.ts).
+   - `menu`: at the top of the phone menu, a segmented row of the three short names, the current one on a raised pill.
+   The small star before the name is the North Star (the owner's word for where his career is going), decorative, as it was
+   on the strip. The current website is marked in words for screen readers (aria-current) and by its look. From an Arabic page the two
+   audience websites are English, and say so (heuristic judge, L-101). */
+import { MAIN_LIVE, SUB_SITES, type SubSite } from '../../lib/sites';
+import { navIcon } from './nav-icons';
+
+interface Props { current: SubSite | 'main'; ar?: boolean; variant: 'header' | 'menu' }
+const { current, ar = false, variant } = Astro.props;
+const sites = [
+  { key: 'main', href: current === 'main' ? (ar ? '/ar' : '/') : MAIN_LIVE, long: ar ? 'الملف الكامل' : 'Full portfolio', short: ar ? 'الملف الكامل' : 'Portfolio', blurb: ar ? undefined : 'Every page: the work, the writing and about me', icon: 'layout-dashboard' },
+  { key: 'job', href: SUB_SITES.job.live, long: ar ? 'لمديري التوظيف' : 'For hiring managers', short: ar ? 'أصحاب العمل' : 'Employers', blurb: ar ? undefined : 'Case studies, projects, experience and the resume', icon: 'target' },
+  { key: 'clients', href: SUB_SITES.clients.live, long: ar ? 'للعملاء' : 'For clients', short: ar ? 'العملاء' : 'Clients', blurb: ar ? undefined : 'Services, case studies and projects', icon: 'users' },
+];
+const here = sites.find(s => s.key === current) ?? sites[0];
+const name = ar ? 'المواقع' : 'Websites';
+const chevron = '<svg data-chevron width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
+---
+{variant === 'header' ? (
+  <nav class="site-picker" data-site-picker aria-label={name}>
+    <ul role="list">
+      <li class="nav-group" data-nav-group>
+        <button type="button" class="nav-group-button site-picker-button" aria-expanded="false" aria-controls="nav-websites"><svg class="site-picker-star" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" /></svg><span class="cory-visually-hidden">{ar ? 'الموقع: ' : 'Website: '}</span>{here.long}<Fragment set:html={chevron} /></button>
+        <div id="nav-websites" class="nav-panel site-picker-panel" data-nav-panel>
+          <div class="nav-panel-card"><ul class="nav-panel-list" role="list">
+            {sites.map(s => <li><a href={s.href} hreflang={ar && s.key !== 'main' ? 'en' : undefined} class="nav-panel-link" aria-current={s.key === current ? 'true' : undefined}><span class="nav-panel-icon" aria-hidden="true" set:html={navIcon(s.icon)} /><span class="nav-panel-text"><span class="nav-panel-label">{s.long}{ar && s.key !== 'main' && <span class="cory-visually-hidden"> (بالإنجليزية)</span>}</span>{s.blurb && <span class="nav-panel-blurb">{s.blurb}</span>}</span></a></li>)}
+          </ul></div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+) : (
+  <nav class="site-segments" data-site-picker aria-labelledby="site-segments-label">
+    <p id="site-segments-label" class="site-segments-label"><Fragment set:html={navIcon('globe', 16)} /><span>{name}</span></p>
+    <ul role="list">
+      {sites.map(s => <li><a href={s.href} hreflang={ar && s.key !== 'main' ? 'en' : undefined} aria-current={s.key === current ? 'true' : undefined}>{s.short}{ar && s.key !== 'main' && <span class="cory-visually-hidden"> (بالإنجليزية)</span>}</a></li>)}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .site-picker > ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  /* The current website's name, quieter than the pages beside it: it says where the reader is, it is not a destination. */
+  .site-picker-button { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-target); padding-inline: var(--space-3); border-radius: var(--radius-pill); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-muted); white-space: nowrap; transition: color var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out); }
+  .site-picker-button[aria-expanded="true"] { color: var(--text-strong); }
+  /* The North Star, the owner's word for where his career is going: the strip's small mark, kept with the websites (decorative). */
+  .site-picker-star { flex: none; fill: var(--text-link); filter: drop-shadow(0 0 6px var(--text-link)); }
+  @media (hover: hover) { .site-picker-button:hover { color: var(--text-strong); background: var(--action-ghost-hover); } }
+  /* Its card opens under the logo, at the island's start, not centred under a button near the edge. */
+  .site-picker .nav-panel { inset-inline-start: 0; transform: none; }
+  [dir="rtl"] .site-picker .nav-panel { transform: none; }
+  .site-picker-panel .nav-panel-list { inline-size: 21rem; }
+
+  /* The phone menu's row: three short names in a sunken track; the current one sits on the card's surface. */
+  /* Named like the menu's groups below it, so it reads as a choice of website, not a filter of the tiles (judge, L-131). */
+  .site-segments { display: grid; gap: var(--space-2); }
+  .site-segments-label { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-overline); font-weight: var(--weight-bold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-muted); }
+  .site-segments-label > :global(svg) { flex: none; }
+  .site-segments ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin: 0; padding: var(--space-1); list-style: none; border-radius: var(--radius-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+  .site-segments a { display: flex; align-items: center; justify-content: center; min-block-size: var(--tap-target); padding-inline: var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-body-sm); font-weight: var(--weight-semibold); color: var(--text-muted); text-decoration: none; text-align: center; overflow-wrap: anywhere; transition: color var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out); }
+  .site-segments a[aria-current="true"] { color: var(--text-strong); background: var(--surface-card); box-shadow: var(--shadow-xs), inset 0 0 0 1px var(--border-default); }
+  @media (hover: hover) { .site-segments a:not([aria-current="true"]):hover { color: var(--text-strong); } }
+</style>

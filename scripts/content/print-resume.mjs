@@ -28,7 +28,7 @@ try {
     document.title = `${name}, ${role}, resume`;
   });
   await page.addStyleTag({ content: `
-    [data-site-header], [data-site-footer], [data-site-switch], .skip-link, [class*="skip"], .ui-button, a.button, dialog { display: none !important; }
+    [data-site-header], [data-site-footer], .skip-link, [class*="skip"], .ui-button, a.button, dialog { display: none !important; }
     main { padding-top: 0 !important; }
     .cory-visually-hidden { display: none !important; }
     * { animation: none !important; transition: none !important; }

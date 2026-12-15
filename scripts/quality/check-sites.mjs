@@ -1,7 +1,8 @@
-// Behaviour test for the three connected websites (docs/SITES.md): on each, the bar of websites at the top names all
-// three, links to the other two and marks its own; the header's "Let's talk", on every page but Contact, leads to that
-// website's contact page; the bar slides up after the first scroll and comes back when a link in it has focus; /v2 (the
-// ended A/B test) goes Home.
+// Behaviour test for the three connected websites (docs/SITES.md): on each, the website switch (layout/site-picker.astro,
+// folded into the header's island in L-131) names all three, links to the other two and marks its own, at a wide screen in
+// the header (opened by a click, and by the Down arrow from its button) and on a phone at the top of the menu; the header
+// stays in view after a scroll; the header's "Let's talk", on every page but Contact, leads to that website's contact page;
+// /v2 (the ended A/B test) goes Home.
 // Against a production build (default: dist, where the websites are /job and /clients) or the live sites (--live).
 // node scripts/quality/check-sites.mjs [--live]
 import { launch, serve, arg } from '../lib.mjs';
@@ -17,33 +18,40 @@ for (const [w, h] of [[1280, 800], [360, 740]]) {
   const p = await (await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })).newPage();
   for (const s of sites) {
     await p.goto(s.home, { waitUntil: 'load' });
-    const bar = await p.evaluate(() => {
-      const nav = document.querySelector('[data-site-switch]'); if (!nav) return null;
-      const links = [...nav.querySelectorAll('a')].map(a => ({ href: a.getAttribute('href'), text: a.innerText.trim(), current: a.getAttribute('aria-current'), box: a.getBoundingClientRect().toJSON() }));
-      const talk = document.querySelector('[data-hdr-talk] a, [data-site-header] a.ui-button-secondary');
-      return { name: nav.getAttribute('aria-label'), links, talk: talk ? { text: talk.textContent.trim(), href: talk.getAttribute('href') } : null, top: nav.getBoundingClientRect().top };
-    });
     const at = `${s.key} at ${w}px`;
-    if (!bar) { fail(`${at}: no bar of websites`); continue; }
-    if (bar.links.length !== 3) fail(`${at}: the bar has ${bar.links.length} links, not 3`);
+    const talk = await p.evaluate(() => { const a = document.querySelector('[data-hdr-talk] a, [data-site-header] a.ui-button-secondary'); return a ? { text: a.textContent.trim(), href: a.getAttribute('href') } : null; });
+    /* Wide: the switch is in the header; a click opens its card. Phone: the menu opens, and the switch is its first row. */
+    const wide = await p.evaluate(() => { const b = document.querySelector('[data-site-header] [data-site-picker] .nav-group-button'); return !!b && b.getBoundingClientRect().width > 0; });
+    if (wide) await p.click('[data-site-header] [data-site-picker] .nav-group-button');
+    else { await p.click('[data-menu-open]'); }
+    await p.waitForTimeout(400);
+    const bar = await p.evaluate(() => {
+      const nav = [...document.querySelectorAll('[data-site-picker]')].find(n => n.getBoundingClientRect().width > 0 && n.querySelector('a')?.getBoundingClientRect().width > 0); if (!nav) return null;
+      const links = [...nav.querySelectorAll('a')].map(a => ({ href: a.getAttribute('href'), text: a.innerText.trim(), current: a.getAttribute('aria-current'), box: a.getBoundingClientRect().toJSON() }));
+      return { name: nav.getAttribute('aria-label'), links };
+    });
+    if (!bar) { fail(`${at}: no website switch ${wide ? 'opens in the header' : 'in the menu'}`); continue; }
+    if (bar.links.length !== 3) fail(`${at}: the switch has ${bar.links.length} links, not 3`);
     const current = bar.links.filter(l => l.current === 'true');
     if (current.length !== 1) fail(`${at}: ${current.length} links marked current`);
     const others = { main: [JOB, CLIENTS], job: [MAIN, CLIENTS], clients: [MAIN, JOB] }[s.key];
     for (const o of others) if (!bar.links.some(l => (l.href || '').replace(/\/$/, '') === o)) fail(`${at}: no link to ${o}`);
-    if (bar.links.some(l => l.box.height < 44 || l.box.width < 44)) fail(`${at}: a link in the bar is smaller than 44 by 44`);
-    if (bar.links.some(l => l.box.right > w + 1)) fail(`${at}: a link in the bar runs off the screen`);
-    if (Math.round(bar.top) !== 0) fail(`${at}: the bar is not at the top of the page (${bar.top})`);
-    if (!bar.talk || bar.talk.text !== "Let's talk" || bar.talk.href !== s.contact) fail(`${at}: the header button is ${JSON.stringify(bar.talk)}, not "Let's talk" to ${s.contact}`);
-    // After a scroll the bar is out of view; a link in it with focus brings it back.
-    // The header is marked on the next animation frame after a scroll; a heavy page may take a moment.
-    await p.evaluate(() => window.scrollTo(0, 600));
-    await p.waitForFunction(() => document.querySelector('[data-site-header]')?.hasAttribute('data-scrolled'), null, { timeout: 5000 }).catch(() => {});
-    await p.waitForTimeout(100);
-    const hidden = await p.evaluate(() => document.querySelector('[data-site-switch]').getBoundingClientRect().bottom);
-    if (hidden > 1) fail(`${at}: the bar is still in view after scrolling (bottom ${hidden})`);
-    await p.focus('[data-site-switch] a'); await p.waitForTimeout(500);
-    const back = await p.evaluate(() => document.querySelector('[data-site-switch]').getBoundingClientRect().top);
-    if (Math.round(back) !== 0) fail(`${at}: a focused link in the bar is off screen (top ${back})`);
+    if (bar.links.some(l => l.box.height < 44 || l.box.width < 44)) fail(`${at}: a link in the switch is smaller than 44 by 44`);
+    if (bar.links.some(l => l.box.right > w + 1 || l.box.left < -1)) fail(`${at}: a link in the switch runs off the screen`);
+    if (!talk || talk.text !== "Let's talk" || talk.href !== s.contact) fail(`${at}: the header button is ${JSON.stringify(talk)}, not "Let's talk" to ${s.contact}`);
+    if (wide) {
+      /* The keyboard: Escape closes the card; Down from the button opens it on its first website (site-chrome.ts). */
+      await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      await p.focus('[data-site-header] [data-site-picker] .nav-group-button'); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(300);
+      const kb = await p.evaluate(() => { const a = document.activeElement; const nav = a?.closest('[data-site-picker]'); return { inSwitch: !!nav, first: !!nav && nav.querySelector('a') === a, open: nav?.querySelector('.nav-group-button')?.getAttribute('aria-expanded') }; });
+      if (!kb.inSwitch || !kb.first || kb.open !== 'true') fail(`${at}: Down from the switch did not open it on its first website (${JSON.stringify(kb)})`);
+      await p.keyboard.press('Escape');
+    } else await p.keyboard.press('Escape');
+    await p.waitForTimeout(200);
+    /* The header floats in view all the way down the page, so the switch is always one click away. */
+    await p.evaluate(() => window.scrollTo(0, 600)); await p.waitForTimeout(300);
+    const hdr = await p.evaluate(() => { const r = document.querySelector('[data-site-header] .hdr-island')?.getBoundingClientRect(); return r ? { top: r.top, bottom: r.bottom } : null; });
+    if (!hdr || hdr.top < 0 || hdr.bottom > h) fail(`${at}: the header is out of view after a scroll (${JSON.stringify(hdr)})`);
   }
   await p.context().close();
 }
@@ -65,5 +73,5 @@ if (live) {
   if (new URL(p.url()).pathname !== '/' || res?.status() !== 200) fail(`/v2 did not lead Home (${p.url()})`);
 }
 await browser.close(); server?.close();
-console.log(fails.length ? `FAILED:\n  - ${fails.join('\n  - ')}` : `PASSED: the bar of websites and "Let's talk" on all three websites, at two widths${live ? ', and /v2 leads Home' : ''}.`);
+console.log(fails.length ? `FAILED:\n  - ${fails.join('\n  - ')}` : `PASSED: the website switch and "Let's talk" on all three websites, at two widths${live ? ', and /v2 leads Home' : ''}.`);
 process.exit(fails.length ? 1 : 0);

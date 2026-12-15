@@ -30,7 +30,7 @@
 /* M-03 (continued): at the narrowest widths the header gaps tighten so the menu button stays inside the gutter in both directions. */
 /* The theme and language controls keep 8 px between them, the space touch targets need (CLAUDE.md 2.4; L-74): at 4 px they
    were too close for a finger; the 320 px sweep checks the menu button still fits. */
-@container (max-width: 379px) { [data-site-header] .cory-container { gap: var(--space-2) !important; } }
+@container (max-width: 379px) { [data-site-header] .hdr-island { gap: var(--space-2) !important; } }
 /* Under 300 px (a phone with the system text at 150% lays out at 262 px) the theme and language controls leave the bar, which then
    holds the logo and the menu button; both controls are in the menu's foot. With them the menu button sat off the screen
    (x 231 to 275 on 262 px, and x -13 on the Arabic pages; mobile test, 16 November 2026, L-74). */

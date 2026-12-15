@@ -9,7 +9,8 @@ function paintTheme() {
   document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach(btn => {
     /* The button names what it will do; no aria-pressed, which contradicted that name (L-94). */
     const label = dark ? btn.dataset.labelLight : btn.dataset.labelDark;
-    if (btn.hasAttribute('data-menu-theme')) { const text = btn.querySelector('[data-theme-text]'); if (text && label) text.textContent = label; }
+    /* The menu's button shows the short words ("Light theme") and keeps the whole sentence as its name, which holds them (2.5.3). */
+    if (btn.hasAttribute('data-menu-theme')) { const text = btn.querySelector('[data-theme-text]'); const tip = dark ? btn.dataset.tipLight : btn.dataset.tipDark; if (text && tip) text.textContent = tip; if (label) btn.setAttribute('aria-label', label); }
     else if (label) { btn.setAttribute('aria-label', label); btn.title = (dark ? btn.dataset.tipLight : btn.dataset.tipDark) || label; }
   });
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -43,10 +44,10 @@ const announceTheme = (next: 'light' | 'dark') => {
 document.querySelectorAll('[data-theme-toggle]').forEach(btn => btn.addEventListener('click', () => { const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; setTheme(next, true); announceTheme(next); }));
 paintTheme();
 
-/* ---------- The bar of the three websites (layout/site-switch.astro): the header carries it at the top of the page; from
-   the first scroll the header is marked, and site.css slides the bar up out of view. ---------- */
+/* ---------- The header is marked once the page has moved under it, and its island lifts a step off the page
+   (layout/site-header.astro, L-131). ---------- */
 const header = document.querySelector<HTMLElement>('[data-site-header]');
-if (header?.querySelector('[data-site-switch]')) {
+if (header) {
   let queued = false;
   const mark = () => { header.toggleAttribute('data-scrolled', window.scrollY > 8); queued = false; };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });

@@ -58,8 +58,8 @@ const attrs = (a: Action) => ({ ...(a.newTab ? { target: '_blank', rel: 'noopene
 </script>
 
 <style>
-  /* As tall as the screen under the header (the header and the bar of websites above it), never less than its content. */
-  .lp-hero { --lp-top: calc(var(--header-height) + var(--tap-target)); position: relative; isolation: isolate; display: grid; align-items: end; min-block-size: calc(100vh - var(--lp-top)); min-block-size: calc(100svh - var(--lp-top)); overflow-x: clip; }
+  /* As tall as the screen under the header, never less than its content. */
+  .lp-hero { --lp-top: var(--header-height); position: relative; isolation: isolate; display: grid; align-items: end; min-block-size: calc(100vh - var(--lp-top)); min-block-size: calc(100svh - var(--lp-top)); overflow-x: clip; }
   /* The field. Its strength (--lp-gain) was set by measurement: the hero's smallest text keeps 4.5:1 at the brightest point
      of the light in both themes (scripts/quality/check-landing-field.mjs, quality step 3e, L-83): the live field holds the light under every text box to
      --lp-floor, and the CSS picture keeps its two lights clear of the text. It fades out at its foot into the page. */

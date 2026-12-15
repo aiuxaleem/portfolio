@@ -1,15 +1,24 @@
 ---
-/* Site header: skip link, fixed blurred bar (with the bar of the three websites above it, site-switch.astro), logo,
-   primary nav, display settings, call to action, and the mobile menu.
-   Markup and inline token styles match the legacy header; behaviour lives in islands/site-chrome.ts. */
+/* Site header (owner's choice, 14 December 2026, L-131: "Floating island"): skip link, then a fixed, transparent band that
+   holds one rounded, frosted bar floating a step below the top edge and inside the page's column (the island). In it: the
+   logo; beside it the website the reader is on, which opens the three websites (site-picker.astro, folded in from the strip
+   that sat above the header until L-131); the primary nav, whose groups each open one wide panel under the island (the
+   group's pages as icon tiles and, on the full portfolio, a featured item: the first case study, the newest blog post, the
+   availability line); display settings; the call to action; and the phone menu, a sheet of tiles grouped under small labels,
+   with nothing folded. Behaviour lives in islands/site-chrome.ts.
+   Geometry: the band is exactly --header-height tall, the island that height less its inset above, so everything that keeps
+   clear of the header (sticky heads, scroll margins, the reading bar) still measures --header-height. The band lets the
+   pointer through; only the island takes it. */
 import Button from '../ui/button.astro';
 import Logo from '../ui/logo.astro';
 import IconButton from '../ui/icon-button.astro';
-import SiteSwitch from './site-switch.astro';
-import { site, legacyChrome, parity, currentKey, isGroup, type NavEntry } from '../../content/site';
+import SitePicker from './site-picker.astro';
+import { site, legacyChrome, parity, currentKey, isGroup, availabilityLine, type NavEntry, type NavItem } from '../../content/site';
 import { siteOf, subCurrentKey, SUB_SITES } from '../../lib/sites';
 import { chrome, arNav } from '../../i18n/chrome';
 import { languageCounterpart } from '../../lib/seo';
+import { listedCaseStudies } from '../../lib/case-studies';
+import { listedPosts, postUrl } from '../../lib/posts';
 import { navIcon } from './nav-icons';
 
 interface Props { lang?: string; langs?: string; altLangHref?: string; /** No "Let's talk" button: the page is Contact itself. */ hideCta?: boolean }
@@ -20,7 +29,11 @@ const c = chrome[ar ? 'ar' : 'en'];
 const sub = ar ? undefined : siteOf(Astro.url.pathname);
 const subSite = sub ? SUB_SITES[sub] : undefined;
 const nav: NavEntry[] = ar ? arNav : parity ? legacyChrome.nav : subSite ? subSite.nav : site.nav;
+/* The logo is the way home in the bar, so a page called Home is not repeated beside it; the phone menu keeps it as a tile.
+   An audience website whose first page has its own name (For clients: Services) keeps it in the bar. */
+const barNav = parity ? nav : nav.filter(n => !(!isGroup(n) && n.key === 'home' && /^(Home|الرئيسية)$/.test(n.label)));
 const chevron = '<svg data-chevron width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>';
 const cta = ar ? { label: c.talk, href: '/ar#contact' } : parity ? legacyChrome.cta : subSite ? subSite.cta : site.cta;
 const current = ar ? (Astro.url.pathname.includes('/case-studies') ? 'work' : 'home') : subSite ? subCurrentKey(Astro.url.pathname) : currentKey(Astro.url.pathname);
 const home = ar ? '/ar' : '/';
@@ -31,166 +44,249 @@ const t = { ...c, langHint: hasOther ? c.langHint : c.langHintFallback, langTip:
 /* The menu adds its own resume link only when its groups hold none (heuristic judge, L-101: Resume and View resume one above the other). */
 const menuHasResume = nav.some(n => (isGroup(n) ? n.children : [n]).some(c => /\/resume$/.test(c.href)));
 const langHref = altLangHref || counterpart || (ar ? '/' : '/ar');
-const linkStyle = 'display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--tap-target); min-inline-size: var(--tap-target); padding-inline: var(--space-2); white-space: nowrap; font-size: var(--text-body-sm); font-weight: var(--weight-medium); color: var(--text-body); text-decoration: none; transition: color var(--duration-base) var(--ease-out);';
+const linkStyle = 'display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--tap-target); min-inline-size: var(--tap-target); padding-inline: var(--space-3); white-space: nowrap; font-size: var(--text-body-sm); font-weight: var(--weight-medium); color: var(--text-body); text-decoration: none; transition: color var(--duration-base) var(--ease-out);';
+
+/* Each group's featured item on the full portfolio (L-131): content the site already has, never written for the menu. */
+type Feature = { over: string; title: string; text?: string; href: string; cta: string };
+const features: Record<string, Feature> = {};
+if (!ar && !parity && !subSite) {
+  const [cs] = (await listedCaseStudies()).filter(e => !e.data.fixture);
+  const [post] = (await listedPosts()).filter(p => !p.data.fixture);
+  if (cs) features['recent-work'] = { over: 'Featured case study', title: cs.data.title, text: cs.data.lead, href: `/case-studies/${cs.id}`, cta: 'Read the case study' };
+  if (post) features['my-resources'] = { over: 'Newest on the blog', title: post.data.title, text: post.data.excerpt, href: postUrl(post), cta: 'Read the post' };
+  /* Where and when he works, in the words of the site's footer (i18n/chrome.ts), and the way to reach him: the Resume tile
+     beside it already offers the resume (judge, L-131). */
+  features['about-group'] = { over: 'Availability', title: availabilityLine, text: 'In Hyderabad on GCC hours, open to KSA and the UAE.', href: site.cta.href, cta: site.cta.label };
+}
+/* The phone menu: the logo at its top is the way home (as in the bar), then the pages that stand alone, then each group
+   under its name. */
+const loose = barNav.filter(n => !isGroup(n)) as NavItem[];
+const grouped = nav.filter(isGroup);
+/* A menu whose pages hold no resume (the Arabic one) offers it as one more tile among its pages (L-101, L-131). */
+const resumeTile = sub !== 'clients' && !menuHasResume;
+/* In a card with a featured item, a last page left alone on its row (Services in Work) becomes the card's foot, across the
+   whole card, so neither half of a row is left empty (judge, L-131). */
+const footOf = (n: { key: string; children: NavItem[] }) => features[n.key] && n.children.length > 3 && n.children.length % 2 === 1 ? n.children[n.children.length - 1] : undefined;
 ---
 <a href="#main" class="skip-link" style="position: fixed; inset-block-start: var(--space-4); inset-inline-start: var(--space-4); z-index: var(--z-toast); padding: var(--space-3) var(--space-5); border-radius: var(--radius-pill); background: var(--action-ink); color: var(--surface-card); font-weight: var(--weight-semibold); font-size: var(--text-body-sm); text-decoration: none; transform: translateY(-200%); transition: transform var(--duration-fast) var(--ease-out);">{t.skip}</a>
-<div aria-hidden="true" style={parity ? 'block-size: var(--header-height);' : 'block-size: calc(var(--header-height) + var(--tap-target));'}></div>
-<header data-site-header data-shared data-fixed="true" style="position: fixed; inset-block-start: 0px; inset-inline: 0px; inline-size: 100%; z-index: var(--z-sticky); background: var(--surface-header); -webkit-backdrop-filter: blur(var(--blur-header)); backdrop-filter: blur(var(--blur-header)); border-block-end: 1px solid var(--border-subtle);">
-  {!parity && <SiteSwitch current={sub ?? 'main'} ar={ar} />}
-  <div class="cory-container" data-hdr-row style="block-size: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);">
-    <a href={home} aria-label={subSite ? `Aleem AIUX, ${subSite.label}, home` : t.homeAria} style="display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); text-decoration: none; color: var(--text-strong); font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-h4); letter-spacing: var(--tracking-tight); flex-shrink: 0;">
-      <Logo size={28} decorative />
-      {/* The logo says AIUX in its tile since 20 November 2026 (L-84), so the main site shows it alone; an audience site names its audience. */}
-      {subSite && <span class="site-audience" lang="en">{subSite.label}</span>}
-    </a>
-    <nav data-hdr-desktop aria-label={ar ? 'التنقل الرئيسي' : 'Primary'}>
-      <ul data-nav-list style="display: flex; gap: var(--space-1); align-items: center;">
-        {nav.map(n => isGroup(n) ? (
-          <li class="nav-group" data-nav-group>
-            <button type="button" data-nav-link class="header-nav-link nav-group-button" aria-expanded="false" aria-controls={`nav-${n.key}`} aria-current={n.children.some(c => c.key === current) ? 'true' : undefined} style={linkStyle}>{n.label}<Fragment set:html={chevron} /></button>
-            <div id={`nav-${n.key}`} class="nav-panel" data-nav-panel>
-              {/* A card of four or more pages is two columns wide (L-125), so the pointer and the eye travel less far. */}
-              <ul class="nav-panel-list" data-cols={n.children.length > 3 ? '2' : undefined}>
-                {n.children.map(c => <li><a href={c.href} class="nav-panel-link" aria-current={c.key === current ? 'page' : undefined}>{navIcon(c.icon) && <span class="nav-panel-icon" aria-hidden="true" set:html={navIcon(c.icon)} />}<span class="nav-panel-text"><span class="nav-panel-label">{c.label}</span>{c.blurb && <span class="nav-panel-blurb">{c.blurb}</span>}</span></a></li>)}
-              </ul>
-            </div>
-          </li>
-        ) : <li><a data-nav-link href={n.href} aria-current={n.key === current ? 'page' : undefined} class="header-nav-link" style={linkStyle}>{n.label}</a></li>)}
-      </ul>
-    </nav>
-    <div data-hdr-end style="display: flex; align-items: center; gap: var(--space-4); flex-shrink: 0;">
-      {/* On a page without the button its invisible twin keeps the width, placed before the controls: the nav keeps its
-         place from page to page and the controls stay flush with the right edge. */}
-      {hideCta && <span data-hdr-talk aria-hidden="true" style="visibility: hidden;"><Button variant="secondary" size="md" href={cta.href} tabindex="-1">{cta.label}</Button></span>}
-      <div role="group" aria-label={t.display} style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1); border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); background: var(--surface-card);">
-        <IconButton variant="ghost" label={t.toLight} data-theme-toggle data-label-dark={t.toDark} data-label-light={t.toLight} data-tip-dark={t.darkTip} data-tip-light={t.lightTip}>
-          <svg data-icon-moon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-          <svg data-icon-sun width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-        </IconButton>
-        {!sub && <a href={langHref} hreflang={t.langLabelLang} title={t.langTip} class="header-lang" style="min-inline-size: var(--tap-target); min-block-size: var(--tap-target); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); padding-inline: var(--space-3); border-radius: var(--radius-pill); border: 0px; background: transparent; color: var(--text-link); font-weight: var(--weight-semibold); font-size: var(--text-ui-sm); cursor: pointer; text-decoration: none; transition: background var(--duration-base) var(--ease-out);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span lang={t.langLabelLang} class="header-lang-label"><span>{t.langLabel}{!hasOther && !ar && ' · الرئيسية'}</span>{!ar && <span class="header-lang-reserve" aria-hidden="true">{t.langLabel} · الرئيسية</span>}</span><span class="cory-visually-hidden"> ({t.langHint})</span></a>}
+<div aria-hidden="true" style="block-size: var(--header-height);"></div>
+<header data-site-header data-shared data-fixed="true" data-island={parity ? undefined : ''}>
+  <div class="cory-container" data-hdr-row>
+    <div class="hdr-island">
+      <div class="hdr-brand">
+        <a href={home} aria-label={subSite ? `Aleem AIUX, ${subSite.label}, home` : t.homeAria} aria-current={current === 'home' && !subSite ? 'page' : undefined} class="hdr-logo">
+          <Logo size={28} decorative />
+        </a>
+        {!parity && <span class="hdr-divider" aria-hidden="true"></span>}
+        {!parity && <SitePicker variant="header" current={sub ?? 'main'} ar={ar} />}
       </div>
-      {!hideCta && <span data-hdr-talk><Button variant="secondary" size="md" href={cta.href}>{cta.label}</Button></span>}
-      <span data-hdr-mobile><IconButton variant="secondary" label={t.openMenu} data-menu-open aria-expanded="false" aria-controls="site-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></IconButton><a href={sub ? '#site-footer' : '/sitemap'} class="ui-icon-button ui-icon-button-secondary" data-menu-nojs aria-label={t.menu} title={t.menu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a></span>
+      <nav data-hdr-desktop aria-label={ar ? 'التنقل الرئيسي' : 'Primary'}>
+        <ul data-nav-list role="list">
+          {barNav.map(n => isGroup(n) ? (
+            <li class="nav-group" data-nav-group>
+              <button type="button" data-nav-link class="header-nav-link nav-group-button" aria-expanded="false" aria-controls={`nav-${n.key}`} aria-current={n.children.some(c => c.key === current) ? 'true' : undefined} style={linkStyle}>{n.label}<Fragment set:html={chevron} /></button>
+              <div id={`nav-${n.key}`} class="nav-panel" data-nav-panel>
+                <div class="nav-panel-card" data-feature={features[n.key] ? '' : undefined}>
+                  {/* A card of four or more pages is two columns wide (L-125), so the pointer and the eye travel less far. */}
+                  <ul class="nav-panel-list" role="list" data-cols={n.children.length > 3 ? '2' : undefined}>
+                    {n.children.filter(c => c !== footOf(n)).map(c => <li><a href={c.href} class="nav-panel-link" aria-current={c.key === current ? 'page' : undefined}><span class="nav-panel-icon" aria-hidden="true" set:html={navIcon(c.icon)} /><span class="nav-panel-text"><span class="nav-panel-label">{c.label}</span>{c.blurb && <span class="nav-panel-blurb">{c.blurb}</span>}</span></a></li>)}
+                  </ul>
+                  {features[n.key] && (() => { const f = features[n.key]; return (
+                    <a href={f.href} class="nav-feature">
+                      <span class="nav-feature-over">{f.over}</span>
+                      <span class="nav-feature-title">{f.title}</span>
+                      {f.text && <span class="nav-feature-text">{f.text}</span>}
+                      <span class="nav-feature-cta">{f.cta}<Fragment set:html={arrow} /></span>
+                    </a>
+                  ); })()}
+                  {footOf(n) && (() => { const c = footOf(n)!; return (
+                    <ul class="nav-panel-list nav-panel-foot" role="list"><li><a href={c.href} class="nav-panel-link" aria-current={c.key === current ? 'page' : undefined}><span class="nav-panel-icon" aria-hidden="true" set:html={navIcon(c.icon)} /><span class="nav-panel-text"><span class="nav-panel-label">{c.label}</span>{c.blurb && <span class="nav-panel-blurb">{c.blurb}</span>}</span></a></li></ul>
+                  ); })()}
+                </div>
+              </div>
+            </li>
+          ) : <li><a data-nav-link href={n.href} aria-current={n.key === current ? 'page' : undefined} class="header-nav-link" style={linkStyle}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div data-hdr-end class="hdr-end">
+        {/* On a page without the button its invisible twin keeps the width, placed before the controls: the nav keeps its
+           place from page to page and the controls stay flush with the island's end. */}
+        {hideCta && <span data-hdr-talk aria-hidden="true" style="visibility: hidden;"><Button variant="secondary" size="sm" href={cta.href} tabindex="-1">{cta.label}</Button></span>}
+        <div role="group" aria-label={t.display} class="hdr-settings">
+          <IconButton variant="ghost" label={t.toLight} data-theme-toggle data-label-dark={t.toDark} data-label-light={t.toLight} data-tip-dark={t.darkTip} data-tip-light={t.lightTip}>
+            <svg data-icon-moon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <svg data-icon-sun width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </IconButton>
+          {!sub && <a href={langHref} hreflang={t.langLabelLang} title={t.langTip} class="header-lang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span lang={t.langLabelLang}>{t.langLabel}</span><span class="cory-visually-hidden"> ({t.langHint})</span></a>}
+        </div>
+        {!hideCta && <span data-hdr-talk><Button variant="secondary" size="sm" href={cta.href}>{cta.label}</Button></span>}
+        <span data-hdr-mobile><IconButton variant="secondary" label={t.openMenu} data-menu-open aria-expanded="false" aria-controls="site-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></IconButton><a href={sub ? '#site-footer' : '/sitemap'} class="ui-icon-button ui-icon-button-secondary" data-menu-nojs aria-label={t.menu} title={t.menu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a></span>
+      </div>
     </div>
   </div>
 </header>
 
-<div id="site-menu" role="dialog" aria-modal="true" aria-label={t.menu} tabindex="-1" data-menu hidden style="position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--surface-page); flex-direction: column; padding: var(--space-4) var(--gutter) var(--space-8); overflow: auto;">
-  <div style="block-size: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);">
-    <span style="font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-h4); color: var(--text-strong);">{t.menu}</span>
+<div id="site-menu" role="dialog" aria-modal="true" aria-label={t.menu} tabindex="-1" data-menu hidden>
+  <div class="menu-head">
+    <a href={home} class="hdr-logo menu-home" aria-current={current === 'home' && !subSite ? 'page' : undefined}><Logo size={28} decorative /><span class="cory-visually-hidden">{subSite ? `Aleem AIUX, ${subSite.label}, home` : t.homeAria}</span><span class="hdr-divider" aria-hidden="true"></span><span class="menu-home-label" aria-hidden="true"><Fragment set:html={navIcon('house', 18)} />{ar ? 'الرئيسية' : 'Home'}</span></a>
     <IconButton variant="secondary" label={t.closeMenu} data-menu-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></IconButton>
   </div>
-  <nav aria-label={ar ? 'التنقل الرئيسي' : 'Primary'} class="menu-nav" style="margin-block-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
-    {nav.map(n => isGroup(n) ? (
-      /* Each group folds, so the whole menu fits a phone's screen (task 2, L-100: 19 entries put About below the fold, behind
-         the pinned settings). Every group starts closed and the one holding this page is marked, not opened: opened, it pushed
-         the other sections behind the pinned settings with no sign the list went on (heuristics judge, round 5, L-106). */
-      <details class="menu-group" data-current={n.children.some(c => c.key === current) || undefined}>
-        <summary class="menu-group-summary">{navIcon(n.icon) && <span class="menu-icon" aria-hidden="true" set:html={navIcon(n.icon)} />}<span class="menu-group-text"><span id={`menu-group-${n.key}`} class="menu-group-name">{n.label}{n.children.some(c => c.key === current) && <span class="cory-visually-hidden">{ar ? ' (القسم الحالي)' : ' (this section)'}</span>}</span>{n.hint && <span class="menu-group-hint">{n.hint}</span>}</span><Fragment set:html={chevron} /></summary>
-        <ul class="menu-group-list" aria-labelledby={`menu-group-${n.key}`}>{n.children.map(c => <li><a data-nav-link href={c.href} aria-current={c.key === current ? 'page' : undefined} class="menu-nav-link menu-nav-child"><Fragment set:html={navIcon(c.icon)} /><span>{c.label}</span></a></li>)}</ul>
-      </details>
-    ) : <a data-nav-link href={n.href} aria-current={n.key === current ? 'page' : undefined} class="menu-nav-link" style="display: flex; align-items: center; min-block-size: var(--tap-target); padding-block: var(--space-2); font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-title); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-decoration: none; inline-size: fit-content;">{navIcon(n.icon) && <span class="menu-icon" aria-hidden="true" set:html={navIcon(n.icon)} />}<span class="menu-label">{n.label}</span></a>)}
-    {sub !== 'clients' && !menuHasResume && <a data-link href={site.resumeUrl} style="display: inline-flex; align-items: center; gap: var(--space-2); inline-size: fit-content; min-block-size: var(--tap-target); margin-block-start: var(--space-4); font-size: var(--text-body-md); font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: none;">{t.resume}</a>}
+  {!parity && <SitePicker variant="menu" current={sub ?? 'main'} ar={ar} />}
+  <nav aria-label={ar ? 'التنقل الرئيسي' : 'Primary'} class="menu-nav">
+    {/* Nothing folds (L-131): every page is a tile, two to a row where two fit, the groups' names as small labels over their
+       tiles, so the whole site is one look away and a page is one tap away. */}
+    {(loose.length > 0 || resumeTile) && <div class="menu-section"><ul class="menu-group-list" role="list">{loose.map(n => <li><a data-nav-link href={n.href} aria-current={n.key === current ? 'page' : undefined} class="menu-nav-link menu-nav-child"><Fragment set:html={navIcon(n.icon)} /><span>{n.label}</span></a></li>)}{resumeTile && <li><a data-link href={site.resumeUrl} class="menu-nav-link menu-nav-child"><Fragment set:html={navIcon('file-text')} /><span>{t.resume}</span></a></li>}</ul></div>}
+    {grouped.map(n => (
+      <div class="menu-section" data-current={n.children.some(c => c.key === current) || undefined}>
+        <p id={`menu-group-${n.key}`} class="menu-section-label">{navIcon(n.icon, 16) && <Fragment set:html={navIcon(n.icon, 16)} />}<span>{n.label}</span>{n.children.some(c => c.key === current) && <span class="cory-visually-hidden">{ar ? ' (القسم الحالي)' : ' (this section)'}</span>}</p>
+        <ul class="menu-group-list" role="list" aria-labelledby={`menu-group-${n.key}`}>{n.children.map(c => <li><a data-nav-link href={c.href} aria-current={c.key === current ? 'page' : undefined} class="menu-nav-link menu-nav-child"><Fragment set:html={navIcon(c.icon)} /><span>{c.label}</span></a></li>)}</ul>
+      </div>
+    ))}
   </nav>
-  <div class="menu-foot" style="margin-block-start: auto; padding-block-start: var(--space-8); display: grid; gap: var(--space-4);">
-    <div role="group" aria-label={t.display} style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);">
-      <button type="button" data-theme-toggle data-menu-theme data-label-dark={t.toDark} data-label-light={t.toLight} class="menu-setting" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-block-size: var(--tap-target); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border-interactive); background: var(--surface-card); color: var(--text-strong); font-weight: var(--weight-semibold); font-size: var(--text-body-sm); cursor: pointer; text-align: start;"><span data-theme-text>{t.toLight}</span><svg data-icon-moon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg data-icon-sun width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
-      {!sub && <a href={langHref} hreflang={t.langLabelLang} class="menu-setting" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-block-size: var(--tap-target); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border-interactive); background: var(--surface-card); color: var(--text-strong); font-weight: var(--weight-semibold); font-size: var(--text-body-sm); cursor: pointer; text-align: start; text-decoration: none;"><span><span lang={t.langLabelLang}>{t.langLabel}</span><span class="cory-visually-hidden"> ({t.langHint})</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></a>}
+  <div class="menu-section menu-display">
+    <div role="group" aria-label={t.display} class="menu-settings">
+      <button type="button" data-theme-toggle data-menu-theme data-label-dark={t.toDark} data-label-light={t.toLight} data-tip-dark={t.darkTip} data-tip-light={t.lightTip} aria-label={t.toLight} class="menu-setting"><span data-theme-text>{t.lightTip}</span><svg data-icon-moon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg data-icon-sun width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+      {!sub && <a href={langHref} hreflang={t.langLabelLang} class="menu-setting"><span><span lang={t.langLabelLang}>{t.langLabel}</span><span class="cory-visually-hidden"> ({t.langHint})</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></a>}
     </div>
-    {!hasOther && !sub && <p style="margin: 0; font-size: var(--text-caption); color: var(--text-muted);">{c.langTipFallback}</p>}
-    {!hideCta && <Button variant="primary" size="lg" fullWidth href={cta.href}>{cta.label}</Button>}
+    {!hasOther && !sub && <p class="menu-note">{c.langTipFallback}</p>}
   </div>
+  {!hideCta && <div class="menu-foot">
+    <Button variant="primary" size="lg" fullWidth href={cta.href}>{cta.label}</Button>
+  </div>}
 </div>
 
 <style is:global>
-  /* Beside the logo (L-67): on the full portfolio its name, AIUX, after a hairline; an audience website names its audience
-     instead (docs/SITES.md), hidden on narrow screens, where the menu says it. */
-  /* Under 500px the bar has no room for the name beside the logo and its controls (measured from 320 to 1280px: Menu or
-     Let's talk left the screen between 375 and 480px): the logo alone, as the admin bar drops its badge on narrow
-     screens (L-45); the site switch above already says Full portfolio. From 500 to 539px a step smaller. */
+  /* ---- The band and the island (L-131) ---- */
+  /* The island floats one step (--space-2) below the screen's top edge at every width. */
+  [data-site-header] { --hdr-inset: var(--space-2); z-index: var(--z-sticky); inline-size: 100%; pointer-events: none; }
+  [data-site-header] [data-hdr-row] { padding-block-start: var(--hdr-inset); }
+  /* One rim all round (judge, L-131): the island's padding at each end equals the space above and below a 44 px control, so
+     the round buttons at its end sit in it as a pill sits in a pill. */
+  .hdr-island { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); block-size: calc(var(--header-height) - var(--hdr-inset)); min-inline-size: 0; padding-inline: calc((var(--header-height) - var(--hdr-inset) - var(--tap-target)) / 2); border-radius: var(--radius-pill); background: var(--surface-header); -webkit-backdrop-filter: blur(var(--blur-header)); backdrop-filter: blur(var(--blur-header)); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border-subtle); pointer-events: auto; transition: box-shadow var(--duration-base) var(--ease-out); }
+  /* Once the page has moved under it, the island lifts a step off it (site-chrome.ts marks the header). */
+  [data-site-header][data-scrolled] .hdr-island { box-shadow: var(--shadow-md), inset 0 0 0 1px var(--border-default); }
+  /* The legacy comparison build (LEGACY_PARITY=1) keeps the flat bar it is compared with. */
+  [data-site-header]:not([data-island]) { pointer-events: auto; background: var(--surface-header); border-block-end: 1px solid var(--border-subtle); }
+  [data-site-header]:not([data-island]) [data-hdr-row] { padding-block-start: 0; }
+  [data-site-header]:not([data-island]) .hdr-island { block-size: var(--header-height); padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hdr-brand { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; flex-shrink: 0; }
+  .hdr-logo { display: inline-flex; align-items: center; min-block-size: var(--tap-target); padding-inline: var(--space-3) var(--space-2); border-radius: var(--radius-pill); color: var(--text-strong); text-decoration: none; }
+  .hdr-divider { inline-size: 1px; block-size: var(--space-5); background: var(--border-default); }
+  /* Under 600px of header the website switch is in the phone menu, at its top; the bar keeps the logo and two buttons. */
+  @container (max-width: 599px) { .hdr-brand > :is(.hdr-divider, .site-picker) { display: none; } }
+  [data-hdr-desktop] > ul { display: flex; align-items: center; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+  .hdr-end { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+  .hdr-settings { display: flex; align-items: center; gap: var(--space-2); }
+  .header-lang { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-inline-size: var(--tap-target); min-block-size: var(--tap-target); padding-inline: var(--space-3); border-radius: var(--radius-pill); color: var(--text-link); font-weight: var(--weight-semibold); font-size: var(--text-ui-sm); text-decoration: none; transition: background var(--duration-base) var(--ease-out); }
+  /* The language link joins the island with the pages (from 960px of header); below that it is in the menu's foot. */
+  @container (max-width: 959px) { .header-lang { display: none; } }
+  /* Under 500px the logo is a step smaller, so the bar keeps its two buttons at 320px (L-45, L-67). */
   @media (max-width: 539px) { [data-hdr-row] .aleem-logo { block-size: 24px; inline-size: auto; } }
-  .site-audience { display: none; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-muted); font-family: var(--font-sans); font-size: var(--text-caption); font-weight: var(--weight-semibold); white-space: nowrap; }
-  @media (min-width: 640px) { .site-audience { display: inline-block; } }
   .skip-link:focus { transform: none !important; }
-  /* Seven links fit the bar from 960px up; between 960 and 1023px they sit a step closer so no label is squeezed. */
-  @container (max-width: 1023px) { [data-hdr-desktop] ul { gap: var(--space-2) !important; } }
+  /* Between 960 and 1023px the pages sit a step closer so no label is squeezed. */
+  @container (max-width: 1023px) { [data-hdr-desktop] > ul { gap: 0 !important; } }
   [data-menu]:not([hidden]) { display: flex; }
   /* Without JavaScript the menu button cannot open the menu, so it gives way to a link of the same look to the page that lists
      every page (/sitemap; the footer's links on an audience website). With scripting the link never shows (L-72). */
   [data-menu-nojs] { display: none; }
   @media (scripting: none) { [data-menu-open] { display: none !important; } [data-menu-nojs] { display: inline-grid; } }
-  /* Header menus: a group's button opens a card of its pages under it. Hover opens it on a pointer device (with a bridge, so
-     the pointer can travel down); click, Enter or Space opens it anywhere; Escape and a click outside close it. */
+
+  /* ---- Header menus: a group's button opens its panel. Hover opens it on a pointer device (with a bridge, so the pointer can
+     travel down); click, Enter or Space opens it anywhere; Escape and a click outside close it. ---- */
   .nav-group { position: relative; }
   .nav-group-button { gap: var(--space-1); border: 0; background: transparent; cursor: pointer; font-family: inherit; }
   .nav-group-button [data-chevron] { transition: transform var(--duration-base) var(--ease-out); }
   .nav-group-button[aria-expanded="true"] [data-chevron] { transform: rotate(180deg); }
+  /* An open group says so by its chevron and its words, not by an underline: the underline marks the section the reader is in,
+     and two underlines at once read as two current sections (judge, L-131). */
+  .header-nav-link.nav-group-button[aria-expanded="true"] { color: var(--text-strong) !important; text-decoration-line: none !important; }
   .nav-panel { display: none; position: absolute; inset-block-start: 100%; inset-inline-start: 50%; transform: translateX(-50%); padding-block-start: var(--space-2); z-index: var(--z-raised); }
   [dir="rtl"] .nav-panel { transform: translateX(50%); }
+  /* One stage (L-131): the pages' groups open their panels in one place, centred under the island, so moving from Work to
+     Writing changes what the panel holds, not where it is. The bridge is the gap between the island and the panel. */
+  [data-island] [data-hdr-desktop] .nav-group { position: static; }
+  [data-island] [data-hdr-desktop] .nav-panel { padding-block-start: var(--space-3); }
   .nav-group-button[aria-expanded="true"] + .nav-panel { display: block; }
   /* Without the script, hover alone opens a card. With it (data-nav-ready), the script owns the open state, so hover and click
      can never leave two cards open (islands/site-chrome.ts). */
   @media (hover: hover) { :root:not([data-nav-ready]) .nav-group:hover > .nav-panel { display: block; } :root:not([data-nav-ready]) .nav-group:hover > .nav-group-button [data-chevron] { transform: rotate(180deg); } }
-  .nav-panel-list { display: grid; gap: var(--space-1); inline-size: max-content; min-inline-size: 16rem; max-inline-size: 22rem; margin: 0; padding: var(--space-2); list-style: none; border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-lg); }
+  .nav-panel-card { display: grid; gap: var(--space-2); inline-size: max-content; max-inline-size: calc(100vw - 2 * var(--gutter)); padding: var(--space-2); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--border-subtle); }
+  .nav-panel-card[data-feature] { grid-template-columns: minmax(0, 1fr) 16rem; align-items: start; }
+  .nav-panel-list { display: grid; gap: var(--space-1); align-content: start; inline-size: 20rem; max-inline-size: 100%; margin: 0; padding: 0; list-style: none; }
   /* Two columns for a card of four or more (L-125). A last page left alone on its row takes the row, under a hairline:
      in Work that is Services, the one entry that is an offer and not a body of work. */
-  .nav-panel-list[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); inline-size: 38rem; max-inline-size: calc(100vw - 2 * var(--gutter)); }
+  .nav-panel-list[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); inline-size: 36rem; }
   .nav-panel-list[data-cols="2"] > li:last-child:nth-child(odd) { grid-column: 1 / -1; margin-block-start: var(--space-1); padding-block-start: var(--space-2); border-block-start: 1px solid var(--border-subtle); }
-  .nav-panel-link { display: flex; align-items: flex-start; gap: var(--space-3); block-size: 100%; min-block-size: var(--tap-target); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius: var(--radius-md); text-decoration: none; color: var(--text-strong); }
+  .nav-panel-foot { grid-column: 1 / -1; inline-size: auto; padding-block-start: var(--space-2); border-block-start: 1px solid var(--border-subtle); }
+  .nav-panel-foot .nav-panel-text { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); }
+  .nav-panel-link { display: flex; align-items: flex-start; gap: var(--space-3); block-size: 100%; min-block-size: var(--tap-target); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius: var(--radius-lg); text-decoration: none; color: var(--text-strong); }
   /* The page's icon in a tile (L-125): the tile of Home's Work bento, so a page looks the same wherever it is named. */
-  .nav-panel-icon, .menu-icon { flex-shrink: 0; display: grid; place-items: center; inline-size: var(--space-10); block-size: var(--space-10); border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--text-muted); transition: color var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out); }
+  .nav-panel-icon { flex-shrink: 0; display: grid; place-items: center; inline-size: var(--space-10); block-size: var(--space-10); border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--text-muted); transition: color var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out); }
   .nav-panel-text { display: grid; gap: 2px; min-inline-size: 0; align-self: center; }
-  .nav-panel-link[aria-current="page"] .nav-panel-icon, .nav-panel-link:focus-visible .nav-panel-icon { color: var(--text-link); }
-  .nav-panel-link[aria-current="page"] .nav-panel-icon { background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border-default); }
-  .nav-panel-label { font-size: var(--text-body-sm); font-weight: var(--weight-semibold); }
+  .nav-panel-link:is([aria-current="page"], [aria-current="true"]) .nav-panel-icon, .nav-panel-link:focus-visible .nav-panel-icon { color: var(--text-link); }
+  .nav-panel-link:is([aria-current="page"], [aria-current="true"]) .nav-panel-icon { background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border-default); }
+  .nav-panel-label { font-size: var(--text-body-sm); font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
   .nav-panel-blurb { font-size: var(--text-caption); line-height: var(--leading-normal); color: var(--text-muted); white-space: normal; }
-  .nav-panel-link[aria-current="page"] { background: var(--surface-sunken); }
-  .nav-panel-link[aria-current="page"] .nav-panel-label { color: var(--text-link); }
+  /* You are here: a tint and a rim in the interactive edge colour, never the featured card's surface (judge, L-131). */
+  .nav-panel-link:is([aria-current="page"], [aria-current="true"]) { background: var(--action-ghost-hover); box-shadow: inset 0 0 0 1px var(--border-interactive); }
+  .nav-panel-link:is([aria-current="page"], [aria-current="true"]) .nav-panel-label { color: var(--text-link); }
   .nav-panel-link:focus-visible { background: var(--action-ghost-hover); }
-  @media (hover: hover) { .nav-panel-link:hover { background: var(--action-ghost-hover); } .nav-panel-link:hover .nav-panel-icon { color: var(--text-link); } }
-  /* Mobile menu: a group's name, then its pages, one step in. */
-  [data-menu] { overflow-y: auto; }
-  /* The menu is longer than a phone screen since the groups; the foot (settings, "Let's talk") stays in view where the
-     screen is tall enough, so the main action is never below the fold. Short landscape screens scroll it as before. Its
-     offset matches the menu's bottom padding (--space-8), so it rests on the screen's foot: with half of it, a 16 px strip of
-     scrolled links showed beneath it (mobile review, 16 November 2026, L-74), and 4 px more, past the screen's foot, close a
-     sub-pixel line of the links that still showed at some densities (second review, same day). */
-  @media (min-height: 600px) { .menu-foot { position: sticky; inset-block-end: calc(-1 * var(--space-8) - 4px); padding-block: var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)) !important; background: var(--surface-page); border-block-start: 1px solid var(--border-subtle); } }
-  /* A short fade above the foot says the list goes on under it (mobile review, 16 November 2026, L-74): with the foot in view
-     the list was cut mid-word at its edge, with nothing to say that more links were below. */
-  @media (min-height: 600px) { .menu-foot::before { content: ""; position: absolute; inset-inline: 0; inset-block-end: 100%; block-size: var(--space-6); background: linear-gradient(to bottom, transparent, var(--surface-page)); pointer-events: none; } }
-  .menu-group { padding-block: var(--space-1); } /* a details element: block, which every engine lays out the same */
-  .menu-group > .menu-group-list { margin-block: var(--space-2) var(--space-3); }
-  .menu-group-summary { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--tap-target); padding-block: var(--space-2); font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); line-height: var(--leading-snug); color: var(--text-strong); cursor: pointer; list-style: none; }
-  /* A group's name with, while it is closed, what it holds (L-125): the reader sees where a page is before a tap. */
-  .menu-group-text { flex: 1 1 auto; min-inline-size: 0; display: grid; justify-items: start; gap: 2px; }
-  .menu-group-hint { font-family: var(--font-sans); font-size: var(--text-caption); font-weight: var(--weight-regular); line-height: var(--leading-normal); color: var(--text-muted); overflow-wrap: anywhere; }
-  .menu-group[open] .menu-group-hint { display: none; }
-  .menu-nav > .menu-nav-link { gap: var(--space-3); }
-  .menu-group-summary::-webkit-details-marker { display: none; }
-  /* The group holding this page carries the current-page underline of the header's links (site.css). */
-  .menu-group[data-current] .menu-group-name { padding-block-end: var(--space-1); background: var(--gradient-brand) no-repeat left bottom / 100% 2px; }
-  @media (forced-colors: active) { .menu-group[data-current] .menu-group-name { text-decoration: underline 2px; } }
-  .menu-group-summary [data-chevron] { inline-size: 20px; block-size: 20px; flex-shrink: 0; color: var(--text-muted); }
-  .menu-group[open] > .menu-group-summary [data-chevron] { rotate: 180deg; }
-  /* A group's pages are tiles, two to a row where two fit (L-125): a larger target for a thumb than a line of words, and
-     five pages take three rows, not five. The width is in rem, so with larger text they stack. */
+  /* The featured item (L-131): a second, quieter surface at the panel's end, one link, the group's one thing worth opening first. */
+  .nav-feature { display: flex; flex-direction: column; gap: var(--space-2); min-inline-size: 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-raised); box-shadow: var(--shadow-xs), inset 0 0 0 1px var(--border-default); color: var(--text-strong); text-decoration: none; transition: background var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out); }
+  .nav-feature-over { font-size: var(--text-overline); font-weight: var(--weight-bold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-link); }
+  .nav-feature-title { font-family: var(--font-display); font-size: var(--text-body-md); font-weight: var(--weight-bold); line-height: var(--leading-snug); overflow-wrap: anywhere; }
+  /* Its line is a teaser: the whole of it is one click away (CLAUDE.md 2.3). */
+  .nav-feature-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: var(--text-caption); line-height: var(--leading-normal); color: var(--text-muted); }
+  .nav-feature-cta { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-link); }
+  .nav-feature-cta > svg { flex: none; transition: translate var(--duration-spring-pop) var(--ease-spring-pop); }
+  .nav-feature:focus-visible { box-shadow: inset 0 0 0 1px var(--border-interactive); }
+  .nav-feature:focus-visible .nav-feature-cta > svg { translate: var(--space-1) 0; }
+  [dir="rtl"] .nav-feature-cta > svg { scale: -1 1; }
+
+  /* ---- The phone menu (L-131): a sheet with the websites at the top, every page as a tile under its group's name, and the
+     settings and the call to action pinned at its foot. ---- */
+  [data-menu] { position: fixed; inset: 0; z-index: var(--z-overlay); flex-direction: column; gap: var(--space-4); padding: var(--space-2) var(--gutter) var(--space-8); overflow-y: auto; background: var(--surface-page); }
+  .menu-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); block-size: var(--header-height); flex: none; }
+  /* The logo is the way home here too, named in words beside it, as the bar has no room for (L-131). */
+  .menu-home { gap: var(--space-3); padding-inline: var(--space-1) var(--space-3); }
+  .menu-home-label { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-body-sm); font-weight: var(--weight-semibold); color: var(--text-muted); }
+  .menu-home-label > svg { flex: none; }
+  .menu-home[aria-current="page"] .menu-home-label { padding-block-end: 2px; background: var(--gradient-brand) no-repeat left bottom / 100% 2px; }
+  .menu-nav { display: grid; gap: var(--space-4); }
+  .menu-section { display: grid; gap: var(--space-2); }
+  .menu-section-label { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-overline); font-weight: var(--weight-bold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-muted); }
+  .menu-section-label > svg { flex: none; }
+  /* The group that holds this page: its name in the link colour, said in words for a screen reader. */
+  .menu-section[data-current] > .menu-section-label { color: var(--text-link); }
+  /* A group's pages are tiles, two to a row where two fit (L-125): a larger target for a thumb than a line of words. The width
+     is in rem, so with larger text they stack. A last tile left alone takes its row, as in the header's card. */
   .menu-group-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-  .menu-group-list > li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* a last tile left alone takes its row, as in the header's card */
-  /* Every page link in the phone menu is one size, whether it sits in a group or not. */
-  .menu-nav > .menu-nav-link { font-size: var(--text-h3) !important; font-weight: var(--weight-bold) !important; letter-spacing: normal !important; }
-  .menu-nav-child { display: flex; align-items: center; gap: var(--space-2); block-size: 100%; min-block-size: var(--space-12); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--surface-card); font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-body-md); line-height: var(--leading-snug); color: var(--text-strong); text-decoration: none; overflow-wrap: anywhere; }
+  .menu-group-list > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .menu-nav-child { display: flex; align-items: center; gap: var(--space-2); block-size: 100%; min-block-size: var(--space-12); padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); background: var(--surface-card); font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-body-md); line-height: var(--leading-snug); color: var(--text-strong); text-decoration: none; overflow-wrap: anywhere; }
   .menu-nav-child > svg { flex-shrink: 0; color: var(--text-muted); }
   .menu-nav-child > span { min-inline-size: 0; }
   .menu-nav-child:not([aria-current="page"]):focus-visible { background: var(--action-ghost-hover); }
-  /* The page the reader is on: the header's underline along the tile's foot, a sunken ground, bold words (site.css, the rule
-     for every current link) and the icon in the link colour. A page that is not in a group (Home) has the underline under
-     its name alone, not under its icon as well, so the whole-link underline of site.css is taken off here. */
-  [data-menu] .menu-nav-child[aria-current="page"] { background: var(--gradient-brand) no-repeat left bottom / 100% 3px, var(--surface-sunken); }
+  /* The page the reader is on: the header's underline along the tile's foot, the tint and rim of the header's panels (L-131), bold words (site.css, the rule
+     for every current link) and the icon in the link colour. */
+  [data-menu] .menu-nav-child[aria-current="page"] { background: var(--action-ghost-hover); border-color: var(--border-interactive); }
+  /* One mark for the current page, the header's own: its words underlined in the brand line, not a second bar along the tile. */
+  [data-menu] .menu-nav-child[aria-current="page"] > span { padding-block-end: 2px; background: var(--gradient-brand) no-repeat left bottom / 100% 2px; }
   .menu-nav-child[aria-current="page"] > svg { color: var(--text-link); }
-  [data-menu] .menu-nav > .menu-nav-link[aria-current="page"] { background: none; }
-  .menu-nav > .menu-nav-link[aria-current="page"] > .menu-label { padding-block-end: var(--space-1); background: var(--gradient-brand) no-repeat left bottom / 100% 3px; }
   @media (forced-colors: active) { .menu-nav-link[aria-current="page"] { text-decoration: underline 2px; } }
+  /* Only the call to action is pinned at the foot; the display settings close the list above it. */
+  .menu-display { margin-block-start: var(--space-2); }
+  .menu-foot { margin-block-start: auto; display: grid; }
+  .menu-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .menu-setting { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-block-size: var(--tap-target); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border-interactive); background: var(--surface-card); color: var(--text-strong); font: inherit; font-weight: var(--weight-semibold); font-size: var(--text-body-sm); cursor: pointer; text-align: start; text-decoration: none; }
+  .menu-note { margin: 0; font-size: var(--text-caption); color: var(--text-muted); }
+  /* The foot ("Let's talk") stays in view where the screen is tall enough, so the main action is never below the
+     fold. Short landscape screens scroll it. Its offset matches the menu's bottom padding (--space-8), so it rests on the
+     screen's foot: with half of it, a 16 px strip of scrolled links showed beneath it (mobile review, 16 November 2026, L-74),
+     and 4 px more, past the screen's foot, close a sub-pixel line of the links that still showed at some densities. */
+  @media (min-height: 600px) { .menu-foot { position: sticky; inset-block-end: calc(-1 * var(--space-8) - 4px); padding-block: var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)); background: var(--surface-page); border-block-start: 1px solid var(--border-subtle); } }
+  /* A short fade above the foot says the list goes on under it (L-74). */
+  @media (min-height: 600px) { .menu-foot::before { content: ""; position: absolute; inset-inline: 0; inset-block-end: 100%; block-size: var(--space-3); background: linear-gradient(to bottom, transparent, var(--surface-page)); pointer-events: none; } }
+
   /* Theme icons: the moon shows in light theme (switch to dark), the sun in dark. In the header's round button both stay in
      one cell and the hidden one is turned away and faded, so motion.css can turn one out and the other in (the design
      system's ThemeToggle, 20 November 2026, L-84); the phone menu's row, where the icon sits beside its words, swaps them. */
@@ -198,14 +294,13 @@ const linkStyle = 'display: inline-flex; align-items: center; justify-content: c
   [data-theme="dark"] .ui-icon-button[data-theme-toggle] > [data-icon-moon] { opacity: 0; rotate: 90deg; scale: 0.6; }
   :root:not([data-theme="dark"]) .ui-icon-button[data-theme-toggle] > [data-icon-sun] { opacity: 0; rotate: -90deg; scale: 0.6; }
   [data-theme="dark"] [data-menu-theme] [data-icon-moon], :root:not([data-theme="dark"]) [data-menu-theme] [data-icon-sun] { display: none; }
-  /* The language pill keeps one width on a wide screen, the width of its longer label ("· الرئيسية" when the page has no Arabic version), so the centred links stand in one place from page to page (round 5, L-120: they moved 27 px). On a phone the pill takes only its own words. */
-  .header-lang-label { display: inline-grid; justify-items: center; }
-  .header-lang-label > * { grid-area: 1 / 1; }
-  .header-lang-reserve { display: none; visibility: hidden; }
-  @media (min-width: 1024px) { .header-lang-reserve { display: block; } }
   @media (hover: hover) {
     .header-nav-link:hover { color: var(--text-strong) !important; }
-    .header-lang:hover, .menu-setting:hover { background: var(--action-ghost-hover) !important; }
+    .header-lang:hover, .menu-setting:hover, .hdr-logo:hover { background: var(--action-ghost-hover) !important; }
+    .nav-panel-link:hover { background: var(--action-ghost-hover); }
+    .nav-panel-link:hover .nav-panel-icon { color: var(--text-link); }
+    .nav-feature:hover { background: var(--action-ghost-hover); box-shadow: inset 0 0 0 1px var(--border-default); }
+    .nav-feature:hover .nav-feature-cta > svg { translate: var(--space-1) 0; }
     .menu-nav-child:not([aria-current="page"]):hover { background: var(--action-ghost-hover); }
   }
 </style>
