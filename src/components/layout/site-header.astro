@@ -162,7 +162,9 @@ const footOf = (n: { key: string; children: NavItem[] }) => features[n.key] && n
   [data-site-header] [data-hdr-row] { padding-block-start: var(--hdr-inset); }
   /* One rim all round (judge, L-131): the island's padding at each end equals the space above and below a 44 px control, so
      the round buttons at its end sit in it as a pill sits in a pill. */
-  .hdr-island { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); block-size: calc(var(--header-height) - var(--hdr-inset)); min-inline-size: 0; padding-inline: calc((var(--header-height) - var(--hdr-inset) - var(--tap-target)) / 2); border-radius: var(--radius-pill); background: var(--surface-header); -webkit-backdrop-filter: blur(var(--blur-header)); backdrop-filter: blur(var(--blur-header)); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border-subtle); pointer-events: auto; transition: box-shadow var(--duration-base) var(--ease-out); }
+  /* Solid, not frosted (owner, 15 December 2026): a see-through bar let white headings and swatches of the page read through
+     its words, so the island is the card surface and nothing under it shows. */
+  .hdr-island { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); block-size: calc(var(--header-height) - var(--hdr-inset)); min-inline-size: 0; padding-inline: calc((var(--header-height) - var(--hdr-inset) - var(--tap-target)) / 2); border-radius: var(--radius-pill); background: var(--surface-card); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border-subtle); pointer-events: auto; transition: box-shadow var(--duration-base) var(--ease-out); }
   /* Once the page has moved under it, the island lifts a step off it (site-chrome.ts marks the header). */
   [data-site-header][data-scrolled] .hdr-island { box-shadow: var(--shadow-md), inset 0 0 0 1px var(--border-default); }
   /* The legacy comparison build (LEGACY_PARITY=1) keeps the flat bar it is compared with. */

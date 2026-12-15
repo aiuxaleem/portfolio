@@ -207,6 +207,9 @@ const routeIcons = [
   /* Where a step opens a phase (or the tests send the work back to one), the phase's icon from the chips above sits on the
      node's rim, so the rail shows where the phases turn. Decorative: the step's own tag names the phase. */
   .pr-node-phase { position: absolute; inset-block-end: -4px; inset-inline-end: -7px; display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; background: var(--action-solid); border: 1px solid var(--action-solid-rim); color: var(--text-on-brand); } /* solid, like the design-system node at the rail's head */
+  /* On a phone the step's circle is 40 px, so the phase's badge is smaller and sits off its corner, clear of the number
+     (owner, 15 December 2026). */
+  @container (max-width: 599.98px) { .pr-node-phase { inline-size: 20px; block-size: 20px; inset-block-end: -8px; inset-inline-end: -11px; } .pr-node-phase > svg { inline-size: 12px; block-size: 12px; } }
 
   /* The loop: where the tests send the work back to an earlier phase, the rail from that step to the next is dashed in the link colour (an active path, not a gap) and
      carries the refresh icon of the note under the chips, so the loop shows in the still view too. The brand light does
