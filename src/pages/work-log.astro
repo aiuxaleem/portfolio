@@ -1,0 +1,108 @@
+---
+/* /work-log, the work log (owner request, 16 December 2026, L-134: "I want people to know all my work properly without
+   effecting the current pages design"). Every piece of design, product and AI work from the owner's task tracker at
+   Colaberry, curated (lib/work-log.ts, src/content/site/work-log.json): public, design, product and AI only, a searchable
+   index (the owner's three choices). The page: what it is and four counts; a search field with status and area chips, a
+   live count and Clear (the UX Library's filter bar, components.css); the log grouped by area, each row the work, the
+   product, a status badge with its word and the quarter, twelve rows an area at first with "Show more" (L-59); then the
+   way to the case studies. Built only from existing tokens and components; no other page changes. Without JavaScript the
+   filter bar is hidden and every row shows. Behaviour: islands/work-log.ts */
+import PageLayout from '../layouts/page-layout.astro';
+import Button from '../components/ui/button.astro';
+import LogRow from '../components/work-log/log-row.astro';
+import { workAreas, workItems, workUpdated, workSpan, quarterLabel } from '../lib/work-log';
+import { site } from '../content/site';
+
+const areas = workAreas();
+const shipped = workItems.filter(i => i.status === 'Shipped').length;
+const open = workItems.length - shipped;
+const tasks = workItems.reduce((n, i) => n + (i.count ?? 1), 0);
+const span = workSpan();
+const counts: [number, string][] = [[workItems.length, 'pieces of work'], [areas.length, 'areas'], [shipped, 'shipped'], [open, 'in progress']];
+const PAGE = 12;
+const updated = new Date(`${workUpdated}T00:00:00Z`);
+const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<PageLayout title="My Work Log · Aleem | AIUX" description={`Every piece of design, product and AI work ${site.name} has done at Colaberry since ${quarterLabel(span.first)}, searchable by area and status.`} page="work-log" bg="grid" mainStyle="outline: none; overflow: clip;">
+  <section class="wl-hero" aria-labelledby="work-log-title">
+    <div class="cory-container wl-hero-inner">
+      <p class="cory-overline" style="margin: 0;">Work · My Work Log</p>
+      <h1 id="work-log-title" class="wl-title-main">Every piece of work, in one list.</h1>
+      <p class="wl-lead">The design, product and AI work I have done at Colaberry since {quarterLabel(span.first)}, from my team's task tracker: {tasks} tasks, the repeated ones folded into one line each. Titles are rewritten so they name no colleague or client.</p>
+      <p class="case-kicker">Kept by <bdi>{site.name}</bdi> · Updated <time datetime={workUpdated}>{updatedLabel}</time></p>
+      <dl class="wl-counts">{counts.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wl-log" aria-labelledby="work-log-list-title">
+    <div class="cory-container wl-log-inner">
+      <h2 id="work-log-list-title" class="wl-h2">The log</h2>
+      <noscript><style>[data-wl-filters] { display: none; }</style></noscript>
+      <div class="project-filters" data-wl-filters>
+        <div class="form-field project-filter-search">
+          <label for="wl-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Find a piece of work</label>
+          <input id="wl-search" type="search" placeholder="A word, a product or an area" autocomplete="off" spellcheck="false" data-wl-search />
+        </div>
+        <div role="group" aria-labelledby="wl-status" class="project-filter-group" data-wl-group="status">
+          <span id="wl-status" class="project-filter-label">Status</span>
+          {[['Shipped', shipped], ['In progress', open]].map(([label, n]) => <button type="button" class="ui-chip" aria-pressed="false" data-wl-value={label}>{label}<span class="cory-visually-hidden">, </span><span class="chip-n">{n}</span></button>)}
+        </div>
+        <div role="group" aria-labelledby="wl-area" class="project-filter-group" data-wl-group="area">
+          <span id="wl-area" class="project-filter-label">Area</span>
+          {areas.map(g => <button type="button" class="ui-chip" aria-pressed="false" data-wl-value={g.id}>{g.area}<span class="cory-visually-hidden">, </span><span class="chip-n">{g.items.length}</span></button>)}
+        </div>
+        <div class="project-filter-group">
+          <p class="project-filter-count" role="status" aria-live="polite" data-wl-count>{workItems.length} pieces of work</p>
+          <Button variant="ghost" data-wl-clear hidden>Clear filters</Button>
+        </div>
+      </div>
+      <div class="project-empty" data-wl-empty hidden>
+        <p class="project-empty-title">Nothing in the log matches.</p>
+        <p class="project-empty-body">Try another word, remove a filter, or clear them all to see the whole log.</p>
+        <div><Button variant="secondary" data-wl-clear>Clear filters</Button></div>
+      </div>
+
+      {areas.map(g => (
+        <section class="wl-area" id={g.id} data-wl-area={g.id} aria-labelledby={`${g.id}-title`}>
+          <h3 id={`${g.id}-title`} class="wl-area-title">{g.area} <span class="wl-area-n" data-wl-area-n>{g.items.length}</span></h3>
+          <ol class="wl-list" role="list">
+            {g.items.map(i => <LogRow item={i} areaId={g.id} areaName={g.area} />)}
+          </ol>
+          {g.items.length > PAGE && <div class="wl-more" data-wl-more hidden><Button variant="secondary" data-wl-show-more>Show more</Button></div>}
+        </section>
+      ))}
+
+      <div class="wl-next">
+        <p class="wl-next-text">The stories behind the largest of these, with the problem, the decisions and what shipped, are in the case studies.</p>
+        <Button variant="secondary" href="/case-studies">Read the case studies</Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+  import '../components/islands/work-log.ts';
+</script>
+
+<style>
+  .wl-hero { padding-block: var(--section-y) var(--space-10); }
+  .wl-hero-inner { display: grid; gap: var(--space-5); justify-items: start; min-inline-size: 0; }
+  .wl-title-main { margin: 0; max-inline-size: 18ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .wl-lead { margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted); text-wrap: pretty; }
+  .wl-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-4) var(--space-8); inline-size: 100%; max-inline-size: 48rem; margin: var(--space-2) 0 0; }
+  .wl-counts > div { display: grid; gap: var(--space-1); padding-block-start: var(--space-3); border-block-start: 1px solid var(--border-default); min-inline-size: 0; }
+  .wl-counts dt { order: 2; font-size: var(--text-body-sm); color: var(--text-muted); }
+  .wl-counts dd { order: 1; margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-heading); color: var(--text-strong); font-variant-numeric: tabular-nums; }
+
+  .wl-log { padding-block: var(--space-6) var(--section-y); }
+  .wl-log-inner { display: grid; gap: var(--space-8); min-inline-size: 0; }
+  .wl-h2 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-heading); color: var(--text-strong); }
+
+  .wl-area { display: grid; gap: var(--space-3); min-inline-size: 0; scroll-margin-block-start: calc(var(--header-height) + var(--space-6)); }
+  .wl-area-title { margin: 0; display: flex; align-items: baseline; gap: var(--space-3); font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); line-height: var(--leading-heading); color: var(--text-strong); overflow-wrap: anywhere; }
+  .wl-area-n { font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-semibold); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .wl-list { margin: 0; padding: 0; list-style: none; display: grid; border-block-start: 1px solid var(--border-default); }
+  .wl-more { padding-block-start: var(--space-2); }
+  .wl-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); padding-block-start: var(--space-6); border-block-start: 1px solid var(--border-default); }
+  .wl-next-text { margin: 0; flex: 1 1 22rem; min-inline-size: 0; max-inline-size: var(--measure-lead); color: var(--text-body); line-height: var(--leading-relaxed); }
+</style>

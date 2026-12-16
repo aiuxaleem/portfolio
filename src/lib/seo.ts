@@ -20,6 +20,7 @@ export async function ogEntries(): Promise<OgEntry[]> {
     { path: 'home', title: 'I design AI products people can trust.', kicker: 'Hyderabad · GCC hours · KSA / UAE / remote' },
     { path: 'work', title: 'Projects', kicker: 'Work · My Projects' },
     { path: 'case-studies', title: 'Case studies', kicker: 'Work · My Case Studies' },
+    { path: 'work-log', title: 'Every piece of work, in one list.', kicker: 'Work · My Work Log' },
     { path: 'my-design-systems', title: 'Design systems people and AI agents build on.', kicker: 'Work · My Design Systems' },
     { path: 'skills', title: 'Skills I built, ready to use.', kicker: 'Work · My Claude Skills' },
     { path: 'blog', title: 'Blog', kicker: 'Writing · Blog' },

@@ -42,6 +42,8 @@ import { listedResources, categoryCounts } from '../lib/resources';
 import AiToolCard from '../components/cards/ai-tool-card.astro';
 import SkillCard from '../components/cards/skill-card.astro';
 import LatestShowcase from '../components/skills/latest-showcase.astro';
+import LogRow from '../components/work-log/log-row.astro';
+import { workItems, type WorkItem } from '../lib/work-log';
 import SkillShowcase from '../components/cards/skill-showcase.astro';
 import PluginCard from '../components/cards/plugin-card.astro';
 import DesignSystemCard from '../components/cards/design-system-card.astro';
@@ -61,6 +63,15 @@ const dsCardSample = [dsAll.find(x => !x.data.mine && !x.data.fixture && x.data.
 const skillsAll = await listedSkills();
 /* Latest Skills (L-130): a real skill with every part, one with no first command (Emil Kowalski's), the partial fixture (only the required fields, no panel) and the stress fixture. */
 const latestAll = await latestSkills();
+/* The work log's rows (L-134): a shipped one that folds repeated tasks, one in progress across quarters, then the stress
+   fixtures: a 120-character title with no product, an unbroken product, a one-word title. */
+const logSample: WorkItem[] = [
+  workItems.find(i => i.status === 'Shipped' && (i.count ?? 1) > 1),
+  workItems.find(i => i.status === 'In progress' && i.from !== i.quarter),
+  { title: stress.longTitle, area: 'Product design', product: stress.missing, status: 'In progress', quarter: '2026 Q4', from: '2026 Q4' },
+  { title: 'A product name that never breaks', area: 'Product design', product: stress.unbroken, status: 'Shipped', quarter: '2026 Q3', from: '2025 Q1', count: 120 },
+  { title: stress.oneWord, area: 'Product design', product: 'Website', status: 'Shipped', quarter: '2025 Q2', from: '2025 Q2' },
+].filter((x): x is WorkItem => !!x);
 const latestSample = [latestAll.find(x => !x.data.fixture && x.data.tryFirst && x.data.note), latestAll.find(x => !x.data.fixture && !x.data.tryFirst), latestAll.find(x => x.id === 'latest-partial-fixture'), latestAll.find(x => x.id === 'stress-fixture')].filter(x => x !== undefined);
 /* The skill card's states: one of mine with a download and a note, one of mine without a download (a fixture), one from someone else, and the stress fixture. */
 const skillSample = [skillsAll.find(x => x.data.mine && x.data.download && x.data.note), skillsAll.find(x => x.data.mine && x.data.fixture), skillsAll.find(x => !x.data.mine && !x.data.fixture && x.data.note), skillsAll.find(x => !x.data.mine && x.data.fixture)].filter(Boolean) as typeof skillsAll;
@@ -438,6 +449,9 @@ const dashEmpty = { days: 7, from: dashDays[0].day, to: dashDays[6].day, countin
             <h2 style={h2}>Latest Skills: one skill</h2>
             <p style={note}>A skill on /latest-skills (skills/latest-showcase.astro), alternating surfaces as on the page: one with every part (why, a note, install, a first command, what is inside, docs) and the Newest badge; one without a first command; the partial fixture with only the required fields (no panel, no licence, no docs); the stress fixture (a 120-⁠character title, unbroken strings, eight groups, nine tags).</p>
             {latestSample.map((x, i) => <LatestShowcase skill={x} index={i + 1} surface={i % 2 === 1 ? 'card' : undefined} fixture={`states-${theme}-${i}`} />)}
+            <h2 style={h2}>Work log: a row</h2>
+            <p style={note}>A row of <a data-link href="/work-log" style="color: var(--text-link);">/work-log</a> (work-log/log-row.astro): shipped, folding repeated tasks; in progress across quarters; a 120-⁠character title with no product; an unbroken product name; a one-word title.</p>
+            <div data-cq><ol role="list" style="display: grid; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--border-default);">{logSample.map(i => <LogRow item={i} areaId="product-design" areaName={i.area} />)}</ol></div>
             <h2 style={h2}>My Design Systems: the showcase</h2>
             <p style={note}>One of the owner's systems on /my-design-systems (cards/design-system-showcase.astro): this site's own with its live tokens and counted token total; one with its project's cover and a line to copy; one built for a client (no line, a walkthrough offered); the fixture with every field (five facts, a shared artifact, an unbroken address in the line); the fixture with only the required fields (no picture).</p>
             <div data-cq><ul style="display: grid; gap: var(--grid-gap); margin: 0; padding: 0; list-style: none;">{dsShowSample.map((x, i) => <li><DesignSystemShowcase system={x} id={`states-ds-${theme}-${i}`} /></li>)}</ul></div>

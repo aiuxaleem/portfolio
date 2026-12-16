@@ -1,0 +1,34 @@
+---
+/* One row of the work log (/work-log, L-134): the work, with the number of tasks it folds when it repeats; the product; the
+   status as a badge with its word (never colour alone); the quarter, or the span of quarters. Stacked on a phone, four
+   columns from 768 px. The data attributes are what islands/work-log.ts filters on. Shown on /_states with the stress
+   fixtures. */
+import { quarterLabel, type WorkItem } from '../../lib/work-log';
+
+interface Props { item: WorkItem; areaId: string; areaName: string }
+const { item: i, areaId, areaName } = Astro.props;
+const when = i.from && i.from !== i.quarter ? `${quarterLabel(i.from)} to ${quarterLabel(i.quarter)}` : quarterLabel(i.quarter);
+---
+<li class="wl-row" data-wl-item data-status={i.status} data-area={areaId} data-text={`${i.title} ${i.product} ${areaName}`}>
+  <p class="wl-work">{i.title}{i.count && i.count > 1 && <span class="wl-times">{i.count}&nbsp;tasks</span>}</p>
+  {i.product && <p class="wl-product">{i.product}</p>}
+  <p class="wl-status"><span class="ui-badge" data-tone={i.status === 'Shipped' ? 'success' : 'brand'}>{i.status}</span></p>
+  <p class="wl-when">{when}</p>
+</li>
+
+<style>
+  .wl-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1) var(--space-6); align-items: baseline; padding-block: var(--space-4); border-block-end: 1px solid var(--border-subtle); min-inline-size: 0; }
+  .wl-row p { margin: 0; min-inline-size: 0; }
+  .wl-work { font-weight: var(--weight-semibold); color: var(--text-strong); line-height: var(--leading-normal); overflow-wrap: anywhere; }
+  .wl-times { display: inline-block; margin-inline-start: var(--space-2); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-muted); white-space: nowrap; }
+  .wl-product { font-size: var(--text-body-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+  .wl-status { padding-block-start: var(--space-1); }
+  .wl-when { font-size: var(--text-body-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* The product's column stays even when a row has none, so the badges line up. */
+  @media (min-width: 768px) {
+    .wl-row { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) auto 9.5rem; }
+    .wl-row:not(:has(> .wl-product)) .wl-status { grid-column: 3; }
+    .wl-status { padding-block-start: 0; }
+    .wl-when { text-align: end; }
+  }
+</style>

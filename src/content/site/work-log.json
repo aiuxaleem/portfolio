@@ -1,0 +1,1261 @@
+{
+ "note": "The work log (/work-log): design, product and AI work from the owner's task tracker at Colaberry, curated on 16 December 2026. Titles are rewritten so they name no colleague, client or email address; repeated tasks are one row with their count. A client the site does not name is described, never named (the freight product is \"An AI freight platform\"; the public export refuses the name). IT, access, HR and compliance tasks are left out. Refresh by asking Claude Code to curate again from Basecamp.",
+ "updated": "2026-12-16",
+ "items": [
+  {
+   "title": "A UI/UX audit skill for AI agents",
+   "area": "AI workflows & automation",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "A UI skill for building on the design system",
+   "area": "AI workflows & automation",
+   "product": "An AI freight platform",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Appointment booking from the learning site's form",
+   "area": "AI workflows & automation",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "Insurance industry demo",
+   "area": "AI workflows & automation",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Support chatbot on the website",
+   "area": "AI workflows & automation",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Video podcast with subtitles workflow",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "A custom GPT for the school's brand guide",
+   "area": "AI workflows & automation",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Audio-to-video production workflow",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Automated podcast posts from Discord to the team's LinkedIn profiles",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Digital mentor avatars with chat",
+   "area": "AI workflows & automation",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Video podcast workflow, documented",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "YouTube video production workflow",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "AI audio generation workflow for the podcast",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Audio podcast workflow",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Automated podcast workflow, visualised",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Podcast automation, phase 2 plan",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "In progress",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Audio-to-audio voice change test",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "In progress",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  },
+  {
+   "title": "Method to publish 12 case studies a day",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "In progress",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  },
+  {
+   "title": "Method to publish one research episode a day",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "In progress",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  },
+  {
+   "title": "Presenter image generation with a trained LoRA model",
+   "area": "AI workflows & automation",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  },
+  {
+   "title": "Monthly ad and reel scripts for three audiences (working professionals, beginners, builders)",
+   "area": "Content & campaigns",
+   "product": "AI Systems Architect Accelerator",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q1",
+   "count": 14
+  },
+  {
+   "title": "Weekly and monthly publishing of four AI podcast series (daily news, research, case studies, India AI)",
+   "area": "Content & campaigns",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2025 Q1",
+   "count": 52
+  },
+  {
+   "title": "Meme creation exploration",
+   "area": "Content & campaigns",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Social media content packs",
+   "area": "Content & campaigns",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Magazine advertisement design",
+   "area": "Content & campaigns",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2",
+   "count": 2
+  },
+  {
+   "title": "Social post: what young people think about AI",
+   "area": "Content & campaigns",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Weekly social media posts for the school and the business",
+   "area": "Content & campaigns",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2025 Q1",
+   "count": 17
+  },
+  {
+   "title": "Facebook ad creatives: carousels, reels and AI/UGC video ads",
+   "area": "Content & campaigns",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2026 Q1",
+   "from": "2025 Q2",
+   "count": 7
+  },
+  {
+   "title": "Advertising banner for the academy",
+   "area": "Content & campaigns",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Comic strips for book chapters",
+   "area": "Content & campaigns",
+   "product": "Colaberry AI Research Labs",
+   "status": "In progress",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "A 15-email campaign",
+   "area": "Content & campaigns",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Blog article on AI and job loss",
+   "area": "Content & campaigns",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Blog article on the new H-1B visa fee",
+   "area": "Content & campaigns",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Blog articles",
+   "area": "Content & campaigns",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Creative calls to action and research-lab video sharing",
+   "area": "Content & campaigns",
+   "product": "Colaberry AI Research Labs",
+   "status": "In progress",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Open House email campaigns",
+   "area": "Content & campaigns",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q1",
+   "count": 3
+  },
+  {
+   "title": "Colaberry use-case episodes",
+   "area": "Content & campaigns",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Design collateral for a state investment summit",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Presentation deck redesigns in the brand",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2025 Q3",
+   "count": 7
+  },
+  {
+   "title": "Walk-in drive marketing collateral",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Book launch event creatives",
+   "area": "Decks & collateral",
+   "product": "Colaberry AI Research Labs",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Employee recognition certificates",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "One-pager for internal teams",
+   "area": "Decks & collateral",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Event brochure for consulting",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "Event brochure of case studies",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "Event one-pager",
+   "area": "Decks & collateral",
+   "product": "An AI freight platform",
+   "status": "Shipped",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "System diagram for a bill-of-materials product",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "Case study template",
+   "area": "Decks & collateral",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Diagrams for the book \"Trust Before Intelligence\"",
+   "area": "Decks & collateral",
+   "product": "Colaberry AI Research Labs",
+   "status": "In progress",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Integration overview sheet",
+   "area": "Decks & collateral",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Newsletter template",
+   "area": "Decks & collateral",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Pitch deck template",
+   "area": "Decks & collateral",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Presentation deck for a partner",
+   "area": "Decks & collateral",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Product one-pager",
+   "area": "Decks & collateral",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Logo set, logo system and design system for a new platform",
+   "area": "Design systems & brand",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Five logos and their design system",
+   "area": "Design systems & brand",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Content design and visual identity system",
+   "area": "Design systems & brand",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Design system for the AI product",
+   "area": "Design systems & brand",
+   "product": "Colaberry AI",
+   "status": "In progress",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Design system for the business",
+   "area": "Design systems & brand",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Design system for the school",
+   "area": "Design systems & brand",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Design-system extension for community and gamification",
+   "area": "Design systems & brand",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Logo",
+   "area": "Design systems & brand",
+   "product": "An AI freight platform",
+   "status": "In progress",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Logo for an AI taxonomy platform",
+   "area": "Design systems & brand",
+   "product": "Colaberry AI Research Labs",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Book cover design",
+   "area": "Design systems & brand",
+   "product": "Colaberry AI Research Labs",
+   "status": "In progress",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Brand templates",
+   "area": "Design systems & brand",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Brand style kit",
+   "area": "Design systems & brand",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "New logo for the design system",
+   "area": "Design systems & brand",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Social profile and cover images",
+   "area": "Design systems & brand",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Podcast category thumbnails",
+   "area": "Design systems & brand",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Logo style guide",
+   "area": "Design systems & brand",
+   "product": "Colaberry AI Research Labs",
+   "status": "Shipped",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  },
+  {
+   "title": "Accelerator portal UI changes",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "In-app onboarding and contextual guidance system",
+   "area": "Product design",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Phone companion: sticky player and one-thumb controls",
+   "area": "Product design",
+   "product": "Colaberry Live",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Platform screens redesign",
+   "area": "Product design",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Interview preparation product design",
+   "area": "Product design",
+   "product": "Soft-skills platform",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Presence and chat interface",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "UI changes mockup",
+   "area": "Product design",
+   "product": "An AI freight platform",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "UI design study from an agent product reference",
+   "area": "Product design",
+   "product": "An AI freight platform",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "UI/UX review of a voice agent's test console",
+   "area": "Product design",
+   "product": "AI voice agent",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Classroom week view: course, lab, quiz and video",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Community feed and post composer",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Design sign-off gates for the learning platform build (project builder, command centre, community, portfolio)",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2",
+   "count": 5
+  },
+  {
+   "title": "Flow for a new payment system",
+   "area": "Product design",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Live preview embed",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Member profile, leaderboard and level badge",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Project builder flow: idea, ten questions, requirements, tasks",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Repository redesign",
+   "area": "Product design",
+   "product": "AIXcelerator",
+   "status": "In progress",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Shareable student portfolio page",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Student home and command-centre dashboard",
+   "area": "Product design",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "UI reviews of the enterprise site's course and project-wizard screens",
+   "area": "Product design",
+   "product": "Colaberry Enterprise",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2",
+   "count": 2
+  },
+  {
+   "title": "Voice agent UX review",
+   "area": "Product design",
+   "product": "AI voice agent",
+   "status": "In progress",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Evidence retrieval flow for dispute management",
+   "area": "Product design",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "High-level product mockups",
+   "area": "Product design",
+   "product": "An AI freight platform",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4",
+   "count": 2
+  },
+  {
+   "title": "Product UI design",
+   "area": "Product design",
+   "product": "An AI freight platform",
+   "status": "In progress",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "UI design for a logistics client",
+   "area": "Product design",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Corrected a data premise behind an onboarding metric",
+   "area": "Research & strategy",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Found why video progress never reached 75 percent (a save loop)",
+   "area": "Research & strategy",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Three efforts aimed at one drop-off: an ownership finding",
+   "area": "Research & strategy",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "UI/UX talks and mentoring for the intern programme",
+   "area": "Research & strategy",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q1",
+   "count": 3
+  },
+  {
+   "title": "Welcome-sequence drop-offs re-derived for the onboarding design",
+   "area": "Research & strategy",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "AI accelerator platform research and findings",
+   "area": "Research & strategy",
+   "product": "AIXcelerator",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2025 Q3",
+   "count": 2
+  },
+  {
+   "title": "Master category brief for an AI learning-operations product",
+   "area": "Research & strategy",
+   "product": "Learning Ops AI",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Short-form video content strategy guide",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "AI video content strategy",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "AI-assisted design research",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "UX for the modern software developer",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Competitive analysis",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Mood board: emerging ideas",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Use-case documentation for a help-desk product",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Mood board: content marketing",
+   "area": "Research & strategy",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  },
+  {
+   "title": "Video teaser and one-pager for an event in Dubai",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Viral video concepts",
+   "area": "Video & AI avatars",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "AI avatar trained from recorded video",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Price-reveal viral video concept",
+   "area": "Video & AI avatars",
+   "product": "AI Systems Architect Accelerator",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Viral video concept revision against three source briefs",
+   "area": "Video & AI avatars",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "New AI avatar workflow",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "AI avatar video explainers",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q1",
+   "from": "2025 Q4",
+   "count": 2
+  },
+  {
+   "title": "Cartoon and animal avatar workflow",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "Demo video edit for a logistics client",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "Custom AI avatar production",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Product explainer video",
+   "area": "Video & AI avatars",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Video with an AI avatar",
+   "area": "Video & AI avatars",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "NotebookLM video with an AI avatar presenter",
+   "area": "Video & AI avatars",
+   "product": "Colaberry AI Podcast",
+   "status": "In progress",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Open House recap videos",
+   "area": "Video & AI avatars",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Accelerator website redesign and UI/UX audit",
+   "area": "Websites & landing pages",
+   "product": "AI Systems Architect Accelerator",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Enterprise website redesign and UI/UX audit",
+   "area": "Websites & landing pages",
+   "product": "Colaberry Enterprise",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Enterprise website redesign mockup",
+   "area": "Websites & landing pages",
+   "product": "Colaberry Enterprise",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Enterprise website redesign: type scale, contrast and tap targets, first screen, icons, page rhythm, proof page, segment pages, demo form",
+   "area": "Websites & landing pages",
+   "product": "Colaberry Enterprise",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4",
+   "count": 10
+  },
+  {
+   "title": "Training site navigation bar",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "UI/UX design review of the India website",
+   "area": "Websites & landing pages",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2026 Q4",
+   "from": "2026 Q4"
+  },
+  {
+   "title": "Home page content design review",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Landing page",
+   "area": "Websites & landing pages",
+   "product": "An AI freight platform",
+   "status": "In progress",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Landing page for beginners and career switchers",
+   "area": "Websites & landing pages",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Landing page for builders and founders",
+   "area": "Websites & landing pages",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Landing page for working professionals",
+   "area": "Websites & landing pages",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Open House card and form wired to live enterprise data",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2026 Q3",
+   "from": "2026 Q3"
+  },
+  {
+   "title": "Enterprise website",
+   "area": "Websites & landing pages",
+   "product": "Colaberry Enterprise",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Landing page review and approval",
+   "area": "Websites & landing pages",
+   "product": "AI Systems Architect Accelerator",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Podcast web page",
+   "area": "Websites & landing pages",
+   "product": "Colaberry AI Podcast",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2025 Q1",
+   "count": 2
+  },
+  {
+   "title": "Website imagery update",
+   "area": "Websites & landing pages",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2026 Q2",
+   "from": "2026 Q2"
+  },
+  {
+   "title": "Job readiness page changes",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2026 Q1",
+   "from": "2026 Q1"
+  },
+  {
+   "title": "Design collaboration on the new website build",
+   "area": "Websites & landing pages",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Directory of MCP servers and AI agents: interface",
+   "area": "Websites & landing pages",
+   "product": "Colaberry",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Web page for an H-1B policy assurance",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Website changes",
+   "area": "Websites & landing pages",
+   "product": "Agent Cory",
+   "status": "Shipped",
+   "quarter": "2025 Q4",
+   "from": "2025 Q4"
+  },
+  {
+   "title": "Blog page set up on HubSpot",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Events integrated into the training site",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "New landing pages for an AI programme",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "New promo video on the school website",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2025 Q3",
+   "from": "2025 Q3"
+  },
+  {
+   "title": "Landing page built in Framer and Webflow",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "One global header across the school and consulting sites",
+   "area": "Websites & landing pages",
+   "product": "Colaberry",
+   "status": "In progress",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Podcast link on the main website",
+   "area": "Websites & landing pages",
+   "product": "Colaberry AI Podcast",
+   "status": "In progress",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "School landing page, version 1 integration",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "Shipped",
+   "quarter": "2025 Q2",
+   "from": "2025 Q2"
+  },
+  {
+   "title": "Lead-capture landing page, design and build",
+   "area": "Websites & landing pages",
+   "product": "Colaberry School",
+   "status": "In progress",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  },
+  {
+   "title": "Web presence for a library of AI use cases",
+   "area": "Websites & landing pages",
+   "product": "AIXcelerator",
+   "status": "In progress",
+   "quarter": "2025 Q1",
+   "from": "2025 Q1"
+  }
+ ]
+}
