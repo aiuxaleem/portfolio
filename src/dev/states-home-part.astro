@@ -28,6 +28,10 @@ import { listedCaseStudies } from '../lib/case-studies';
 interface Props { theme: 'light' | 'dark' }
 const { theme } = Astro.props;
 const caseCards = (await listedCaseStudies()).filter(c => c.data.fixture);
+/* The hand of cards in the landing hero (L-133): five cards from the full fixture's cover, with a 120-character title, an
+   unbroken one and a one-word one (each shows in the tab on hover and focus, cut with an ellipsis). */
+const fanCover = caseCards.find(c => c.data.cover)?.data.cover;
+const fanCards = fanCover ? [stress.longTitle, stress.unbroken, stress.oneWord, stress.longTitle, stress.oneWord].map(title => ({ href: '#', title, kind: 'Case study', image: fanCover })) : [];
 const h2 = 'margin: 0; font-size: var(--text-h3); font-weight: var(--weight-bold); color: var(--text-strong);';
 const note = 'margin: 0; font-size: var(--text-body-sm); color: var(--text-muted);';
 ---
@@ -37,7 +41,7 @@ const note = 'margin: 0; font-size: var(--text-body-sm); color: var(--text-muted
           <div data-lazy-block style="display: grid; gap: var(--space-4); content-visibility: auto; contain-intrinsic-size: auto 900px;">
             <h2 style={h2}>Landing pages: the first screen</h2>
             <p style={note}>The hero of the hiring and client landing pages (L-83), here with an h2. The field behind it is the CSS picture (the checks run without motion; live, the WebGL field replaces it after load). First: a 120-⁠character title with an unbroken string in the lead and the status, and eight facts in the aside. Then the partial state: a one-word title, no status, no second action, no aside.</p>
-            <LandingHero level={2} landmark={false} id={`states-lp-hero-${theme}`} overline="For hiring managers" status={stress.unbroken} title={stress.longTitle} accent="heading wraps" lead={`${stress.longTitle} ${stress.unbroken}`} primary={{ label: 'Book a call', href: '#' }} secondary={{ label: 'View resume', href: '#' }}>
+            <LandingHero level={2} landmark={false} id={`states-lp-hero-${theme}`} overline="For hiring managers" status={stress.unbroken} title={stress.longTitle} accent="heading wraps" lead={`${stress.longTitle} ${stress.unbroken}`} primary={{ label: 'Book a call', href: '#' }} secondary={{ label: 'View resume', href: '#' }} cards={fanCards} cardsLabel="Stress cards">
               <dl slot="aside" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-4); margin: 0;">{[...stress.tags.slice(0, 7), stress.unbroken].map((t, i) => <div style="min-inline-size: 0;"><dt style="font-size: var(--text-caption); color: var(--text-muted);">Fact {i + 1}</dt><dd style="margin: 0; color: var(--text-strong); font-weight: var(--weight-semibold); overflow-wrap: anywhere;">{t}</dd></div>)}</dl>
             </LandingHero>
             <LandingHero level={2} landmark={false} id={`states-lp-hero-one-${theme}`} overline="For clients" title={stress.oneWord} lead="A lead long enough to read as the hero's supporting sentence, with no second action and no aside." primary={{ label: 'Book a call', href: '#' }} />

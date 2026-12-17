@@ -34,6 +34,11 @@ const now = profile.career[0];
 const listed = (await listedCaseStudies()).filter(x => !x.data.fixture);
 const featured = listed.filter(x => x.data.featured);
 const cases = [...featured, ...listed.filter(x => !featured.includes(x))].slice(0, 6);
+/* The hand of work in the hero (L-133): the case studies picked for the hero stack first (heroStack), then the featured,
+   then the newest; those with a landscape cover (a portrait one would sit in a card of bands), five in all, the first in
+   the middle. */
+const picked = listed.filter(x => x.data.heroStack);
+const fan = [...picked, ...featured.filter(x => !picked.includes(x)), ...listed.filter(x => !picked.includes(x) && !featured.includes(x))].filter(x => x.data.cover && x.data.cover.src.width / x.data.cover.src.height >= 1.3).slice(0, 5).map(x => ({ href: `/case-studies/${x.id}`, title: x.data.title, kind: 'Case study', image: x.data.cover! }));
 /* How I work best, and what I will ask (the owner's career framework of 25 October 2026, his own words made short): the
    conditions he does his best work in, and the questions he brings to a first call. Hiring is a decision on both sides. */
 const conditions: [string, string][] = [
@@ -54,14 +59,14 @@ const facts: [string, string][] = [
   ['Now', `${now.role} at ${now.company}, since ${now.start.slice(0, 4)}`],
   ['Experience', '12+ years, from enterprise UX to AI products'],
   ['Open to', site.hero.roles || site.hero.openTo],
-  ['Based in', `${site.location}, on GCC hours. ${site.availability.label}`],
+  ['Based in', `${site.location}, on GCC hours`],
 ];
 /* The notice period in the status line, where it adds no height (L-100: in the Based-in fact it pushed the call below a
    1366 x 657 screen). Not as a comment inside the tag: there it turned the prop into the word "true" (judge, L-101). */
-const heroStatus = site.availability.notice ? `${site.availability.label} · Notice period: ${site.availability.notice}` : site.availability.label;
+const heroStatus = site.availability.notice ? `${site.availability.label}\u00a0· Notice period:\u00a0${site.availability.notice.replace(/ /g, '\u00a0')}` : site.availability.label;
 ---
 <PageLayout title={`${profile.headline} · Aleem, for hiring managers`} description={`For recruiters and hiring managers: ${site.name}, ${profile.headline}. Experience, case studies, certifications and the resume in one place.`} page="hiring" hideCta bg="grid" mainStyle="outline: none; overflow: clip;" jsonLd={[personLd()]}>
-  <LandingHero id="hiring" overline="For hiring managers" status={heroStatus} title={`A ${profile.headline} for your team.`} accent="AI Product Designer" lead={`I'm ${site.name}. ${profile.positioning}`} primary={{ label: c.call, href: site.calendarUrl, newTab: true }} secondary={{ label: 'View resume', href: site.resumeUrl }}>
+  <LandingHero id="hiring" overline={heroStatus} overlineShort={site.availability.notice ? `${site.availability.label}\u00a0· ${site.availability.notice.replace(/\s*days?$/, '')}-day notice` : undefined} title={`A ${profile.headline} for your team.`} accent="AI Product Designer" lead={`I'm ${site.name}, with 12+ years in enterprise UX and AI products. ${profile.positioning.replace(/^I /, 'I\u00a0')}`} primary={{ label: c.call, href: site.calendarUrl, newTab: true }} secondary={{ label: 'View resume', href: site.resumeUrl }} cards={fan} cardsLabel="Selected case studies">
     <dl slot="aside" class="hiring-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </LandingHero>
 
@@ -114,9 +119,12 @@ const heroStatus = site.availability.notice ? `${site.availability.label} · Not
 <style>
   /* The four facts beside the lead, two by two: a rule above each, the label small, the fact strong. */
   .hiring-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-5) var(--space-8); margin: 0; }
+  @media (min-width: 600px) and (max-width: 1023.98px) { .hiring-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Four equal columns from 1024 px (review round 6). */
+  @media (min-width: 1024px) { .hiring-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .hiring-facts > div { display: grid; gap: var(--space-1); align-content: start; padding-block-start: var(--space-3); border-block-start: 1px solid var(--border-default); min-inline-size: 0; }
   .hiring-facts dt { font-family: var(--font-mono); font-size: var(--text-mono-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
-  .hiring-facts dd { margin: 0; font-size: var(--text-body-md); font-weight: var(--weight-semibold); line-height: var(--leading-heading); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .hiring-facts dd { margin: 0; font-size: var(--text-body-md); font-weight: var(--weight-medium); line-height: var(--leading-heading); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
   .hiring-all { justify-self: start; }
   /* How I work: the conditions beside the questions where there is room, the questions first below that. */
   .hiring-how { display: grid; gap: var(--space-10); align-items: start; }

@@ -1,55 +1,91 @@
 ---
-/* The first screen of the two audience landing pages (owner request, 18 November 2026, L-83). The headline runs across the
-   page in the oversized display size; under it the lead and the two calls to action on the left and, in the `aside` slot,
-   the facts a visitor checks first (the hiring page) or the index of the services (the client page). Behind it the field:
-   a CSS picture of two lights joined by a ribbon (the person, the agent acting for them, the handoff), which
-   islands/landing.ts replaces with the live WebGL field when motion is on. The headline's words rise into place one after
-   another (motion.css, "Landing pages"); the lead and the buttons follow. Everything a visitor needs (who, what level, what
-   to do) is in the first view at 1280 x 720 and 390 x 844 (verify.mjs, fold). */
+/* The first screen of the two audience landing pages (owner request, 18 November 2026, L-83; redesigned 16 December 2026,
+   L-133, after the hero of usehallmark.com at the owner's word: "get inspired from this website hero section"). One centred
+   column: the kicker in a pill, the headline on two lines with a hand-drawn stroke that draws itself under the accent words
+   once they have risen, the lead and the two calls to action. Under it the signature: a hand of real case-study covers,
+   fanned on an arc, that deals out from a pile on the first view; the card under the pointer or the keyboard straightens and
+   lifts, its neighbours make room, its title shows, and the hand leans a little toward the pointer (islands/landing.ts). In
+   the `aside` slot, under the fan, the facts a visitor checks first (the hiring page) or the index of the services (the
+   client page). Behind it the field: two lights joined by a ribbon (the person, the agent acting for them, the handoff),
+   which now flank the fan; islands/landing.ts replaces the CSS picture with the live WebGL field when motion is on.
+   Everything a visitor needs (who, what level, what to do) is in the first view at 1280 x 720 and 390 x 844 (verify.mjs, fold). */
+import type { ImageMetadata } from 'astro';
 import Button from '../ui/button.astro';
+import FittedImage from '../ui/fitted-image.astro';
 
 interface Action { label: string; href: string; newTab?: boolean; download?: boolean }
+export interface FanCard { href: string; title: string; kind: string; image: { src: ImageMetadata; alt: string; focus?: string } }
 interface Props {
   id: string;
   overline: string;
+  /** A shorter kicker for a phone, where the whole one would wrap. */
+  overlineShort?: string;
   /** A short status after the overline (availability). */
   status?: string;
   title: string;
-  /** The words of the title drawn in the brand gradient. */
+  /** The words of the title drawn in the brand gradient, with the drawn stroke under them. */
   accent?: string;
   lead: string;
   primary: Action;
   secondary?: Action;
+  /** The fanned hand of work under the calls to action: five cards from 900 px of container, the middle three below. */
+  cards?: FanCard[];
+  /** What the hand is, for a screen reader ("Selected case studies"). */
+  cardsLabel?: string;
   /** 2 on /_states, where the page has its own h1. */
   level?: 1 | 2;
   /** Off on /_states, where the hero is shown twice per theme: landmark names must be unique. */
   landmark?: boolean;
 }
-const { id, overline, status, title, accent, lead, primary, secondary, level = 1, landmark = true } = Astro.props;
+const { id, overline, overlineShort, status, title, accent, lead, primary, secondary, cards = [], cardsLabel = 'Selected work', level = 1, landmark = true } = Astro.props;
 const Heading = `h${level}` as any;
 const Wrap = (landmark ? 'section' : 'div') as any;
 const words = title.split(/\s+/).filter(Boolean);
 const accentWords = accent ? accent.split(/\s+/) : [];
 /* Which words belong to the accent: the first run of words in the title that matches the accent phrase. */
 const at = accentWords.length ? words.findIndex((_, i) => accentWords.every((a, j) => words[i + j]?.replace(/[.,!?]$/, '') === a.replace(/[.,!?]$/, ''))) : -1;
-const isAccent = (i: number) => at >= 0 && i >= at && i < at + accentWords.length;
+const end = at >= 0 ? at + accentWords.length : -1;
+/* The mark runs under the whole accent, which is then kept on one line: from 768 px for an accent of up to 24 characters,
+   at every width for one of up to 12 (a phone cannot hold a longer one on a line at this size); otherwise none. */
+const stroke = at >= 0 && (accent ?? '').length <= 24;
+const short = at >= 0 && (accent ?? '').length <= 12;
+/* A word and the punctuation after it: the full stop is drawn tight to the word (round 4: "team ." read as a gap). */
+const split = (w: string): [string, string] => { const m = w.match(/^(.*?)([.,!?:;]+)$/); return m && m[1] ? [m[1], m[2]] : [w, '']; };
 const attrs = (a: Action) => ({ ...(a.newTab ? { target: '_blank', rel: 'noopener' } : {}), ...(a.download ? { download: true } : {}) });
+/* The title in three runs: the words before the accent, the accent (one span, the stroke under it), the words after. */
+const tok = words.map((w, i) => ({ w, i, accent: at >= 0 && i >= at && i < end }));
+const pre = at >= 0 ? tok.slice(0, at) : tok, mid = at >= 0 ? tok.slice(at, end) : [], post = at >= 0 ? tok.slice(end) : [];
+/* The hand: the first card in the middle, then one on each side in turn. Odd counts only, so the arc is symmetric. */
+const n = cards.length >= 5 ? 5 : cards.length >= 3 ? 3 : cards.length >= 1 ? 1 : 0;
+const slots = [0, -1, 1, -2, 2].slice(0, n);
+const hand = cards.slice(0, n).map((c, j) => ({ ...c, k: slots[j], ar: Math.min(1.85, Math.max(1.45, c.image.src.width / c.image.src.height)) })).sort((a, b) => a.k - b.k);
 ---
 <Wrap class="lp-hero" data-lp-hero aria-labelledby={landmark ? `${id}-title` : undefined}>
   <div class="lp-field" data-lp-field aria-hidden="true"><canvas></canvas></div>
   <div class="cory-container lp-hero-inner">
-    <p class="lp-kicker"><span class="lp-kicker-dot" aria-hidden="true"></span><span>{overline}</span>{status && <span><span class="lp-kicker-sep" aria-hidden="true">/ </span>{status}</span>}</p>{/* the separator travels with the status, so a wrapped line never ends on "/" (heuristics judge, round 5, L-106) */}
-    <Heading id={`${id}-title`} class="lp-hero-title">{words.map((w, i) => <>{i > 0 && ' '}<span class:list={['lp-word', { 'lp-word-accent': isAccent(i) }]} style={`--i: ${i};`}>{w}</span></>)}</Heading>
-    <div class="lp-hero-foot">
-      <div class="lp-hero-intro">
-        <p class="lp-hero-lead">{lead}</p>
-        <div data-hero-ctas class="lp-hero-ctas">
-          <Button variant="primary" size="lg" href={primary.href} {...attrs(primary)}>{primary.label}{primary.newTab && <span class="cory-visually-hidden"> (opens in a new tab)</span>}</Button>
-          {secondary && <Button variant="secondary" size="lg" href={secondary.href} {...attrs(secondary)}>{secondary.label}{secondary.newTab && <span class="cory-visually-hidden"> (opens in a new tab)</span>}</Button>}
-        </div>
+    <div class="lp-hero-head">
+      <p class="lp-kicker"><span class="lp-kicker-dot" aria-hidden="true"></span><span class:list={{ 'lp-kicker-long': !!overlineShort }}>{overline}</span>{overlineShort && <span class="lp-kicker-short">{overlineShort}</span>}{status && <span><span class="lp-kicker-sep" aria-hidden="true">/ </span>{status}</span>}</p>{/* the separator travels with the status, so a wrapped line never ends on "/" (heuristics judge, round 5, L-106) */}
+      <Heading id={`${id}-title`} class="lp-hero-title">{pre.map((t, j) => <>{j > 0 && ' '}<span class="lp-word" style={`--i: ${t.i};`}>{split(t.w)[0]}{split(t.w)[1] && <span class="lp-punct">{split(t.w)[1]}</span>}</span></>)}{mid.length > 0 && <>{pre.length > 0 && ' '}<span class:list={['lp-accent', { 'lp-accent-stroke': stroke, 'lp-accent-short': short }]} style={`--n: ${end};`}>{mid.map((t, j) => <>{j > 0 && ' '}<span class="lp-word lp-word-accent" style={`--i: ${t.i};`}>{split(t.w)[0]}{split(t.w)[1] && <span class="lp-punct">{split(t.w)[1]}</span>}</span></>)}{stroke && <svg class="lp-stroke" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 13 C 58 7.6, 128 5.2, 196 6 C 238 6.5, 272 7.2, 298 3.4 C 281 12.8, 244 13.4, 198 13.2 C 130 12.9, 66 14.6, 5 17.6 C 2.6 17, 1.4 14.8, 2 13 Z"></path></svg>}</span></>}{post.map(t => <>{' '}<span class="lp-word" style={`--i: ${t.i};`}>{split(t.w)[0]}{split(t.w)[1] && <span class="lp-punct">{split(t.w)[1]}</span>}</span></>)}</Heading>
+      <p class="lp-hero-lead">{lead}</p>
+      <div data-hero-ctas class="lp-hero-ctas">
+        <Button variant="primary" size="lg" href={primary.href} {...attrs(primary)}>{primary.label}{primary.newTab && <span class="cory-visually-hidden"> (opens in a new tab)</span>}</Button>
+        {secondary && <Button variant="secondary" size="lg" href={secondary.href} {...attrs(secondary)}>{secondary.label}{secondary.newTab && <span class="cory-visually-hidden"> (opens in a new tab)</span>}</Button>}
       </div>
-      {Astro.slots.has('aside') && <div class="lp-hero-aside"><slot name="aside" /></div>}
     </div>
+    {hand.length > 0 && (
+      <div class="lp-fan" data-lp-fan>
+        <ul class="lp-fan-hand" role="list" aria-label={cardsLabel}>
+          {hand.map(c => (
+            <li class="lp-card" data-ka={Math.abs(c.k)} data-side={c.k > 0 ? 'end' : 'start'} data-outer={Math.abs(c.k) === 2 ? '' : undefined} style={`--k: ${c.k}; --kk: ${c.k * c.k}; --ka: ${Math.abs(c.k)}; --sg: ${Math.sign(c.k)}; --ar: ${c.ar.toFixed(4)}; z-index: ${10 - Math.abs(c.k)};`}>
+              <a class="lp-card-link" href={c.href} aria-label={`${c.kind}: ${c.title}`} data-kind={c.kind} data-title={c.title.replace(/ I /g, ' I\u00a0')}>
+                <span class="lp-card-media"><FittedImage image={{ ...c.image, alt: '' }} frame={c.ar} widths={[360, 560, 760]} sizes="(min-width: 1024px) 380px, 47vw" loading={Math.abs(c.k) < 2 ? 'eager' : 'lazy'} /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {Astro.slots.has('aside') && <div class="lp-hero-foot lp-hero-aside"><slot name="aside" /></div>}
   </div>
 </Wrap>
 
@@ -58,15 +94,15 @@ const attrs = (a: Action) => ({ ...(a.newTab ? { target: '_blank', rel: 'noopene
 </script>
 
 <style>
-  /* As tall as the screen under the header, never less than its content. */
-  .lp-hero { --lp-top: var(--header-height); position: relative; isolation: isolate; display: grid; align-items: end; min-block-size: calc(100vh - var(--lp-top)); min-block-size: calc(100svh - var(--lp-top)); overflow-x: clip; }
+  .lp-hero { --lp-top: var(--header-height); position: relative; isolation: isolate; display: grid; overflow-x: clip; }
   /* The field. Its strength (--lp-gain) was set by measurement: the hero's smallest text keeps 4.5:1 at the brightest point
      of the light in both themes (scripts/quality/check-landing-field.mjs, quality step 3e, L-83): the live field holds the light under every text box to
-     --lp-floor, and the CSS picture keeps its two lights clear of the text. It fades out at its foot into the page. */
-  .lp-field { --lp-a: var(--cyan-300); --lp-b: var(--blue-300); --lp-gain: 0.55; --lp-floor: 0.08; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent);
+     --lp-floor, and the CSS picture keeps its two lights clear of the text: on a wide screen they flank the hand of cards,
+     at the height of its middle, where no text is. It fades out at its foot into the page. */
+  .lp-field { --lp-a: var(--cyan-300); --lp-b: var(--blue-300); --lp-gain: 0.55; --lp-floor: 0.08; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--space-16), #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--space-16), #000 70%, transparent);
     background:
-      radial-gradient(16% 22% at 79% 26%, color-mix(in srgb, var(--lp-a) calc(var(--lp-gain) * 100%), transparent), transparent 72%),
-      radial-gradient(16% 22% at 95% 62%, color-mix(in srgb, var(--lp-b) calc(var(--lp-gain) * 100%), transparent), transparent 72%); }
+      radial-gradient(14% 20% at 9% 62%, color-mix(in srgb, var(--lp-a) calc(var(--lp-gain) * 100%), transparent), transparent 72%),
+      radial-gradient(14% 20% at 91% 62%, color-mix(in srgb, var(--lp-b) calc(var(--lp-gain) * 100%), transparent), transparent 72%); }
   :global([data-theme="dark"]) .lp-field { --lp-a: var(--cyan-500); --lp-b: var(--blue-500); --lp-gain: 0.55; }
   /* Under 1200 px the text spans most of the screen, so the CSS picture keeps one weak light in the top corner. */
   @media (max-width: 1199.98px) {
@@ -77,29 +113,96 @@ const attrs = (a: Action) => ({ ...(a.newTab ? { target: '_blank', rel: 'noopene
   .lp-field[data-ready] { background: none; }
   .lp-field[data-ready] canvas { opacity: 1; }
 
-  .lp-hero-inner { display: grid; gap: var(--space-8); padding-block: var(--space-12) var(--space-12); min-inline-size: 0; }
-  @media (min-width: 1024px) { .lp-hero-inner { gap: var(--space-10); padding-block: var(--space-16) var(--space-16); } }
+  .lp-hero-inner { display: grid; gap: var(--space-8); padding-block: var(--space-10) var(--space-12); min-inline-size: 0; }
+  @media (min-width: 1024px) { .lp-hero-inner { gap: var(--space-10); padding-block: var(--space-12) var(--space-16); } }
 
-  .lp-kicker { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); justify-self: start; font-family: var(--font-mono); font-size: var(--text-mono-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); overflow-wrap: anywhere; }
+  /* The head: one centred column. */
+  .lp-hero-head { position: relative; display: grid; justify-items: center; gap: var(--space-5); text-align: center; min-inline-size: 0; }
+  .lp-hero-head::before { content: ""; position: absolute; inset: -12% -10%; z-index: -1; background: radial-gradient(closest-side, var(--surface-page) 58%, transparent); pointer-events: none; }
+  .lp-kicker { margin: 0; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-3); max-inline-size: 100%; padding: var(--space-2) var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); background: var(--surface-glass-strong); box-shadow: var(--shadow-xs); font-family: var(--font-mono); font-size: var(--text-mono-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); overflow-wrap: anywhere; }
+  /* Where the status wraps (a phone), the pill would turn into a box of three lines: there the kicker is plain words. */
+  @media (max-width: 599.98px) { .lp-kicker-long { display: none; } }
+  @media (min-width: 600px) { .lp-kicker-short { display: none; } }
   .lp-kicker-dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--accent-mint); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-mint) 22%, transparent); flex: none; }
   .lp-kicker-sep { color: var(--text-muted); }
 
-  .lp-hero-title { margin: 0; max-inline-size: 15ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-hero); line-height: var(--leading-tight); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .lp-hero-title { margin: 0; max-inline-size: 20ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: calc(var(--leading-heading) + 0.07); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; min-inline-size: 0; }
   .lp-word { display: inline-block; max-inline-size: 100%; }
+  .lp-punct { margin-inline-start: -0.05em; }
   .lp-word-accent { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-inline-end: 0.04em; }
+  /* The drawn stroke under the accent (L-133): one hand-drawn line under the whole phrase, so the phrase stays on one line
+     wherever the stroke shows. Decorative: the words carry the meaning. Drawn in the primary button's blue, which keeps the
+     next line's words at 3:1 or more where their box meets it in both themes (white 5.3:1; blue-400 gave 2.5:1). */
+  .lp-accent { position: relative; }
+  .lp-stroke { display: none; position: absolute; inset-inline-start: -0.04em; inset-block-end: -0.26em; inline-size: calc(100% + 0.08em); block-size: 0.26em; overflow: visible; pointer-events: none; }
+  .lp-stroke path { fill: var(--action-solid); }
+  .lp-accent-short { white-space: nowrap; }
+  .lp-accent-short .lp-stroke { display: block; }
+  @media (min-width: 768px) { .lp-accent-stroke { white-space: nowrap; } .lp-accent-stroke .lp-stroke { display: block; } }
+  /* A phone from 360 px: the headline a step down the scale (h1), which holds an accent such as "AI Product Designer" on one
+     line, so the level reads whole and carries its mark ("A Lead / AI Product Designer / for your team."). */
+  @media (max-width: 599.98px) { .lp-hero-title { font-size: var(--text-h1); } }
+  @media (min-width: 360px) and (max-width: 767.98px) { .lp-accent-stroke { white-space: nowrap; } .lp-accent-stroke .lp-stroke { display: block; } }
 
-  .lp-hero-foot { display: grid; gap: var(--space-8); align-items: end; min-inline-size: 0; padding-block-start: var(--space-6); border-block-start: 1px solid var(--border-default); }
-  @media (min-width: 1024px) { .lp-hero-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); } }
-  .lp-hero-intro { display: grid; gap: var(--space-6); min-inline-size: 0; }
-  .lp-hero-lead { margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-body); text-wrap: pretty; }
-  .lp-hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-  .lp-hero-aside { min-inline-size: 0; }
+  .lp-hero-lead { text-wrap: balance; margin: var(--space-1) 0 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-body); }
+  @media (min-width: 1024px) { .lp-hero-lead { max-inline-size: var(--measure-body); } }
+  .lp-hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); align-items: center; padding-block-start: var(--space-1); }
 
-  /* A short laptop screen or a phone on its side: the headline a step smaller and less air, so the whole first screen fits. */
-  @media (min-width: 1024px) and (max-height: 820px) { .lp-hero-title { font-size: clamp(44px, 6.2vw, 104px); } .lp-hero-inner { gap: var(--space-6); padding-block: var(--space-6) var(--space-10); } .lp-hero-foot { padding-block-start: var(--space-5); } }
-  @media (orientation: landscape) and (not (min-height: 600px)) and (min-aspect-ratio: 3/2) { .lp-hero { min-block-size: 0; } .lp-hero-inner { gap: var(--space-5); padding-block: var(--space-4) var(--space-8); } .lp-hero-title { font-size: var(--text-fluid-title); max-inline-size: 22ch; } }
+  /* The hand of work (L-133). Its frame is the container: every card stays inside it (CLAUDE.md 2.4, side room), and the
+     frame clips the corners a turned card may push past it. The cards stand side by side on a gentle arc, so every cover
+     shows whole: the middle one the largest, each further out a step smaller, lower and turned a little more. Five from
+     900 px of container, the middle three below that; on a phone one large card in front with its two neighbours peeking
+     in from the frame's edges. A card's slot is --k (-2 to 2), --sg its side and --ka its distance from the middle; --pos
+     (its centre's distance from the middle, in middle-card widths) and --s (its scale) come from the distance, chosen so
+     neighbours keep a gap of a twenty-fifth of a card. */
+  .lp-fan { container-type: inline-size; min-inline-size: 0; }
+  .lp-fan-hand { --dw: min(34cqi, 300px); --drop: calc(var(--dw) * 0.04); --ang: 3deg; --dx: 0px; --dy: 0px; --flat: 1; --lift: 1;
+    position: relative; margin: 0; padding: 0; list-style: none; block-size: calc(var(--dw) * 0.78 + var(--space-12)); }
+  /* Three cards, large enough to tell apart; all five only where the screen is wide and tall enough to give five their size
+     (review round 5: at 1280 to 1536 five cards were too small to count as evidence). */
+  .lp-card[data-ka="1"] { --pos: 0.97; --s: 0.86; }
+  .lp-card[data-ka="2"] { --pos: 1.75; --s: 0.7; }
+  .lp-card[data-outer] { display: none; }
+  @media (min-width: 1440px) and (min-height: 821px) { .lp-fan-hand { --dw: min(23cqi, 300px); --drop: calc(var(--dw) * 0.035); } .lp-card[data-outer] { display: block; } .lp-card[data-ka="1"] { --pos: 0.96; --s: 0.84; } }
+  /* A phone: the middle card in front and its neighbours tucked behind it, inside the frame, so nothing is cut at the
+     screen's edge (review round 5); their covers softened, so the edge that shows reads as a card behind, not as cut words (round 8). */
+  @container (max-width: 519.98px) { .lp-fan-hand { --dw: 66cqi; --drop: calc(var(--dw) * 0.05); --ang: 6deg; block-size: calc(var(--dw) * 0.8 + var(--space-12)); } .lp-card[data-ka="1"] { --pos: 0.16; --s: 0.74; } .lp-fan-hand { --lp-soft: blur(1.5px); } .lp-card:not([data-ka="0"]) .lp-card-media { filter: brightness(0.85) var(--lp-soft); } .lp-card:is(:hover, :focus-within) .lp-card-media { filter: none; } }
+  .lp-card { --pos: 0; --s: 1; --x: calc(var(--sg) * var(--pos) * var(--dw) + var(--dx)); --y: calc(var(--kk) * var(--drop) + var(--dy)); position: absolute; inset-block-start: calc(var(--dw) * 0.1); inset-inline-start: calc(50% - var(--dw) / 2); inline-size: var(--dw); transform-origin: 50% 100%; transform: translate(var(--x), var(--y)) rotate(calc(var(--k) * var(--ang) * var(--flat))) scale(calc(var(--s) * var(--lift))); }
+  .lp-card-link { position: relative; display: block; border-radius: var(--radius-md); background: var(--surface-card); border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); color: var(--text-strong); text-decoration: none; transition: box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out); }
+  .lp-card-media { position: relative; display: block; aspect-ratio: var(--ar, 1.6); overflow: clip; border-radius: calc(var(--radius-md) - 1px); background: var(--surface-sunken); }
+  .lp-card-media :global(img) { position: relative; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: left top; }
+  .lp-card-media :global(img.fitted-whole) { object-fit: contain; object-position: center; }
+  /* The covers are too small to read in the hand, so a card names itself in a tab just under it: the middle card at rest,
+     so the hand is labelled for every visitor, touch and keyboard included; any other card while it is pointed at or focused,
+     and the middle one gives way (review round 4). The link's name is the hidden text: this copy is silent. Up to three
+     lines, a little wider than its card; the whole title is one click away. */
+  .lp-card-link::after { content: attr(data-kind) " · " attr(data-title) / ""; position: absolute; inset-inline-start: 50%; inset-block-start: calc(100% + var(--space-2)); translate: -50% 0; inline-size: max-content; max-inline-size: calc(100% + var(--space-12)); padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); background: var(--surface-card); box-shadow: var(--shadow-sm); border: 1px solid var(--border-default); font-size: var(--text-caption); font-weight: var(--weight-semibold); line-height: var(--leading-normal); color: var(--text-strong); text-align: center; text-wrap: balance; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
+  .lp-card[data-ka="0"] .lp-card-link::after { opacity: 1; }
+  .lp-fan-hand:has(.lp-card:not([data-ka="0"]):focus-within) .lp-card[data-ka="0"] .lp-card-link::after { opacity: 0; }
+  .lp-card:focus-within { z-index: 20 !important; }
+  .lp-card-link:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; box-shadow: var(--shadow-xl); }
+  .lp-card-link:focus-visible::after { opacity: 1; }
+  @media (hover: hover) {
+    .lp-card:hover { z-index: 20 !important; }
+    .lp-card-link:hover { box-shadow: var(--shadow-xl); border-color: var(--border-strong); }
+    .lp-card-link:hover::after { opacity: 1; }
+    .lp-fan-hand:has(.lp-card:not([data-ka="0"]):hover) .lp-card[data-ka="0"] .lp-card-link::after { opacity: 0; }
+  }
+
+  /* The foot: the facts or the services index, under the fan; each item brings its own rule above it. */
+  .lp-hero-foot { min-inline-size: 0; }
+
+  /* A short laptop screen (the owner's is about 1536 x 690) or a phone on its side: less air, so the head and the middle card fit. */
+  @media (min-width: 1024px) and (max-height: 820px) { .lp-hero-title { font-size: var(--text-fluid-title); } .lp-hero-inner { gap: var(--space-4); padding-block: var(--space-6) var(--space-12); } .lp-hero-head { gap: var(--space-3); } .lp-hero-lead { margin-block-start: 0; } .lp-hero-ctas { padding-block-start: var(--space-1); } .lp-fan-hand { --dw: min(34cqi, 300px, 35svh); --rise: -0.08; } .lp-hero-foot { margin-block-start: var(--space-8); } }
+  @media (orientation: landscape) and (not (min-height: 600px)) and (min-aspect-ratio: 3/2) { .lp-hero-inner { gap: var(--space-5); padding-block: var(--space-4) var(--space-8); } .lp-hero-head { gap: var(--space-3); } .lp-hero-title { font-size: var(--text-fluid-title); max-inline-size: 26ch; } }
   /* Light theme: the deep brand gradient (the same blue to cyan, darker), so every part of these large words keeps 3:1 even where it
      crosses the page grid's hairlines (blue-500, the light gradient's end, falls to 2.4:1 there; L-83). */
   :global([data-theme="light"]) .lp-word-accent { background-image: var(--gradient-brand-deep); }
-  @media (forced-colors: active) { .lp-word-accent { background: none; color: CanvasText; } .lp-field { display: none; } }
+  /* Dark theme: the covers beside the middle one are a little dimmer, so a bright side cover does not outshine it; a card
+     pointed at or focused comes back to full (review round 7). */
+  .lp-card-media { transition: filter var(--duration-base) var(--ease-out); }
+  :global([data-theme="dark"]) .lp-card:not([data-ka="0"]) .lp-card-media { filter: brightness(0.8) var(--lp-soft,); }
+  :global([data-theme="dark"]) .lp-card:is(:hover, :focus-within) .lp-card-media { filter: none; }
+  :global([data-theme="light"]) .lp-card-link { border-color: var(--border-strong); box-shadow: var(--shadow-xl); }
+  @media (forced-colors: active) { .lp-word-accent { background: none; color: CanvasText; } .lp-field { display: none; } .lp-stroke path { stroke: CanvasText; } }
 </style>

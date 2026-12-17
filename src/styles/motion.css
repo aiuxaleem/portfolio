@@ -420,9 +420,45 @@ dialog.image-preview[open]::backdrop { animation: preview-fade var(--duration-fa
    islands/landing.ts; the section heads are revealed by motion.ts like every other. */
 @media (prefers-reduced-motion: no-preference) {
   .lp-kicker { animation: rise-in 700ms var(--ease-out) both; }
-  .lp-word { animation: word-in 900ms var(--ease-out) both; animation-delay: calc(80ms + var(--i, 0) * var(--stagger-word)); }
-  .lp-hero-foot { animation: rise-in 800ms var(--ease-out) both; animation-delay: 420ms; }
+  .lp-word { animation: word-in 700ms var(--ease-out) both; animation-delay: calc(80ms + var(--i, 0) * var(--stagger-word)); }
+  /* The claim first: the lead and the buttons rise once the headline's words are up. */
+  .lp-hero-lead { animation: rise-in 700ms var(--ease-out) both; animation-delay: 700ms; }
+  .lp-hero-ctas { animation: rise-in 700ms var(--ease-out) both; animation-delay: 800ms; }
+  .lp-hero-foot { animation: rise-in 700ms var(--ease-out) both; animation-delay: 1000ms; }
   :root { --stagger-word: 55ms; }
+  /* The drawn stroke under the accent (L-133): the pen runs left to right once the accent's last word has risen. */
+  .lp-stroke { animation: lp-draw 900ms var(--ease-out) both; animation-delay: calc(500ms + var(--n, 0) * var(--stagger-word)); }
+  @keyframes lp-draw { from { clip-path: inset(-50% 100% -50% 0); } to { clip-path: inset(-50% 0 -50% 0); } }
+  /* The hand of work (L-133): the cards deal out of one pile under the middle card, from the middle outward, and settle on
+     the spring, the middle card on top of the pile; nothing is hidden on the way (a pile, not a fade), so the first view
+     never waits for them. Each card then lies over the right edge of the one before, as in a hand of cards. Fill backwards
+     only, so once dealt each card answers the pointer with its own transition. */
+  /* The stacking stays as it rests, the middle card on top, for the whole deal: animated, it flipped mid-way (review round 5). */
+  .lp-card { animation: lp-deal 900ms var(--ease-spring-soft) backwards; animation-delay: calc(900ms + var(--ka, 0) * 100ms); transition: transform var(--duration-spring-pop) var(--ease-spring-pop); }
+  /* The middle card names itself once the hand has settled, not while it is dealt. */
+  .lp-card[data-ka="0"] .lp-card-link::after { animation: lp-tab-in var(--duration-base) var(--ease-out) backwards; animation-delay: 1500ms; }
+  @keyframes lp-tab-in { from { opacity: 0; } }
+  @keyframes lp-deal { from { transform: translate(0, calc(var(--dw) * 0.22)) rotate(0deg) scale(calc(var(--s, 1) * 0.9)); } }
+  /* The card under the pointer or the keyboard straightens and lifts, its neighbours make room; the hand leans toward the
+     pointer by the few pixels islands/landing.ts sets in --hx. */
+  .lp-fan-hand { translate: var(--hx, 0px) 0; transition: translate 600ms var(--ease-out); }
+  .lp-fan-hand:has(.lp-card:focus-within) .lp-card:not(:focus-within) { --lift: 0.98; }
+  /* The raised card comes up to the middle card's size and a little past it, and clear of the hand (review round 7). */
+  .lp-fan-hand .lp-card[data-ka]:focus-within { --dy: calc(var(--dw) * var(--rise, -0.15)); --flat: 0; --s: 1; --lift: 1.05; }
+  .lp-card:focus-within ~ .lp-card { --dx: var(--space-6); }
+  .lp-card:has(~ .lp-card:focus-within) { --dx: calc(-1 * var(--space-6)); }
+  /* While one card is up, the others settle a little smaller and the whole side moves aside, so no pair collides; an outer
+     card, near the frame's edge, moves only a step (reviews rounds 4 and 6). */
+  .lp-card:focus-within ~ .lp-card[data-outer] { --dx: var(--space-2); }
+  .lp-card[data-outer]:has(~ .lp-card:focus-within) { --dx: calc(-1 * var(--space-2)); }
+  @media (hover: hover) {
+    .lp-fan-hand:has(.lp-card:hover) .lp-card:not(:hover) { --lift: 0.98; }
+    .lp-fan-hand .lp-card[data-ka]:hover { --dy: calc(var(--dw) * var(--rise, -0.15)); --flat: 0; --s: 1; --lift: 1.05; }
+    .lp-card:hover ~ .lp-card { --dx: var(--space-6); }
+    .lp-card:has(~ .lp-card:hover) { --dx: calc(-1 * var(--space-6)); }
+    .lp-card:hover ~ .lp-card[data-outer] { --dx: var(--space-2); }
+    .lp-card[data-outer]:has(~ .lp-card:hover) { --dx: calc(-1 * var(--space-2)); }
+  }
   @keyframes word-in { from { clip-path: inset(0 -0.1em 100% -0.1em); translate: 0 0.5em; } to { clip-path: inset(-0.3em -0.3em -0.35em -0.3em); translate: 0 0; } }
   @supports (animation-timeline: view()) {
     .lp-hero { clip-path: inset(-100vh -100vw 0 -100vw); }
@@ -478,6 +514,7 @@ dialog.image-preview[open]::backdrop { animation: preview-fade var(--duration-fa
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-motion="fade"] .lp-kicker { animation: fade-in both; animation-duration: var(--duration-fade) !important; }
+  html[data-motion="fade"] :is(.lp-fan, .lp-hero-foot) { animation: fade-in both; animation-duration: var(--duration-fade) !important; animation-delay: 420ms; }
 }
 
 /* Section strips that play in every browser (owner request, 27 November 2026, L-93; islands/art-play.ts). The drawing is held

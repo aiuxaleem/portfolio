@@ -34,7 +34,7 @@ float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;
 float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h);}
 void main(){
   float s=min(uRes.x,uRes.y);vec2 p=(gl_FragCoord.xy-.5*uRes)/s;float asp=uRes.x/uRes.y;float t=uTime;
-  vec2 ua=mix(vec2(.90,.80),vec2(.79,.74),uWide);vec2 ub=mix(vec2(.62,.97),vec2(.95,.38),uWide);
+  vec2 ua=mix(vec2(.90,.80),vec2(.09,.40),uWide);vec2 ub=mix(vec2(.62,.97),vec2(.91,.38),uWide);
   vec2 a=(ua*uRes-.5*uRes)/s;vec2 b=(ub*uRes-.5*uRes)/s;vec2 m=.5*(a+b);
   a=mix(a,m,uScroll*.7)+.05*vec2(sin(t*.7),cos(t*.9));b=mix(b,m,uScroll*.7)+.05*vec2(cos(t*.6+1.),sin(t*.8+2.));
   vec2 q=p*1.7;vec2 w=vec2(fbm(q+vec2(0.,t*.12)),fbm(q+vec2(5.2,1.3)-t*.1));float flow=fbm(q+2.2*w+.3*t);
@@ -44,8 +44,8 @@ void main(){
   vec2 pt=(uPtr*uRes-.5*uRes)/s;vec2 dp=p-pt;float gp=uPtrOn*exp(-dot(dp,dp)*26.);
   float fl=smoothstep(.5,.95,flow)*.35;
   vec2 g=fract(gl_FragCoord.xy/12.)-.5;float lat=smoothstep(.2,.07,length(g))*clamp(exp(-dot(db,db)*20.)*1.8+rib*h*.9,0.,1.)*.8;
-  float sum=ga+gb+rib+gp*.5+fl*.35+lat*1.6;
-  vec3 tint=uA*ga+uB*gb+mix(uA,uB,h)*rib+mix(uA,uB,.5)*gp*.5+mix(uB,uA,flow)*fl*.35+uB*lat*1.6;
+  float lw=1.6-.9*uWide;float sum=ga+gb+rib+gp*.5+fl*.35+lat*lw;
+  vec3 tint=uA*ga+uB*gb+mix(uA,uB,h)*rib+mix(uA,uB,.5)*gp*.5+mix(uB,uA,flow)*fl*.35+uB*lat*lw;
   float amt=clamp(sum*uGain,0.,uGain);
   float keep=1.;for(int i=0;i<20;i++){if(float(i)>=uN)break;vec4 r=uR[i];vec2 e=abs(gl_FragCoord.xy-r.xy)-r.zw;float dd=length(max(e,0.))+min(max(e.x,e.y),0.);keep=min(keep,smoothstep(0.,uSoft,dd));}
   amt=mix(min(amt,uFloor),amt,keep);
@@ -108,7 +108,7 @@ function field(host: HTMLElement, still = false) {
     const data = new Float32Array(80); let n = 0;
     for (const r of textBoxes()) { if (n >= 20 || !r.width) continue;
       data.set([(r.left + r.width / 2 - c.left) * k, canvas.height - (r.top + r.height / 2 - c.top) * k, (r.width / 2 + pad) * k, (r.height / 2 + pad) * k], n * 4); n++; }
-    gl.uniform4fv(U.rects, data); gl.uniform1f(U.count, n); gl.uniform1f(U.soft, 64 * k);
+    gl.uniform4fv(U.rects, data); gl.uniform1f(U.count, n); gl.uniform1f(U.soft, 120 * k);
   };
   let w = 0, h = 0;
   const size = () => {
@@ -186,6 +186,24 @@ function field(host: HTMLElement, still = false) {
   raf = requestAnimationFrame(frame);
 }
 
+/* ---------- 3. The hand of work leans toward the pointer (L-133) ----------
+   components/landing/landing-hero.astro: while a mouse moves over the hero, the fanned hand of case studies shifts by at
+   most 10 px toward it (--hx, eased by the transition in motion.css), and settles back when the pointer leaves. Motion on
+   only; it moves only while the visitor does. */
+function lean() {
+  document.querySelectorAll<HTMLElement>('[data-lp-fan]').forEach(fan => {
+    const hand = fan.querySelector<HTMLElement>('.lp-fan-hand'); const hero = fan.closest<HTMLElement>('[data-lp-hero]');
+    if (!hand || !hero) return;
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = fan.getBoundingClientRect(); if (!r.width) return;
+      const t = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      hand.style.setProperty('--hx', `${(t * 10).toFixed(1)}px`);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => hand.style.removeProperty('--hx'));
+  });
+}
+
 /* ---------- 2. Figures that count up ---------- */
 function counters() {
   const els = [...document.querySelectorAll<HTMLElement>('[data-count]')];
@@ -213,7 +231,7 @@ if (on() || root.dataset.motion === 'fade') {
     document.querySelectorAll<HTMLElement>('[data-lp-field]').forEach(h => field(h, still));
   }, { timeout: 2000 });
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-  if (!still) counters();
+  if (!still) { counters(); lean(); }
 }
 
 export {};
