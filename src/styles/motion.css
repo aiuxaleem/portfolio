@@ -479,12 +479,14 @@ dialog.image-preview[open]::backdrop { animation: preview-fade var(--duration-fa
        runs down each segment, one segment after the next. Across on a phone's sideways row, where the rail runs across. */
     [data-process] .pr-pulse::before { content: ""; position: absolute; inset-block-start: -4px; inset-inline-start: -3px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--text-link); box-shadow: 0 0 0 2px var(--surface-page); opacity: 0; }
     html[data-motion="on"] [data-process][data-flow-live] .pr-pulse::before { animation: pulse-down var(--pulse-dur, var(--duration-flow)) linear calc(var(--i, 0) * var(--stagger-flow)) infinite; }
-    @keyframes pulse-down { 0% { inset-block-start: -4px; opacity: 0; } 10%, 90% { opacity: 1; } 100% { inset-block-start: calc(100% - 4px); opacity: 0; } }
+    /* The dot travels by translate, not by its offset (Hallmark audit, L-136: an inset keyframe lays the page out every frame); --pulse-len is the segment's length, measured by islands/live-flow.ts with --pulse-dur. */
+    @keyframes pulse-down { 0% { translate: 0 0; opacity: 0; } 10%, 90% { opacity: 1; } 100% { translate: 0 var(--pulse-len, 0px); opacity: 0; } }
     @container (min-width: 320px) and (max-width: 519px) {
       [data-process] .pr-pulse::before { inset-block-start: -3px; inset-inline-start: -4px; }
       html[data-motion="on"] [data-process][data-flow-live] .pr-pulse::before { animation-name: pulse-across; }
     }
-    @keyframes pulse-across { 0% { inset-inline-start: -4px; opacity: 0; } 10%, 90% { opacity: 1; } 100% { inset-inline-start: calc(100% - 4px); opacity: 0; } }
+    @keyframes pulse-across { 0% { translate: 0 0; opacity: 0; } 10%, 90% { opacity: 1; } 100% { translate: calc(var(--pulse-sign, 1) * var(--pulse-len, 0px)) 0; opacity: 0; } }
+    [dir="rtl"] [data-process] .pr-pulse { --pulse-sign: -1; }
     /* Its drawings (home/process-art.ts): as a card comes up the screen, the marked lines draw themselves and the marked
        shapes settle in, one after another in the order each piece's --i gives, then everything stays. The score ring draws only to its mark (nine tenths). Never in the first
        view: the section is far down Home, and the range starts as the drawing enters. */

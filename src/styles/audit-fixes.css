@@ -123,8 +123,8 @@ section[data-contact] [data-stack] a[href*="cal.com"]:focus-visible { box-shadow
 /* (L-60) Nothing uploaded is cut: the frozen card covers of the Arabic Home (a snapshot) show the whole picture on the sunken surface. */
 main img:is([style*="object-fit:cover"], [style*="object-fit: cover"]):not([data-crop="scene"]) { object-fit: contain !important; object-position: center !important; background: var(--surface-sunken); }
 /* The legacy deck's tilted window (the Arabic Home) as on the live decks (L-74): inside the card, not 14% past its side and
-   10% past its foot, and its picture under the window's bar, not 100% of the window's height, which ran the bar's height
-   past the foot. Both cut the picture (L-60; mobile test, 16 November 2026). */
+   10% past its foot, and its picture filling the window, not set to 100% of its height, which with the window's bar (gone
+   since L-136) ran past the foot. Both cut the picture (L-60; mobile test, 16 November 2026). */
 main [data-stack-frame][style*="inset-inline: 12% -14%"] { inset-inline: 12% var(--space-6) !important; inset-block-end: var(--space-6) !important; display: flex !important; flex-direction: column; }
 main [data-stack-frame][style*="inset-inline: 12% -14%"] > img { block-size: auto !important; flex: 1 1 0; min-block-size: 0; }
 /* Its stage may shrink: kept at 120 px under a long Arabic caption it pushed the window 28 px past the card's foot (L-74).

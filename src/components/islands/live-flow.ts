@@ -52,7 +52,7 @@ function setup(el: HTMLElement): Block {
   const pulses = Array.from(el.querySelectorAll<HTMLElement>('[data-flow-pulse]'));
   function pace() {
     if (!motionOn()) return;
-    pulses.forEach(p => { const q = p.getBoundingClientRect(), len = Math.max(q.width, q.height); if (len > 0) p.style.setProperty('--pulse-dur', (len / SPEED).toFixed(2) + 's'); });
+    pulses.forEach(p => { const q = p.getBoundingClientRect(), len = Math.max(q.width, q.height); if (len > 0) { p.style.setProperty('--pulse-dur', (len / SPEED).toFixed(2) + 's'); p.style.setProperty('--pulse-len', len.toFixed(1) + 'px'); } });
   }
   if (pulses.length) new ResizeObserver(pace).observe(el);
 
