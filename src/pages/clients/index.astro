@@ -35,13 +35,17 @@ const listed = (await listedCaseStudies()).filter(x => !x.data.fixture);
 const featured = listed.filter(x => x.data.featured);
 const ordered = [...featured, ...listed.filter(x => !featured.includes(x))];
 const cases = ordered.slice(0, 4);
-/* The hand of work in the hero (L-133): the case studies picked for the hero stack first (heroStack), then the proof in its
-   order; five with a landscape cover (a portrait one would sit in a card of bands), the first in the middle. */
-const fan = [...listed.filter(x => x.data.heroStack), ...ordered.filter(x => !x.data.heroStack)].filter(x => x.data.cover && x.data.cover.src.width / x.data.cover.src.height >= 1.3).slice(0, 5).map(x => ({ href: `/case-studies/${x.id}`, title: x.data.title, kind: 'Case study', image: x.data.cover! }));
+/* The hand of work in the hero (L-133, L-135): one case study for each of the three services, in the index's order (the first
+   in the middle), each card named by its service. Design system build and UX audit are the case studies the services name
+   as their proof; AI product design, whose proof is the projects page, is the live product redesigned through an AI agent
+   (the owner's decision delegated, 17 December 2026). A landscape cover each: a portrait one would sit in a card of bands. */
+const proofFor: Record<string, string> = { 'AI product design': 'iterative-prompting-design-method', 'Design system build': 'colaberry-design-system', 'UX audit and redesign': 'design-system-audit-skill' };
+const fan = offers.map(o => ({ o, x: listed.find(c => c.id === proofFor[o.title]) })).filter(({ x }) => x?.data.cover && x.data.cover.src.width / x.data.cover.src.height >= 1.3).map(({ o, x }) => ({ href: `/case-studies/${x!.id}`, title: x!.data.title, kind: o.title, image: x!.data.cover! }));
+if (fan.length !== offers.length) throw new Error('clients: every service needs a case study with a landscape cover for the hero hand (proofFor)');
 const call = { label: 'Book a 15-⁠min call', href: site.calendarUrl, newTab: true };
 ---
 <PageLayout title="Services for product teams · Aleem, for clients" description="AI product design, design system builds and UX audits for product teams in the GCC and beyond: what you get, how it runs, and the proof." page="clients" hideCta bg="grid" mainStyle="outline: none; overflow: clip;">
-  <LandingHero id="services" overline="Services for product teams" title="Three things I can do for your team." accent="Three things" lead={`I'm ${site.name}, a ${profile.headline} with 12+ years in enterprise UX and AI products. I take on AI product design, design system builds, and UX audits and redesigns.`} primary={call} secondary={{ label: 'How I work', href: '#process' }} cards={fan} cardsLabel="Case studies that prove it">
+  <LandingHero id="services" overline="Services for product teams" title="Three things I can do for your team." accent="Three things" lead={`I'm ${site.name}, a ${profile.headline} with 12+ years in enterprise UX and AI products. I take on AI product design, design system builds, and UX audits and redesigns.`} primary={call} secondary={{ label: 'How I work', href: '#process' }} cards={fan} cardsLabel="A case study for each service">
     <nav slot="aside" class="services-index" aria-label="The three services">
       <ol role="list">{offers.map((o, i) => <li><a href={`#${o.id}`}><bdi aria-hidden="true">{String(i + 1).padStart(2, '0')}</bdi><span class="svc-text"><span class="svc-title">{o.title}</span><span class="svc-line">{o.line}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a></li>)}</ol>
     </nav>

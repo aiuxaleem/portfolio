@@ -74,7 +74,7 @@ const hand = cards.slice(0, n).map((c, j) => ({ ...c, k: slots[j], ar: Math.min(
     </div>
     {hand.length > 0 && (
       <div class="lp-fan" data-lp-fan>
-        <ul class="lp-fan-hand" role="list" aria-label={cardsLabel}>
+        <ul class="lp-fan-hand" role="list" aria-label={cardsLabel} data-n={n}>
           {hand.map(c => (
             <li class="lp-card" data-ka={Math.abs(c.k)} data-side={c.k > 0 ? 'end' : 'start'} data-outer={Math.abs(c.k) === 2 ? '' : undefined} style={`--k: ${c.k}; --kk: ${c.k * c.k}; --ka: ${Math.abs(c.k)}; --sg: ${Math.sign(c.k)}; --ar: ${c.ar.toFixed(4)}; z-index: ${10 - Math.abs(c.k)};`}>
               <a class="lp-card-link" href={c.href} aria-label={`${c.kind}: ${c.title}`} data-kind={c.kind} data-title={c.title.replace(/ I /g, ' I\u00a0')}>
@@ -163,10 +163,13 @@ const hand = cards.slice(0, n).map((c, j) => ({ ...c, k: slots[j], ar: Math.min(
   .lp-card[data-ka="1"] { --pos: 0.97; --s: 0.86; }
   .lp-card[data-ka="2"] { --pos: 1.75; --s: 0.7; }
   .lp-card[data-outer] { display: none; }
-  @media (min-width: 1440px) and (min-height: 821px) { .lp-fan-hand { --dw: min(23cqi, 300px); --drop: calc(var(--dw) * 0.035); } .lp-card[data-outer] { display: block; } .lp-card[data-ka="1"] { --pos: 0.96; --s: 0.84; } }
+  /* Five cards only on a large, tall screen, and only in a hand of five: a hand of three (one case study a service on
+     /clients) keeps the three-card size there. */
+  @media (min-width: 1440px) and (min-height: 821px) { .lp-fan-hand[data-n="5"] { --dw: min(23cqi, 300px); --drop: calc(var(--dw) * 0.035); } .lp-card[data-outer] { display: block; } .lp-card[data-ka="1"]:where([data-n="5"] *) { --pos: 0.96; --s: 0.84; } }
   /* A phone: the middle card in front and its neighbours tucked behind it, inside the frame, so nothing is cut at the
      screen's edge (review round 5); their covers softened, so the edge that shows reads as a card behind, not as cut words (round 8). */
-  @container (max-width: 519.98px) { .lp-fan-hand { --dw: 66cqi; --drop: calc(var(--dw) * 0.05); --ang: 6deg; block-size: calc(var(--dw) * 0.8 + var(--space-12)); } .lp-card[data-ka="1"] { --pos: 0.16; --s: 0.74; } .lp-fan-hand { --lp-soft: blur(1.5px); } .lp-card:not([data-ka="0"]) .lp-card-media { filter: brightness(0.85) var(--lp-soft); } .lp-card:is(:hover, :focus-within) .lp-card-media { filter: none; } }
+  @container (max-width: 519.98px) { .lp-fan-hand { --dw: 66cqi; --drop: calc(var(--dw) * 0.05); --ang: 6deg; block-size: calc(var(--dw) * 0.8 + var(--space-12)); } .lp-card[data-ka="1"] { --pos: 0.16; --s: 0.74; } .lp-fan-hand { --lp-soft: blur(1.5px); } .lp-card:not([data-ka="0"]) .lp-card-media { filter: brightness(0.85) var(--lp-soft); } .lp-card:focus-within .lp-card-media { filter: none; } }
+  @media (hover: hover) { @container (max-width: 519.98px) { .lp-card:hover .lp-card-media { filter: none; } } }
   .lp-card { --pos: 0; --s: 1; --x: calc(var(--sg) * var(--pos) * var(--dw) + var(--dx)); --y: calc(var(--kk) * var(--drop) + var(--dy)); position: absolute; inset-block-start: calc(var(--dw) * 0.1); inset-inline-start: calc(50% - var(--dw) / 2); inline-size: var(--dw); transform-origin: 50% 100%; transform: translate(var(--x), var(--y)) rotate(calc(var(--k) * var(--ang) * var(--flat))) scale(calc(var(--s) * var(--lift))); }
   .lp-card-link { position: relative; display: block; border-radius: var(--radius-md); background: var(--surface-card); border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); color: var(--text-strong); text-decoration: none; transition: box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out); }
   .lp-card-media { position: relative; display: block; aspect-ratio: var(--ar, 1.6); overflow: clip; border-radius: calc(var(--radius-md) - 1px); background: var(--surface-sunken); }
@@ -202,7 +205,8 @@ const hand = cards.slice(0, n).map((c, j) => ({ ...c, k: slots[j], ar: Math.min(
      pointed at or focused comes back to full (review round 7). */
   .lp-card-media { transition: filter var(--duration-base) var(--ease-out); }
   :global([data-theme="dark"]) .lp-card:not([data-ka="0"]) .lp-card-media { filter: brightness(0.8) var(--lp-soft,); }
-  :global([data-theme="dark"]) .lp-card:is(:hover, :focus-within) .lp-card-media { filter: none; }
+  :global([data-theme="dark"]) .lp-card:focus-within .lp-card-media { filter: none; }
+  @media (hover: hover) { :global([data-theme="dark"]) .lp-card:hover .lp-card-media { filter: none; } }
   :global([data-theme="light"]) .lp-card-link { border-color: var(--border-strong); box-shadow: var(--shadow-xl); }
   @media (forced-colors: active) { .lp-word-accent { background: none; color: CanvasText; } .lp-field { display: none; } .lp-stroke path { stroke: CanvasText; } }
 </style>

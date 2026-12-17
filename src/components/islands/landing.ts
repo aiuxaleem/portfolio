@@ -204,6 +204,26 @@ function lean() {
   });
 }
 
+/* ---------- 4. On a phone the side cards are scenery (L-135) ----------
+   Under 520 px of hand (the container query in landing-hero.astro) the side cards tuck behind the middle one, dimmed and
+   softened: slivers, not targets. Their links overlapped the middle card's, with no room between them for a finger
+   (CLAUDE.md 2.4, 8 px), so there they are made inert, the middle card the hand's one link; the same case studies are
+   linked further down the page. From 520 px the cards stand apart and every one is a link again. Runs with or without
+   motion. */
+function tuck() {
+  document.querySelectorAll<HTMLElement>('[data-lp-fan]').forEach(fan => {
+    const sides = [...fan.querySelectorAll<HTMLElement>('.lp-card:not([data-ka="0"])')];
+    if (!sides.length) return;
+    let was: boolean | null = null;
+    new ResizeObserver(([entry]) => {
+      const narrow = entry.contentRect.width < 520;
+      if (narrow === was) return; was = narrow;
+      sides.forEach(c => c.toggleAttribute('inert', narrow));
+    }).observe(fan);
+  });
+}
+tuck();
+
 /* ---------- 2. Figures that count up ---------- */
 function counters() {
   const els = [...document.querySelectorAll<HTMLElement>('[data-count]')];
