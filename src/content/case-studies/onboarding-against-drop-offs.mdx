@@ -1,0 +1,133 @@
+---
+title: Onboarding designed against measured drop-offs
+index: "13"
+category: Product design · Product analytics
+lead: "I proposed an in-app guidance system for new learners, then let production data decide which parts to build. I wrote the events the components had to send, and before designing anything I asked why the numbers did not add up. The answer changed which drop-off the design should fix."
+role: Lead AI Product Designer, owner of the onboarding concept and its event specification
+company: Colaberry
+timeline: Nov to Dec 2026
+team: "Me (concept, decisions, event specification), with the managing director measuring production read-only with an AI agent and reviewing each step"
+platform: "Web: the welcome sequence of Colaberry's learning platform, the first screens a new learner meets after signing up from an ad"
+stack:
+  - Claude Code
+  - Product analytics event specification
+  - Colaberry Design System (components planned)
+tldr:
+  - "I wrote a concept for an in-app guidance layer: six building blocks (welcome moment, tour, hotspots, checklist, helpful empty states, contextual help) and five principles, one of them that every block is measurable."
+  - "Production measurements of where new learners stopped came back within the day. I mapped each block to a drop-off and kept only what the data supported: a getting-started checklist first, one hotspot on the button that collects the credit, and a welcome moment merged with an existing survey. The tour, empty states and help panel were left out."
+  - "I specified the events the components must send, so the first flow could be measured from its first day. It was adopted as written, with three additions."
+  - "Before designing I asked one question: the groups in the numbers did not line up. Every figure was then re-derived with its population named, and the drop-off most worth designing against turned out to be one nobody owned."
+ownership:
+  owned: The onboarding concept and its building blocks, the decision about which blocks to build and which to leave out, the analytics event specification, and the question about the bases that sent the numbers back for re-measurement.
+  workedWith:
+    - The managing director, who measured the funnel read-only against production with an AI agent, reviewed each step and agreed the scope
+    - Claude Code, which I used to draft the concept and my replies
+  declined:
+    - A guided tour, the most familiar onboarding pattern, because the drop it would serve was a video that never played, which a tour cannot fix
+    - Helpful empty states and a help panel for this sequence, because nothing in the data showed they were needed
+    - Sizing the design against a figure whose population was unclear
+    - Any change to the welcome sequence around a live event that was measuring the funnel
+context:
+  problem: "New learners were signing up and stalling in the first minutes. My first plan was the usual one: map the first-time journey by inspection, pick the moments where people get stuck, and design guidance for them. That plan had two weak points. A journey map built by looking at screens guesses where people stop. And the funnel could not tell a learner who never reached a screen from one who reached it and did nothing, so any guidance built on it would report numbers nobody could trust."
+  business: "The welcome sequence is where a new account becomes a learner. It matters most for people who arrive from paid ads, and the team was using a live event to measure that path. Guidance that could not be measured would add work without telling anyone whether it helped."
+  constraints:
+    - Nothing could change in the welcome sequence around the live event, so it would not add a new variable to the measurement it existed to produce.
+    - Part of the loss happened before the product, among people who signed up and never arrived. No in-app pattern can reach them.
+    - "The instrumentation was being rebuilt at the same time: the funnel recorded a row for every card when a learner's timeline was built, not when they opened it."
+    - "Three other pieces of work, a card-swap trial, an end-of-session survey and the instrumentation itself, were pointed at the same sequence."
+research:
+  summary: "The evidence was production data, measured read-only by the managing director with an AI agent, and my job was to design against it rather than around it. I read every figure for what it counted before letting it set a priority."
+  insights:
+    - "The biggest proportional fall in the sequence came after learners collected their first credit and before the short Quick check. That made a visible next step, a checklist, the highest-value block."
+    - "Some learners watched almost all of the welcome video and never pressed the button that collects the credit. They had done the work and missed one click, which is exactly what a single hotspot is for."
+    - "The Quick check was not too hard. Most people who took it scored well and nobody ever retook it, so the barrier was relevance and momentum, which is a design problem, not a content fix."
+    - "The welcome video was a gate, not one screen among many. Until a learner banks a first win, the product keeps them in a beginner feed and sends every new browser tab back to the video. Watching does not count as a first win; collecting the credit does. So the learners who watched and missed the button were being sent back to the same video again and again."
+    - "The Quick check was not locked behind the video. Learners could reach it either way, so a checklist may show it as the next step but must not draw it as locked."
+process:
+  summary: "Concept first, then evidence, then a decision per building block, then the events, and a check of the numbers before any screen. The check sent the figures back for re-measurement and moved the design to a different drop-off."
+  diagram: onboardingEvidence
+  steps:
+    - title: 1. A concept before any screen
+      body: "I wrote what the system is, a layer that teaches inside the interface at the moment it is needed, and its six building blocks. I set five principles: show, don't tell; basics first; never blocking, with skip, close and remind me later on every step, keyboard and screen-reader accessible; built as reusable design-system components; and measurable. My next steps were to map the journey, define the component set with its states, and design the first flow."
+    - title: 2. Map each block to a measured drop-off
+      body: "The managing director answered with measured stuck points instead of a journey map built by inspection, and a table of which block would serve which drop. I took it as the brief. The plan changed from designing everything to designing against the points where people actually stopped."
+    - title: 3. Decide what to build and what to leave out
+      body: "I answered block by block. Build first: the getting-started checklist, aimed at the biggest fall. Build: one hotspot, on collect credit. Build, merged: the welcome moment with the survey questions another team already asked at the end of the session, asked once at the start and passed to sales scoring as well. Leave out for now: the tour, empty states and the help panel. The first-seconds loss on the video belonged to the video's opening and the welcome moment, not to the UI layer."
+    - title: 4. Specify the events before the screens
+      body: "I listed every event the components must send, in the order a learner meets them, each carrying user, session, sequence version, step position, device and time. card_viewed separates never reached from reached and did nothing. The video, credit, checklist, hotspot, welcome moment and Quick check each have their own events, including a video_load_failed to test whether a video that never played was a loading problem."
+    - title: 5. Ask about the bases before designing
+      body: "The groups did not line up: more people had opened the video card in one week than had created accounts, and the two ends of the watch curve added up to more people than had pressed play. I asked whether some figures were all-time rather than weekly, because I wanted the checklist sized against the right base."
+    - title: 6. Re-aim at the drop-off that mattered
+      body: "The answer was that the funnel had no opened-the-card signal; it was counting rows created when a learner's timeline was built. All five figures were re-derived with their populations named, one could not be measured as phrased, and an ownership map showed three efforts aimed at the same drop while the one harming learners that day had no owner. The suggested split gave the checklist that drop, and had the welcome moment read the survey answer instead of asking the same person twice."
+ai:
+  summary: "Two people, each working with an AI agent: the agents measured and drafted, the people decided. My part was to treat the agent's numbers as evidence to question, and to design for the agent that will later read the events."
+  behaviour:
+    - "On the managing director's side, an AI agent measured the funnel read-only against production and posted its figures, its corrections and two one-page summaries. Nothing was changed to take a measurement."
+    - "On my side, Claude Code drafted the concept and my replies from my decisions."
+    - "The event specification is written for both readers: people on the team who decide what to change, and the agents that run the measurements and need names that mean one thing."
+  trust:
+    - "Every figure had to carry its population, its window and its denominator. A number without a base was not used to size anything."
+    - "Corrections were posted on the record, including the agent's own."
+    - "The ownership split was left as a decision for the people, not taken by the ticket that proposed it."
+  humanInLoop: |-
+    I decided which building blocks to build and which to leave out, and the managing director agreed or adjusted each one.
+    I asked about the bases before any design was sized against them.
+    The split of ownership between the efforts was a decision for the managing director and me.
+  guardrails:
+    - "No change to the welcome sequence around the live event."
+    - "Learners who never arrived are outside in-app scope; they belong to the welcome email and the sign-up hand-off."
+    - "The Quick check is shown as the next step, never drawn as locked, because it is not."
+    - "A drop-off that cannot be measured as phrased is dropped, not re-estimated."
+  failureStates:
+    - "A count of timeline rows read as a count of opens: the funnel looked like it measured arrival when it measured enrolment."
+    - "Numbers that moved during the analysis, after the stored values behind them were repaired."
+    - "Three fixes shipped at once on the same drop, so the numbers could not tell which one worked."
+  evaluation: |-
+    Each component sends its own shown, completed, dismissed and reopened events, so its effect can be read on its own.
+    The conversion step is measured on the credit itself, the first-win record, not on rows that exist before a learner arrives.
+    No comparison straddles a change to how the numbers are recorded, because that would compare two measuring instruments.
+decisions:
+  - decision: Build the getting-started checklist first.
+    tradeoff: One pattern instead of the whole system. The others wait for evidence, and the first flow can be measured on its own.
+  - decision: One hotspot, on the button that collects the credit, and nowhere else.
+    tradeoff: "No pulses across the interface. In return the one that exists points at the single click that releases a learner from the beginner experience, which the managing director called the cheapest change on the list with the largest structural effect."
+  - decision: Leave out the guided tour.
+    tradeoff: "The most familiar onboarding pattern is missing. The drop it would have served was a video that never played, so the first step was to find out whether that was loading or autoplay, which the video_load_failed event would show."
+  - decision: Merge the welcome moment with the survey another team already ran.
+    tradeoff: "My design depends on another team's questions. A learner is asked once, at the start, where the answer can shape what they see, instead of twice, days apart, by two systems that do not know about each other."
+  - decision: Ask about the bases before designing.
+    tradeoff: "A day spent on a question instead of screens, at a time when nothing could ship anyway. It moved the design to the drop-off with the clearest evidence and showed that one of the five could not be measured at all."
+outcomes:
+  summary: "The managing director accepted the concept, agreed the build and leave-out list on all six blocks with two adjustments, and put my event specification into the instrumentation work as written, with three additions: card_viewed on the redirect path most new learners arrive by, an event for the first win that releases a learner from the beginner experience, and an event for rejected playback saves. My question about the bases led to every figure being re-derived with its population stated and to a map of which effort owns which drop-off. This case study ends there: the scope agreed and the specification adopted, before the first screen."
+reflection:
+  summary: "The most useful design act in this project was a question, not a screen. Measured drop-offs are a better brief than a journey map built by inspection, but only once every number says what it counts."
+  learnings:
+    - "Write the events before the screens. A principle like measurable means nothing until the names exist and mean one thing."
+    - "Read an agent's figures the way you would read a colleague's: check that the groups add up before you size anything against them."
+    - "Say which patterns you will not build. Leaving out the tour, the empty states and the help panel made the rest of the plan credible."
+cover:
+  src: ../../assets/cases/onboarding-drop-offs-cover.png
+  alt: "Cover: Onboarding designed against measured drop-offs. Beside the headline, a dark panel draws the method in seven steps: Concept, Drop-offs measured in production, Build list, Event spec before any screen, then Bases, Figures re-derived and Scope re-aimed, with a dashed line from Figures back to the build list marked wrong base. Chips read 7 steps, 6 blocks in the concept and 1 check that moved the scope."
+draft: false
+seo:
+  title: Onboarding designed against measured drop-offs
+  description: How I chose which onboarding patterns to build from production data, specified the events first, and caught a mismatch in the numbers before designing.
+---
+
+## How this started
+
+This is not my first time thinking about how a learning platform should guide a new learner. In 2025 the managing director asked how the school's AI agent, which already reached students by WhatsApp, email and SMS, could speak to them inside the app while they were logged in. His brief was clear about the agent's role: it did not need to write the messages, only to deliver them. I made a small speaking animation in the brand's primary colour as one way it could appear. His decision was to skip a cartoon character for now and use a chat presence that moves when it has a message for the learner. That decision, guidance that appears when there is something to say and stays quiet otherwise, is the same principle the onboarding concept rests on.
+
+## The events, in the order a learner meets them
+
+| Area | Events |
+| --- | --- |
+| Screen reached | `card_viewed` |
+| Video | `video_ready`, `video_load_failed`, `play_started`, `progress_10` to `progress_100` |
+| Credit | `credit_button_shown`, `credit_collected` |
+| Checklist | `checklist_shown`, `checklist_item_completed`, `checklist_completed`, `checklist_dismissed`, `checklist_reopened` |
+| Hotspot | `hotspot_shown`, `hotspot_clicked`, `hotspot_dismissed` |
+| Welcome moment | `welcome_shown`, `welcome_answered`, `welcome_skipped` |
+| Quick check | `quick_check_offered`, `quick_check_started`, `quick_check_completed` |
+
+Every event carries the same properties: user, session, sequence version, step position, device and time. Added in review: `card_viewed` on the redirect path as well as the feed, `first_win_banked`, and an event for rejected playback saves.

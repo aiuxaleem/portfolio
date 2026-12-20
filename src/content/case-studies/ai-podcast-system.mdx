@@ -1,0 +1,133 @@
+---
+title: An AI podcast a small team can run every week
+index: "14"
+category: AI workflow · Service design
+lead: The CEO wanted a daily AI podcast the sales team could use. I designed the system that made it a routine, from the sources an episode is made of to the listener who signs up, and the show went live on Spotify, Apple and Amazon within weeks. Later I carried the same system into video for YouTube.
+role: Lead AI Product Designer, owner of the production workflow
+company: Colaberry
+timeline: Feb to Sep 2025
+team: Me (prompt, workflow and production), a content-marketing specialist (hosting and posting), the CEO (brief, review and approval) and the web lead (domain); later an AI technical director and interns on automation
+platform: Spotify, Apple Podcasts and Amazon Music through one host, a show page on colaberry.ai, a newsletter, and YouTube for the video episodes
+stack:
+  - NotebookLM
+  - FigJam
+  - Buzzsprout
+  - GoHighLevel
+  - Loomly
+  - Substack
+  - ChatGPT
+  - Jogg.ai
+  - Veed
+tldr:
+  - A two-host AI conversation made from approved sources, with one written prompt in three versions. The third respells the brand names so the AI voices say them right.
+  - Four categories (Daily News, Research, IndiaAI, Case Study), each with a weekly ticket where the sources are logged, so every episode can be traced to what it was made from.
+  - "I mapped the whole flow in FigJam, the CEO reviewed it, and the revision split it into four workflows with owners: pre-production, production, hosting and posting."
+  - The show went live on Spotify on 27 February 2025, then on Apple and Amazon, with a show page on colaberry.ai that captures leads.
+  - In the second phase I designed the video version (an avatar workflow with a consent step and a 16:9 template), and the first video episode went up on YouTube on 14 July 2025.
+ownership:
+  owned: The production system end to end. The two-host prompt and its versions, the category and weekly-ticket routine, the workflow map and its revision after review, the show page's first build, the video workflow and template, and the tool recommendation for video.
+  workedWith:
+    - The CEO, who set the brief, reviewed each version of the workflow and approved what went out
+    - A content-marketing specialist, who hosted and posted every episode and wrote the episode summaries with ChatGPT
+    - The web lead, who connected the colaberry.ai domain to the show page
+    - An AI technical director and a group of interns, on the automation phase that followed
+  declined:
+    - Moving the source log out of the team's task tracker when it was questioned. I kept it there as the record of what every published episode was made from, and added a website form and an approval step in front of it.
+context:
+  problem: "Colaberry wanted a steady stream of AI news, research and case studies in audio, which the sales and business-development teams could share. NotebookLM could already turn a source into a convincing two-host conversation. What was missing was everything around it: where sources come from, who approves them, how the AI is told what to say, where an episode is hosted, where it is posted, and how a listener becomes a lead."
+  business: "The CEO asked for a daily podcast and an ETA so the sales and business-development teams could get ready to use it. A show the company owned, on its own domain, had to bring people back to Colaberry rather than to a podcast host's page."
+  constraints:
+    - "AI-generated audio made from third-party articles, so source approval, copyright and a disclosure had to be part of the flow, not an afterthought."
+    - "A small team: one person producing, one posting, the CEO approving."
+    - "No custom software at first. The system had to run on tools the team could use the same week."
+    - "The brand names (Colaberry and the CAiRL Foundation) had to be said correctly by AI voices that read them however they liked."
+research:
+  summary: "I started by running a source through NotebookLM by hand and writing down the four steps around it: gather the input, generate the audio, brand the output, post it. For the video phase I collected and tried voice and avatar tools before choosing."
+  insights:
+    - "The AI voices did not say the brand names as intended. The prompt went through three spellings of the foundation's name before the voices said it properly."
+    - "NotebookLM sometimes could not read a source from its link. The fix was a person pasting the text in, so the workflow names that check."
+    - "A podcast host's built-in website could list every episode, but it did not meet the brief: a page on the company's own domain that captures leads."
+    - "For video, a browser-based editor that renders in the cloud meant nobody on the team needed a high-end computer."
+process:
+  summary: "Six steps over seven months. The first five built the audio show and its review cycle; the sixth carried the same system into video."
+  diagram: podcastSystem
+  images:
+    - src: ../../assets/cases/podcast-map-full.png
+      alt: "The whole FigJam map in four lanes: pre-production, production, hosting on Buzzsprout with title, description, category and thumbnail before it is published to Apple Podcasts, Spotify and Amazon Music, and posting to the website and social channels, ending in lead capture through a form and a newsletter."
+      caption: "The final map after the CEO’s review: four workflows, each with an owner."
+    - src: ../../assets/cases/podcast-video-workflow.png
+      alt: "The video podcast workflow: create an AI avatar, record a source video, give consent by recording a consent statement, upload the NotebookLM audio, pick the avatars for the two speakers automatically or arrange the script by hand, render the video, choose a template, edit in the sources and category image, and export. A side list names the tool for each part: NotebookLM, Jogg.ai, Veed.io and YouTube."
+      caption: "The second phase: the same audio carried into video, with a consent step before any avatar."
+  steps:
+    - title: 1. A prompt the AI voices can say
+      body: "I wrote the two-host prompt NotebookLM follows: speak naturally, so a non-technical listener can follow; open with a fixed intro and close with a fixed outro that sends people to the website. The CEO gave me the intro and outro lines. I tested them, then versioned the prompt three times. Version 03 exists only to make the voices pronounce the brand names: the prompt spells them the way they should sound, not the way they are written."
+    - title: 2. A weekly routine for four categories
+      body: "Episodes come in four categories: Daily News, Research, IndiaAI and Case Study. Each category gets a weekly ticket. The day's sources go into it as comments, the generated audio is filed in a shared library, and the ticket closes at the end of the week. An episode is done when its material is logged, its audio is filed, it is published and its thumbnail is designed."
+    - title: 3. Map the whole flow, then let it be challenged
+      body: "My first FigJam map covered production only: sources in, prompt, generate, share, publish. The CEO's review asked for more: a way to capture sources at the start, a check for copyright conflicts, whether the task tracker was the right place to share sources, the summary on each episode documented, and the stages named as pre-production, production, publishing and lead capture. He also pointed out that the lead-capture flow was missing."
+    - title: 4. Four workflows, each with an owner
+      body: "The revision answered every point. Pre-production gained a contribution form on the website and an approval step, where the project owner reviews sources before anything is generated. Hosting was separated from posting. Posting runs three ways: the website shows the newest episodes by category, social posts link to category pages, and a newsletter sign-up builds a mailing list. The final map was shared with the managing director and the web lead."
+    - title: 5. A home for the show that captures leads
+      body: "I first proposed the host's own website. The CEO turned it down: the show had to live on colaberry.ai/podcast and capture leads. I chose the page builder the team's lead forms already ran on and built a page where each category has its own player that updates itself when an episode is published, with case studies listed first at the CEO's request. The web lead connected the domain."
+    - title: 6. From audio to video
+      body: "In the second phase I compared voice and avatar tools, chose an avatar tool and a cloud video editor, and drew the video workflow. A custom avatar starts with the person recording a consent statement. The audio is lip-synced by two avatar speakers, automatically or from a script arranged by speaker, then dropped into a 16:9 template with the category image, the title, captions, a frame for the source and a frame for the speaker. I recommended launching the first episode with an AI avatar while the editing tool was still being bought."
+ai:
+  summary: "AI makes the episode; people decide what it is made from, check what it made, and own what is published. The design work was in the handoffs between them."
+  behaviour:
+    - "NotebookLM turns the approved sources for one episode into a conversation between a male and a female host, following the written prompt: plain language, a fixed intro and a fixed outro."
+    - "ChatGPT helps the posting specialist write the episode summary that goes on the hosting platform; the CEO asked for that to be documented in the workflow, and it was."
+    - "In video, an avatar tool lip-syncs the audio to two speakers, either switching speakers by itself or from a script arranged by speaker."
+  trust:
+    - "Every episode can be traced to its sources, which are logged on that week's ticket before the audio is made."
+    - "The link to the source article goes in the video's description; the CEO asked for it on the first video, and the posting specialist agreed to put it there."
+    - "The CEO asked for a disclosure that the analysis and opinions in the podcast are generated by AI and should be checked before anyone relies on them. The public episode descriptions now carry a disclaimer that the content is for education and based on a source summary that has not been independently verified."
+  humanInLoop: |-
+    The project owner approves the sources before anything is generated.
+    I check that NotebookLM read every source, and paste the text in when it could not read a link.
+    The posting specialist hosts, describes and posts each episode; the CEO reviews and approves.
+    A custom avatar is made only after the person has recorded a consent statement.
+  guardrails:
+    - "An approval step for sources, before production."
+    - "A check for copyright conflicts on the sources, raised in the CEO's review and answered in the revised map."
+    - "Fixed intro and outro lines, so every episode says who made it and where to go next."
+    - "Brand names respelled in the prompt, so the AI voices say them correctly."
+    - "A recorded consent statement before anyone's likeness becomes an avatar."
+  failureStates:
+    - "NotebookLM cannot read a source from its link: a person copies the text in by hand."
+    - "The AI voices mispronounce a brand name: the prompt's next version respells it."
+    - "The podcast host does not accept video: the video episode went to YouTube and to the company's Substack instead."
+    - "An open-source alternative to NotebookLM, tested by the AI technical director for the automation phase, produced robotic voices and ran slowly, so the team kept NotebookLM for production."
+decisions:
+  - decision: Respell the brand names in the prompt instead of adding more instructions.
+    tradeoff: "The prompt reads oddly to a person (\"Cola Berry\", \"Carl Foundation\"), so it needs a note explaining why. In return the audio comes out right every time, without editing the file."
+  - decision: One weekly ticket per category, with sources logged as comments.
+    tradeoff: "The task tracker is a plain place to keep sources, and the CEO questioned it. It gave the team one record of what every episode was made from, which the approval and copyright questions later depended on."
+  - decision: Host on a podcast platform, but give the show its home on the company's own domain.
+    tradeoff: "More to build than the host's ready-made website: a page with one player per category and a lead form. In return the visitor lands on Colaberry, not on the host, and can sign up."
+  - decision: Split hosting from posting, giving four workflows.
+    tradeoff: "One more handoff between people. Each stage now has one owner, and the posting stage could grow to the website, social channels and a newsletter without touching production."
+  - decision: Launch the first video episode with an AI avatar, before the editing-tool purchase was settled.
+    tradeoff: "An avatar is less personal than a person on camera, and a colleague found the first test odd-looking. It got the first episode out in days instead of waiting on a yearly subscription decision."
+outcomes:
+  summary: "The show went live on Spotify on 27 February 2025 and was listed on Apple Podcasts and Amazon Music by mid-March, with a show page on colaberry.ai/podcast that shows each category's episodes and captures leads. After the review cycle the team had four clear workflows with owners, and the CEO passed the map to the managing director and the web lead. The first video episode went up on YouTube on 14 July 2025, and soon after on the company's Substack. Weekly and monthly posting tickets carry on in the project into December 2026. No listener, download or lead figures appear in the project's records."
+reflection:
+  summary: "Generating the audio was one step of fifteen on the first full map. The rest was the system around it: where sources come from, who says yes, what a person checks, and where a listener goes next. That is the part I designed, and the part the CEO's review made better."
+  learnings:
+    - "Write for how the AI reads, not only for what it should do. Spelling a name the way it should sound was the fix for how the voices said it."
+    - "Show the whole flow early. My first map covered production only, and the review found the gaps at both ends: source approval at the start and lead capture at the end."
+    - "Name a person at every handoff. A step with no owner, like the daily source approval, stays a question until someone is named."
+    - "Next time I would agree on the measures before launch, so the results could be shown in numbers and not only in dates."
+cover:
+  src: ../../assets/cases/podcast-map-cover.png
+  alt: "The first two lanes of my FigJam map of the podcast process. Pre-production: collect sources, a contribution form, the project owner approves, sources sorted into categories and shared. Production: create the podcast in NotebookLM, input the sources, enter the custom prompt, generate, check whether the AI read every source, then share the audio file with the team."
+draft: false
+seo:
+  title: Designing an AI podcast system a small team runs every week
+  description: How I turned a CEO's request for a daily AI podcast into a reviewed workflow, from approved sources to leads, and later into video for YouTube.
+---
+
+## What came next
+
+In June 2025 a planning meeting set the next goal in one line: drag a PDF in, trigger it, and get an audio podcast in five minutes. The CEO laid out a versioned roadmap: version 1, the audio podcast through manual and partial automation, was done; version 2 would trigger production automatically and publish to YouTube and Instagram; version 3 would offer the system to other brands with several voice avatars. I also shared a method for adding B-roll to episodes, and documented NotebookLM's newer option to turn a link or a PDF into a narrated video with slides.
+
+The show itself is public: [Colaberry AI Podcast on Spotify](https://open.spotify.com/show/6b0S6PGOes4jUhncakqcsR), also on Apple Podcasts and Amazon Music, and the [first video episode on YouTube](https://www.youtube.com/watch?v=C5C9d1JglrM).

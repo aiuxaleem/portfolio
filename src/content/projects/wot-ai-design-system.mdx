@@ -24,12 +24,22 @@ gallery:
   - src: ../../assets/projects/wot-ds-text-styles.jpg
     alt: "Text styles page listing body sizes with their font size and line height"
     caption: "Type: Geist and Geist Mono"
+  - src: ../../assets/projects/wot-logo-concept-constellation.jpg
+    alt: "AI concept board for the Constellation direction: the WoT monogram with the o as a hub of connected nodes, construction geometry, favicon sizes from 48 to 16 pixels, and a violet colour system"
+    caption: "An AI concept: it read well, but its vectors were not clean enough to ship"
+  - src: ../../assets/projects/wot-logo-final-cyan.jpg
+    alt: "Logo board in cyan: the globe-in-crosshair mark with dark and light lockups, dark and light tiles, and favicons from 512 down to 16 pixels"
+    caption: "The mark in cyan, redrawn as vectors in Figma, before the wordmark moved to mixed case"
 links:
   live: https://worldoftaxonomy-design-system1.vercel.app/
   repo: https://github.com/aiuxaleem/worldoftaxonomy-design-system
 tags: [Design systems, AI]
 order: 3
 featured: true
+updates:
+  - date: 2026-05-08
+    title: Logo system in production
+    body: The cyan mark and the mixed-case "World Of Taxonomy" lockup went live on worldoftaxonomy.com, after fixes to the dark lockup's contrast and the wordmark.
 ---
 
 ## What it is
@@ -41,7 +51,25 @@ The design system for WorldOfTaxonomy, built as a running React app and not a st
 - **Foundations:** 203 tokens in six layers (palette, neutral, semantic, typography, spacing, radius) and 44 dark-theme overrides. Cyan is the only saturated brand colour.
 - **Components:** ten primitives: Button, Button Group, Input, Select, Checkbox, Radio, Card, Modal, Toast and Tooltip.
 - **Documentation:** 19 pages covering foundations, each component with its props, a showcase and a playground.
-- **Brand:** a globe-in-crosshair mark with lockup and favicon masters, clear space and minimum sizes.
+- **Brand:** a globe-in-crosshair mark in cyan, with lockup, favicon and app-icon masters, mono versions, clear space and minimum sizes. How it was made is below.
+
+## The logo
+
+The brief asked for a mark in which the "o" of WoT doubles as a node, for a knowledge graph that links classification systems from around the world. It had to hold from a 16 px favicon to a 512 px app icon, on dark and light and in one colour, and stay minimal: a graph, not a starburst.
+
+I treated it as a system before a picture. I started at the smallest size, because if the core node fails at 16 px, everything built on it fails. I split the work into layers (the node, the monogram, the wordmark lockup, the icon set) and set out three directions: a pure network, a constellation and a structured system.
+
+AI tools gave me concepts fast, and two of them, an engineered monogram and a constellation, read well. They were not usable yet: the vectors I pulled out of them were not clean enough for production, so I redrew the chosen direction by hand as proper vectors in Figma. Following feedback, the redraw put a globe at the centre with node connections around it.
+
+The first version was chosen, with one request: a colour other than violet. I set four colourways side by side (tech blue, cyan, electric blue and green) and recommended cyan. It fits the network idea, stands out on a dark interface and is less overused than blue. Cyan was approved.
+
+The handoff followed the engineer's spec: master SVGs for the mark, a simplified favicon and the lockup, mono white and mono black versions, and PNG exports for favicons, app icons and social cards. Checking it on the live site found three problems, which I fixed in two rounds:
+
+- **The dark lockup lost its letters.** The W and T sat near-black on a near-black page, so only the globe showed. I corrected the dark variant.
+- **The wordmark clipped** where the site set it as live text, and it needed its word spaces back.
+- **The all-capital wordmark pulled the eye** away from the mark, so it became "World Of Taxonomy" in mixed case.
+
+The second handoff went into production in May 2026. The cyan mark and the mixed-case lockup are on [worldoftaxonomy.com](https://www.worldoftaxonomy.com/) today.
 
 ## How AI builds with it
 

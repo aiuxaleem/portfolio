@@ -1,0 +1,116 @@
+---
+title: A design review and design-system pass on a live company website
+index: "16"
+category: Design review · Design systems · AI workflow
+lead: A developer had built colaberry.in and asked me to review it before launch. I turned the review into numbered sprints on his codebase, each written as tests first, so every design change came with a check he could run himself. The site moved onto the company's design system, and the last three pull requests are ready for his review.
+role: Lead AI Product Designer, reviewer and design lead on the sprint branch
+company: Colaberry
+timeline: 3 to 18 Dec 2026
+team: Me, a senior developer who owned the codebase and every merge, Claude Code as my builder, and independent AI reviewers who did not do the work
+platform: A public Next.js company website, desktop and phone, light and dark, checked in Chrome, Firefox and WebKit
+stack:
+  - Claude Code
+  - Next.js
+  - Playwright
+  - axe-core
+  - Lighthouse
+  - Colaberry Business Design System
+tldr:
+  - The developer asked for a prioritised list of what a person would notice, since the automated checks already passed. I reviewed every page at ten screen sizes and returned it as must fix, should fix and nice to have.
+  - "The biggest finding was identity: the site wore another Colaberry brand's colours, mark and typeface. I proposed the switch to the Business Design System in writing and changed the guard test, so the team could still say no."
+  - "I worked in numbered sprints on his rules: a spec, failing tests, then code. No sprint removed a check, and the developer did every merge."
+  - "Two rounds of honest correction shaped the work: an independent reviewer marked my own earlier ratings as too high, and the developer's photo checks found problems I had missed by looking at pictures too small."
+  - "As of 18 December 2026 the last three pull requests (navigation and design-system floor, industry page heads, browser tests) are open and ready for review. None of them is recorded as merged into main."
+ownership:
+  owned: The review and its priorities, the identity proposal, every design decision in the sprints, the motion decision written into the design rules, the new Colaberry India logo files, and the choice of each photograph before it was offered to the developer.
+  workedWith:
+    - The senior developer who built the site, set the rules of the repository and reviewed and merged each batch
+    - The India managing director, whose confirmation the developer asked me to get for the logo
+    - Claude Code, which wrote the tests and the code under my direction
+    - Independent AI reviewers, shown screenshots only, for the ratings
+  declined:
+    - Merging my own work
+    - Deleting or weakening a test to make a sprint pass
+    - Adding words to the developer's pages during a visual pass
+    - Showing photographs of people without recorded consent
+context:
+  problem: "colaberry.in was built and automated checks already passed: no sideways scroll, no contrast failures, a focus outline on every keyboard stop, one main heading per page. What the checks could not see was what a visitor would: the site wore the look of a different Colaberry brand, the phone menu lost links when the phone was held sideways, the contact form gave no message beside an empty field, many touch targets were small, and the hero photo carried a conference banner across it."
+  business: The site introduces Colaberry India to buyers, including banks, and to people who might join the company. It was close to launch, and the developer wanted the design right before the public saw it, without slowing his own release.
+  constraints:
+    - "The developer's repository rules: every change through a spec, tests first, then code. Do not merge yourself."
+    - The brand colours were held by a test, and the repository's own principles named a different palette, so any identity change had to be proposed, not imposed.
+    - No photograph of a person, a client name, a logo or a company building without a recorded source and consent.
+    - "Script and stylesheet budgets per page: any motion library had to stay out of the first load, and any budget rise needed a person's decision."
+process:
+  summary: I started read-only, with a full audit and a prioritised list. From then on every change was a numbered sprint on a design branch, handed to the developer with a list of the tests it changed, red before and green after, so he could check those first.
+  diagram: reviewSprints
+  images:
+    - src: ../../assets/cases/colaberry-india-logo-card.jpg
+      alt: "The Colaberry India logo sheet: the horizontal lockup in teal with a thin rule between Colaberry and india, reversed and on teal versions, stacked versions, square and round avatars, three one-ink versions, and notes on how india is built from the wordmark, the rule and the two dots, and the minimum sizes."
+      caption: "The Colaberry India logo, drawn from the wordmark’s own letters."
+  steps:
+    - title: Review before touching anything
+      body: "I went through every route at ten screen sizes, by measurement and by eye, and wrote four documents: a design audit, the prioritised findings, a heuristic review and a review of each step a visitor takes. Two independent reviewers rated the pages, and the lowest score, credibility for bank buyers, was a content problem rather than a design one."
+    - title: Propose the identity, keep it reversible
+      body: "The site used another Colaberry brand's mark, coral and typeface; the Business Design System sets a wheel mark, teal with cyan, and Plus Jakarta Sans. Because the repository's principles named the old palette, I wrote the change in as a proposal and moved the colour guard test to protect teal and forbid coral. If the team said no, the design pass could be reverted and the audit list would still stand. The developer later confirmed the brand change, and I drew a Colaberry India logo for the managing director's confirmation."
+    - title: Fix what a person would hit first
+      body: "The contact form gained a message beside each field, focus moving to the first error and a spoken count of fields to correct, with the browser's own checks still working without JavaScript. The menu closed on Escape and on a tap outside. Card titles became the link, with the whole card as the press area. One page list now feeds the sitemap, a sitemap page and the file AI agents read, with a test behind it."
+    - title: One page rule for every page
+      body: "After a heuristic review of every page in both themes at six widths, I wrote one page rule and a browser test that runs it on every page in the sitemap: no accessibility violations, no sideways scroll, no clipped text, targets large enough, a keyboard walk, 320 px with spacing overrides and a 60‑letter title, and the theme switch. A new page is now checked without anyone remembering to add it."
+    - title: Motion, decided and written down
+      body: "Content arrives in reading order and reveals once. Reduced motion, print or no JavaScript gives a whole, still page, and a browser test compares every element's position with motion on and off. Starting first-screen elements fully transparent delayed the largest paint about threefold, so they start faint instead. On 17 December I chose to keep the two motions that change a height, the menu card and an opening answer, and wrote that into the design rules with a test."
+    - title: Floor, navigation and photographs
+      body: "The last batch set a design-system floor (every colour through a token, sentence-case labels, one card layer, a disabled button that reads as one, and a written design file), cut the header from six groups to four with every group visible without JavaScript,, and replaced illustrations with photographs when real ones were asked for. The developer set four checks for the photographs; I looked again at each file at full size, replaced or cropped every picture that failed, and added a test that holds the number of people shown at none."
+ai:
+  summary: Claude Code was my builder, and separate AI agents were the reviewers. The developer and I made every decision and every merge.
+  behaviour:
+    - Claude Code wrote the failing tests first, then the code, then ran the developer's whole gate before each hand-over
+    - Independent AI reviewers rated screenshots without seeing the code or the earlier ratings, sometimes comparing two versions blind
+    - AI participants ran usability tasks on the pages; they were named in the report as AI participants, not people
+  trust:
+    - Each hand-over listed the tests it changed, so the developer could read those first
+    - Ratings counted only from a reviewer who did not do the work; I published the correction when an independent reviewer judged my own earlier ratings too high
+    - "Usability results were reported as AI sessions and never presented as research with people"
+  humanInLoop: I approved every commit and push before it reached the developer, and he reviewed and merged every batch. Brand, budget, dark mode and personal-data choices went to the people who owned them.
+  guardrails:
+    - "Spec, then failing tests, then code, on the developer's own rules"
+    - No test deleted or weakened in any sprint
+    - Only the developer merges
+    - No photograph of a person without recorded consent; no client name, logo or company building in a picture
+    - "Stylesheet and script budgets enforced by the build; a rise only on a named person's decision"
+  failureStates:
+    - My early self-ratings from screenshots were too high, and an independent reviewer said so; later rounds used blind comparisons
+    - I first checked the photographs at thumbnail size and missed company signs and a recognisable person; the developer's checks caught it, and I re-checked every file at full size
+    - Some older browser tests assumed phone layouts and failed in Firefox and WebKit; the tests were fixed, not the site
+decisions:
+  - decision: Propose the brand switch in writing and move the guard test, instead of changing the colours quietly
+    tradeoff: The identity question had to wait for the team, so the first design pass sat on my branch only until it was agreed.
+  - decision: Keep every first-load page free of the motion libraries, drawing a still version first and loading the live one when the browser is idle
+    tradeoff: The richer hero arrives a moment later, and every animated piece needs a still twin for reduced motion, print and no JavaScript.
+  - decision: Hide team and life photographs until consent is recorded, and use illustrations, then credited stock photographs of places and work, in their place
+    tradeoff: The site showed fewer real faces of the company at launch.
+  - decision: Keep the two motions that change a height, the menu card and an opening answer, against the general rule of animating position and opacity only
+    tradeoff: A documented exception, guarded by a test, instead of a rule with no exceptions.
+  - decision: Hold my ratings to an independent reviewer and publish the correction when my own were too high
+    tradeoff: The record shows rounds that did not reach the bar I had been asked for.
+outcomes:
+  summary: "The design work on colaberry.in is finished and pushed. Earlier batches of sprints were merged by the developer into the staff preview on 7 and 14 December 2026. As of 18 December 2026 the three remaining pull requests are open and ready for review; none is recorded as merged into main, and the to-do is still open. The public site already carries the Business Design System's teal and typeface and the industry grid's closing card; the four-group navigation and the photographs were not yet on it when I checked on 19 December 2026."
+reflection:
+  summary: Working on someone else's codebase made me a better reviewer of my own work. The developer's rule of tests first meant each design opinion had to become something he could run, and his photo checks showed me how easily I trust a picture I have only seen small.
+  learnings:
+    - A design review lands when each finding arrives with the check that proves it fixed
+    - An identity change is a decision for the owners of the brand; my job is to make it easy to say yes and easy to undo
+    - Ratings from the agent that did the work drift upwards; a reviewer who did not do it keeps the record honest
+    - Look at every picture at the size the visitor will see it, or larger
+cover:
+  src: ../../assets/cases/colaberry-in-review-cover.png
+  alt: "Cover: A design review turned into tested sprints. Beside the headline, a dark panel draws the review: Audit at ten screen sizes, Priorities, Identity proposed in writing and Sprint with tests first, then Rating by a fresh reviewer, Review by the developer, Preview merged, and a dashed card for Main, ready for review. A dashed line from Rating back to Sprint is marked under the bar: fix, rate again. Chips read 10 screen sizes, 3 priority levels and 0 tests weakened."
+draft: false
+seo:
+  title: A design review turned into tested sprints on a live website
+  description: How I reviewed a company website before launch and turned each finding into a sprint with its own tests, so the developer could check every design change.
+---
+
+## The logo
+
+The site needed a mark of its own for Colaberry India, so I drew one from the Business Design System's wordmark. It comes as a horizontal and a stacked lockup, reversed and on teal, square and round avatars and one-ink versions. The dots of the two i's echo the bicycle's wheels and carry the only cyan. Each version has its minimum size, and the files came with their colours, clear space and alt text. The logo went to the India managing director for confirmation.

@@ -24,6 +24,10 @@ export const DIAGRAM_OPTIONS = [
   ['qualityGate', 'The quality gate method'],
   ['aiReady', 'An AI-readable design system'],
   ['portfolioBuild', 'How the portfolio was built'],
+  ['onboardingEvidence', 'Onboarding against measured drop-offs'],
+  ['podcastSystem', 'The AI podcast system'],
+  ['designGate', 'A design gate before each build'],
+  ['reviewSprints', 'A design review in tested sprints'],
 ] as const;
 export const DIAGRAM_NAMES = DIAGRAM_OPTIONS.map(o => o[0]) as unknown as readonly [(typeof DIAGRAM_OPTIONS)[number][0], ...(typeof DIAGRAM_OPTIONS)[number][0][]];
 

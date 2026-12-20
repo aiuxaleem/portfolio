@@ -1,0 +1,44 @@
+---
+title: AgentCory website
+summary: "How I improved agentcory.ai by writing prompts an AI site builder could run, each with its own accessibility checks, and made explainer drafts for an AI admissions assistant."
+status: shipped
+role: Lead AI Product Designer
+team: Me, with the managing director, who owned the site and applied the prompts
+started: 2025-08-12
+ended: 2025-12-30
+stack: [bolt.new, ChatGPT, NotebookLM, AgentCory design system]
+links:
+  live: https://agentcory.ai/
+tags: [Web, AI, Accessibility]
+order: 11
+cover:
+  src: ../../assets/projects/agentcory-website-cover.png
+  alt: "Cover: A website improved through prompts. Beside the headline, a dark panel lists the first round of prompts, each with its own checks against WCAG 2.1 AA: Header logo, a 210 by 60 SVG, Favicon, 180 by 180, Footer logo for the dark footer, Layout on a 12‑column grid, and Contrast at 4.5:1 and 3:1 with a focus ring. Chips read 5 first-round prompts, 6 section prompts and 1 master prompt."
+draft: false
+---
+
+## What it is
+
+AgentCory is Colaberry's AI admissions assistant. Its website was built in bolt.new, an AI site builder, and the managing director asked me to improve it. I did not hand over mockups. I wrote the changes as prompts the builder could run, so the person who owned the site could apply them himself.
+
+## The prompts
+
+I worked out each change with ChatGPT and turned it into a bolt.new prompt with its own checks:
+
+- **Header logo:** a 210 × 60 SVG that stays sharp on high-density screens, scales with the layout and has alt text.
+- **Favicon:** a 180 × 180 icon for browser tabs, Apple touch and Android.
+- **Footer logo:** a version made for the dark footer.
+- **Layout:** the viewport meta tag, a 12‑column grid, and no sideways scrolling.
+- **Contrast:** WCAG 2.1 AA, 4.5:1 for text and 3:1 for large text and controls, a legible dark footer, and a visible focus ring.
+
+He applied all of them himself. The footer took the most work.
+
+## A landing page, prompt by prompt
+
+The next round was the landing page. I tried a different input first: I gave the builder my hand sketch of the page (navigation, a hero with a call widget, a video, the process, features, an ROI calculator, blog and case studies). It read the sketch and wrote code, but the result was not good enough, so the plan became a Figma mockup rather than a sketch.
+
+I then wrote six section prompts and one master prompt. The hero carries one primary action, "Try Cory Now", and one secondary, "Book a Demo". The video sits in a responsive 16:9 frame and never plays with sound on its own. Tap targets are at least 44 px, the navigation holds four or five items, captions on cards stay under ten words, motion respects reduced-motion settings, and Cory speaks in the first person ("Hi, I'm Cory"). The master prompt ended with acceptance criteria to check the build against. I recommended a backup before each run, and said plainly that I could not test every variation on the live site.
+
+## Explainer drafts
+
+For the product explainer I used the team's AgentCory blog posts as sources and made a podcast and a first video in NotebookLM. I then rebuilt the slides in an AgentCory template and made two rounds of drafts presented by AI avatars of two colleagues.

@@ -14,10 +14,17 @@ gallery:
   - src: ../../assets/projects/colaberry-school-site-faq.jpg
     alt: "FAQ page with the first question open: What is the AI Systems Architect Accelerator?"
     caption: "FAQ: answers folded under their questions"
+  - src: ../../assets/projects/colaberry-school-site-hero-form.jpg
+    alt: "Save your free seat card from the accelerator home page: Full name, Email address and a mobile number field with a fixed +1, above a Save my free seat button"
+    caption: "The hero card: three fields, one button"
 links:
   live: https://colaberry-school-website.vercel.app/
 tags: [Web, Design systems, AI]
 order: 6
+updates:
+  - date: 2026-07-07
+    title: Hero form and copy without dates
+    body: A three-field hero form (name, email, US mobile) that fills in the registration form, one call to action in the hero, and copy with no dates, so the site keeps working after each Open House.
 ---
 
 ## What it is
@@ -37,8 +44,17 @@ It brings together an earlier home page and three single-audience landing pages 
 
 The pages load the design system's tokens and its component bundle, so a change to a token in the system reaches every page. React is compiled in the browser, which keeps the site to plain files with no build step, and GSAP handles the motion. The site is exported from the Claude Design project; a new version is a fresh pull from the project.
 
+## From design to the live site
+
+The three path pages also run on Colaberry's live training site. Engineering shipped them first. My part was the design pass: an editorial look applied through the Colaberry Design System, the copy owner's final words left as written, and the Builders page's 12‑week build path drawn as a four-step timeline. Nothing was published until the copy owner had reviewed it and the managing director had approved it.
+
+After launch the copy owner asked for a shorter funnel, and engineering built it. On the three path pages the header now holds only the logo, the Anthropic partner mark and the Open House button, the price band is gone, and every Open House button opens the Open House page in the same tab, where before some opened a new one. I made the matching design changes the same day.
+
 ## Design decisions
 
 - **One primary action across the site:** the free Open House. The paths differ in what they promise, not in what they ask the visitor to do.
 - **Three paths on the home page, each with three points** (Hick's law), so a visitor recognises their own situation in a few seconds and goes deeper only on one.
 - **Answers folded under their questions** on the FAQ, so the page stays short to scan.
+- **No competing calls in the hero.** Reviewing the hero with the copy owner, I found it asked for too many things at once. I removed the two buttons under the price line, so the sign-up card and the header button are the only ways in.
+- **Copy that does not expire.** An Open House has a date, and a page that shows a past date looks abandoned. I took every date out of the hero card, the navigation, the marquee, the footers and the three path pages, and used lines that stay true, such as "Free Open House, Live online" and "90 minutes, online". The events page points to the next date instead of naming one.
+- **Three fields, not one.** The hero form asks for full name, email and a US mobile number. The phone field carries a fixed +1, formats the number as it is typed and checks for ten digits, and all three values fill in the registration form on submit, so nobody types them twice. To fit, I cut the card's benefits from four to three and moved the rating into the fine print.

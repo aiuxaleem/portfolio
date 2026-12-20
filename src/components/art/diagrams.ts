@@ -409,6 +409,106 @@ export const DIAGRAMS = {
     <rect class="pa-card" x="334" y="40" width="120" height="64" rx="12"/><text class="pa-mono" x="348" y="64">Claude Code</text><text class="pa-label" x="348" y="88">Fix</text>
     <rect class="pa-fill" x="486" y="40" width="134" height="64" rx="12"/><text class="pa-mono pa-num" x="500" y="64">Pages, Vercel</text><text class="pa-label pa-num" x="500" y="88">Ship</text>`,
   },
+  /* Onboarding designed against measured drop-offs (case study onboarding-against-drop-offs, 19 December 2026, L-137): the concept answered with evidence, the events specified before the screens, the figures re-derived on their right bases, and the scope re-aimed, which is where the case study ends. */
+  onboardingEvidence: {
+    viewBox: '0 0 656 300',
+    label: 'Onboarding against measured drop-offs, in seven steps: the concept of six blocks, the drop-offs measured in production, a build-or-leave-out list, the event specification before any screen, a check that the groups add up, the figures re-derived on the right bases, and the scope re-aimed. A wrong base sends the work back to the build list.',
+    flow: ['M88 72H568V228H248', 'M408 192V112'],
+    tall: { rows: [{ m: 'six blocks', l: 'Concept' }, { m: 'measured', l: 'Drop-offs' }, { m: 'decided', l: 'Build list' }, { m: 'before UI', l: 'Event spec' }, { m: 'add up?', l: 'Bases' }, { m: 're-derived', l: 'Figures' }, { k: 'fill', m: 're-aimed', l: 'Scope' }], loops: [{ from: 5, to: 2, label: 'wrong base' }] },
+    svg: `
+    <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M478 72H498M494 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M408 192V112"/><path class="pa-accent" d="M403 117l5-5 5 5"/>
+    <text class="pa-mono" x="420" y="154">wrong base</text>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="64">six blocks</text><text class="pa-label" x="38" y="88">Concept</text>
+    <rect class="pa-card" x="184" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="64">measured</text><text class="pa-label" x="198" y="88">Drop-offs</text>
+    <rect class="pa-card" x="344" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="64">decided</text><text class="pa-label" x="358" y="88">Build list</text>
+    <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">before UI</text><text class="pa-label" x="518" y="88">Event spec</text>
+    <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">add up?</text><text class="pa-label" x="518" y="244">Bases</text>
+    <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">re-derived</text><text class="pa-label" x="358" y="244">Figures</text>
+    <rect class="pa-fill" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="198" y="220">re-aimed</text><text class="pa-label pa-num" x="198" y="244">Scope</text>`,
+  },
+  /* The AI podcast system (case study ai-podcast-system, 19 December 2026, L-137): sources in, an approval, the episode generated and checked, then hosted, published and posted, ending where a listener leaves their details. */
+  podcastSystem: {
+    viewBox: '0 0 656 300',
+    label: 'The AI podcast system in eight steps: sources gathered, approved by the project owner, the episode generated in NotebookLM, the audio checked against its sources, hosted, published to the podcast apps, posted to the show page and social channels, and ending where a listener signs up.',
+    flow: ['M88 72H568V228H88'],
+    tall: { rows: [{ m: 'curated', l: 'Sources' }, { m: 'owner', l: 'Approve' }, { m: 'NotebookLM', l: 'Generate' }, { m: 'the audio', l: 'Check' }, { m: 'Buzzsprout', l: 'Host' }, { m: 'podcast apps', l: 'Publish' }, { m: 'show page', l: 'Post' }, { k: 'fill', m: 'sign-up', l: 'Lead' }], loops: [] },
+    svg: `
+    <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M478 72H498M494 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M178 228H158M162 224l-4 4 4 4"/>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="64">curated</text><text class="pa-label" x="38" y="88">Sources</text>
+    <rect class="pa-card" x="184" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="64">owner</text><text class="pa-label" x="198" y="88">Approve</text>
+    <rect class="pa-card" x="344" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="64">NotebookLM</text><text class="pa-label" x="358" y="88">Generate</text>
+    <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">the audio</text><text class="pa-label" x="518" y="88">Check</text>
+    <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">Buzzsprout</text><text class="pa-label" x="518" y="244">Host</text>
+    <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">podcast apps</text><text class="pa-label" x="358" y="244">Publish</text>
+    <rect class="pa-card" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="220">show page</text><text class="pa-label" x="198" y="244">Post</text>
+    <rect class="pa-fill" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">sign-up</text><text class="pa-label pa-num" x="38" y="244">Lead</text>`,
+  },
+  /* One design system and a gate before each build (case study design-e-student-platform, 19 December 2026, L-137): the system, the approved target, a mockup and spec per screen, written approval, the build compared with the design, and the platform live on it. */
+  designGate: {
+    viewBox: '0 0 624 348',
+    label: 'A design gate before each build, in seven steps: the design system, the platform target approved on it, a mockup and build spec for each screen, written approval, the build, a comparison with the approved design, and the platform live on the system. A screen not approved goes back to its mockup; a defect found in the comparison goes back to the build.',
+    flow: ['M84 96H540V252H236', 'M540 60C540 32 388 32 388 56', 'M388 288C388 314 540 314 540 292'],
+    tall: { rows: [{ m: 'tokens', l: 'System' }, { m: 'approved', l: 'Target' }, { m: 'one screen', l: 'Mockup' }, { m: 'in writing', l: 'Gate' }, { m: 'developers', l: 'Build' }, { m: 'with design', l: 'Compare' }, { k: 'fill', m: 'launched', l: 'Live' }], loops: [{ from: 3, to: 2, label: 'not approved' }, { from: 5, to: 4, label: 'a defect' }] },
+    svg: `
+    <path class="pa-stroke" d="M150 96H170M166 92l4 4-4 4"/>
+    <path class="pa-stroke" d="M302 96H322M318 92l4 4-4 4"/>
+    <path class="pa-stroke" d="M454 96H474M470 92l4 4-4 4"/>
+    <path class="pa-stroke" d="M540 134V214M536 210l4 4 4-4"/>
+    <path class="pa-stroke" d="M474 252H454M458 248l-4 4 4 4"/>
+    <path class="pa-stroke" d="M322 252H302M306 248l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M540 60C540 32 388 32 388 56"/><path class="pa-accent" d="M383 51l5 5 5-5"/>
+    <text class="pa-mono" x="464" y="24" text-anchor="middle">not approved</text>
+    <path class="pa-accent pa-loop" d="M388 288C388 314 540 314 540 292"/><path class="pa-accent" d="M535 297l5-5 5 5"/>
+    <text class="pa-mono" x="464" y="336" text-anchor="middle">a defect</text>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="64" width="120" height="64" rx="12"/><text class="pa-mono" x="38" y="88">tokens</text><text class="pa-label" x="38" y="112">System</text>
+    <rect class="pa-card" x="176" y="64" width="120" height="64" rx="12"/><text class="pa-mono" x="190" y="88">approved</text><text class="pa-label" x="190" y="112">Target</text>
+    <rect class="pa-card" x="328" y="64" width="120" height="64" rx="12"/><text class="pa-mono" x="342" y="88">one screen</text><text class="pa-label" x="342" y="112">Mockup</text>
+    <rect class="pa-card" x="480" y="64" width="120" height="64" rx="12"/><text class="pa-mono" x="494" y="88">in writing</text><text class="pa-label" x="494" y="112">Gate</text>
+    <rect class="pa-card" x="480" y="220" width="120" height="64" rx="12"/><text class="pa-mono" x="494" y="244">developers</text><text class="pa-label" x="494" y="268">Build</text>
+    <rect class="pa-card" x="328" y="220" width="120" height="64" rx="12"/><text class="pa-mono" x="342" y="244">with design</text><text class="pa-label" x="342" y="268">Compare</text>
+    <rect class="pa-fill" x="176" y="220" width="120" height="64" rx="12"/><text class="pa-mono pa-num" x="190" y="244">launched</text><text class="pa-label pa-num" x="190" y="268">Live</text>`,
+  },
+  /* A design review turned into tested sprints (case study colaberry-in-design-pass, 19 December 2026, L-137): the audit, a ranked list, the identity proposal, sprints written tests first and rated by a reviewer who did not do the work, merged by the developer into the staff preview; the merge into main is still to come. */
+  reviewSprints: {
+    viewBox: '0 0 656 300',
+    label: 'A design review in eight steps: an audit at ten screen sizes, a ranked list of findings, the identity proposal, a sprint written tests first and run through the developer’s full gate, an independent rating, the developer’s review, and the merge into the staff preview. A rating under the bar sends the work back to the sprint. The merge into main is the next step.',
+    flow: ['M88 72H568V228H248', 'M532 192V112'],
+    tall: { rows: [{ m: 'ten sizes', l: 'Audit' }, { m: 'ranked', l: 'Priorities' }, { m: 'proposed', l: 'Identity' }, { m: 'tests first', l: 'Sprint' }, { m: 'independent', l: 'Rating' }, { m: 'developer', l: 'Review' }, { k: 'fill', m: 'merged', l: 'Preview' }, { k: 'dashed', m: 'next step', l: 'Main' }], loops: [{ from: 4, to: 3, label: 'under the bar' }] },
+    svg: `
+    <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M478 72H498M494 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
+    <path class="pa-dashed" d="M178 228H158"/><path class="pa-stroke" d="M162 224l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M532 192V112"/><path class="pa-accent" d="M527 117l5-5 5 5"/>
+    <text class="pa-mono" x="520" y="154" text-anchor="end">under the bar</text>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="64">ten sizes</text><text class="pa-label" x="38" y="88">Audit</text>
+    <rect class="pa-card" x="184" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="64">ranked</text><text class="pa-label" x="198" y="88">Priorities</text>
+    <rect class="pa-card" x="344" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="64">proposed</text><text class="pa-label" x="358" y="88">Identity</text>
+    <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">tests first</text><text class="pa-label" x="518" y="88">Sprint</text>
+    <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">independent</text><text class="pa-label" x="518" y="244">Rating</text>
+    <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">developer</text><text class="pa-label" x="358" y="244">Review</text>
+    <rect class="pa-fill" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="198" y="220">merged</text><text class="pa-label pa-num" x="198" y="244">Preview</text>
+    <rect class="pa-dashed" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="220">next step</text><text class="pa-label" x="38" y="244">Main</text>`,
+  },
 } as const;
 
 export type DiagramName = keyof typeof DIAGRAMS;

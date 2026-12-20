@@ -1,0 +1,38 @@
+---
+title: An audit and redesign plan for an enterprise AI website
+summary: I audited the public pages of Colaberry's enterprise website on desktop and phone and turned the findings into nine redesign tickets, each with its reason, its limits and a test for done.
+status: in-progress
+role: Product designer, auditor and author of the redesign plan
+team: Me, the managing director as approver and developer, and Claude Code for captures, measurements and drafts
+stack:
+  - Claude Code
+  - React
+  - Colaberry Enterprise Design System
+started: 2026-12-14
+tags: [Web, Accessibility, Design systems]
+order: 12
+links:
+  live: https://enterprise.colaberry.ai/
+cover:
+  src: ../../assets/projects/enterprise-audit-cover.png
+  alt: "Cover: An audit turned into nine redesign tickets. Beside the headline, a dark panel draws the plan: Capture on desktop and phone, Findings on type, contrast and targets, Tickets with why, limits and done, and a dashed card for Approval, the next step. Chips read 9 tickets, 2 widths captured and 0 words changed."
+draft: false
+---
+
+## What it is
+
+Colaberry's enterprise website sells an AI leadership programme and services to executives. In December 2026 I captured its public pages on the live site at desktop and phone width and wrote a redesign plan for the managing director. The plan builds on the site's existing design direction. It changes no wording, claim, price, route, form field or tracking.
+
+## What I looked for
+
+The findings fell into a few kinds. Text came in many small sizes, and headings did not always step down in order. Some contrast and many phone tap targets fell short of AA. The first screen showed neither the product nor any proof, and the consent bar covered much of it, more on a phone. Emoji stood in for icons. Some bands repeated from page to page, and pages ran long.
+
+## The plan
+
+Nine tickets, each with what, why, inputs, a definition of done and how it closes. Some fix the system first: one type scale, contrast and targets, line icons. Others wait on mockups the managing director chooses between, and two wait on his call alone.
+
+While working on the first screen I found that the consent bar's Decline button was white on white. I fixed it with tests, and corrected my own recommendation twice when the code showed I had missed something. The fix is committed on my copy and not yet deployed, since my access to the code is read-only.
+
+## Earlier work on the same site
+
+In March I offered a UI-only patch for review: a clearer hero and button hierarchy, a theme toggle and accessibility basics, with rules for prompting AI agents and five UI rulebooks for students. In November the site's new header went live with the Enterprise lockup from my design system.

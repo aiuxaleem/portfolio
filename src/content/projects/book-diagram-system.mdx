@@ -1,0 +1,41 @@
+---
+title: "Trust Before Intelligence: a diagram system for a book"
+summary: "The diagram style and colour rules for Trust Before Intelligence, a book by Colaberry's CEO: colour that carries meaning, tested on paper, applied by an engineer to the Mermaid diagrams of every chapter."
+status: in-progress
+role: Designer of the diagram style and colour rules
+team: "The CEO, the book's author, who wrote each diagram's content and approved the style; a software engineer, who applied it to every chapter"
+stack: [Mermaid, Google AI Studio, Gemini (Nano Banana Pro), ChatGPT, Adobe Color, JSON design tokens, GitHub]
+started: 2025-11-12
+tags: [Visual design, Design systems, AI]
+order: 13
+cover:
+  src: ../../assets/projects/book-diagram-system-cover.png
+  alt: "Cover: A diagram system for a book. Beside the headline, a dark panel draws the style in four steps, AI redraw, Roles, Print test and Modern applied to every chapter, above three swatches for the colour roles: Positive #14D793, Negative #EB898B and Neutral #7FD5E8. Chips read 3 colour roles, 2 palettes and 5 component rules."
+gallery:
+  - src: ../../assets/projects/book-diagram-before.jpg
+    alt: "A Mermaid diagram from the book in its original style: Software 1.0, 2.0 and 3.0 in grey, orange and teal boxes with square corners."
+    caption: "Before: the original Mermaid style"
+  - src: ../../assets/projects/book-diagram-ai-redraw.jpg
+    alt: "The same diagram redrawn by Nano Banana Pro: rounded panels, every box in one slate blue."
+    caption: "The AI redraw looked finished, but every meaning came out in one blue"
+  - src: ../../assets/projects/book-diagram-rules.jpg
+    alt: "My table of component rules: containers with a 1 px stroke, flat cards with no stroke, solid dark teal for success, a soft rose tint for failure, and corners of 10 to 15 px, with the reason for each."
+    caption: "The component rules I wrote for the modern style"
+  - src: ../../assets/projects/book-diagram-palette.jpg
+    alt: "A palette taken from the Colaberry logo in Adobe Color, five blues and teals with black, and below it three text colours with their meanings: Positive, Negative and Neutral."
+    caption: "Colour roles: one meaning each, never mixed"
+draft: false
+---
+
+## What it is
+
+*Trust Before Intelligence* is a book by Colaberry's CEO about making an organisation's data ready for AI agents. Its argument leans on diagrams: what fails before, what works after, and the frameworks the book teaches. The CEO asked me to improve them. I designed the diagram style and the rules for its colours; a software engineer applied them to the Mermaid code of every chapter; the CEO wrote what each diagram says and approved the style.
+
+## How it went
+
+- **AI image generation first.** I wrote a prompt with a JSON style guide and had Nano Banana Pro redraw diagrams in Colaberry's style. The pictures looked finished, but the CEO pointed out that problems and solutions came out in the same blue. A picture also cannot be edited when the text changes, and the CEO preferred Mermaid for that reason, so the style moved into code.
+- **Colour that means something.** I wrote colour roles: one for problems, one for solutions, one for neutral or changing steps, with rules of use (never mix meanings, no extra colours, no colour on decoration). I drew one palette from the book's cover and one from the Colaberry logo.
+- **Tested on paper.** A book is read in print, so I printed diagrams in colour and in greyscale, checked contrast with Adobe Color, and wrote a Mermaid template with rounded containers and proper contrast for the engineer to apply.
+- **A modern style.** My critique of the style at that point: the "after" should feel like a destination, the "before" a problem without looking like an old error box, and a pale "before" beside a heavy dark "after" made each diagram bottom-heavy. The rules: containers with a 1 px stroke, flat cards with no stroke, solid dark teal for success, a soft rose tint for failure, 10 to 15 px corners. I built a small Google AI Studio tool that takes a diagram's Mermaid code and applies the style. The CEO chose the modern style, and the engineer applied it across all chapters and audited them against the rules.
+
+The final colours were an option the engineer drew from Colaberry's palette and the CEO's own diagram codex. My part was the style, the colour roles and the checks.

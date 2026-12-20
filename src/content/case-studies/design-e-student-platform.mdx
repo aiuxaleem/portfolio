@@ -1,0 +1,137 @@
+---
+title: A design system that became the target for a live learning platform
+index: "15"
+category: Design systems · AI-assisted product design
+lead: "The student platform for Colaberry's AI Systems Architect Accelerator was designed on my Colaberry Design System, approved screen by screen before each build, and launched on it. I owned the system, the design gate and the realtime presence and peer chat chapter end to end, and helped settle where the build had drifted from the design."
+role: Lead AI Product Designer. Owner of the Colaberry Design System and design approver for the student platform
+company: Colaberry
+timeline: Jun to Jul 2026, closed in Sep 2026
+team: Me (design system, design approval, presence and peer chat), the managing director (product owner and final approver, who also drafted screens in his own Claude Code sessions on my system), developers building the platform, and the CEO as a stakeholder
+platform: A web learning platform for adult learners, desktop to phone, light and dark
+stack:
+  - Colaberry Design System
+  - Claude Code
+  - HTML prototypes with build specs
+  - React (the build, by the developers)
+tldr:
+  - "I built the Colaberry Design System in June 2026. Its tokens, components and brand rules became the approved visual target for the whole student platform, under the name Design E."
+  - "Every key screen passed a design gate before its build started: the design system and the first four screens first, then one screen at a time, each approved by the managing director, with me assigned to the first sign-off."
+  - "Most screens were drafted in the managing director's AI sessions on my system. I rebuilt the Student Home screen against the live code's own tokens and component contract, fixed a contrast failure in the build, and designed presence and peer chat end to end."
+  - "When a shipped backend turned out to follow an older spec than the approved design, the drift was named, the trade-off decided in writing, and the scope fitted to what had shipped."
+  - Design E went to production in July 2026 and became the target for the entire student experience.
+ownership:
+  owned: "The Colaberry Design System (tokens, components, brand rules); the presence and peer chat design from mockup to approved spec, with its four product decisions; the spec-grounded rebuild of the Student Home screen and its build contract; a contrast fix in the project setup wizard; and raising, on the gate, that early mockups had been built without access to the live code's tokens."
+  workedWith:
+    - The managing director, who drafted most screen mockups in his own Claude Code sessions on my system and approved every screen
+    - Developers, who built each screen from its approved mockup and build spec, and who flagged the design-versus-build drift
+    - The CEO, whose brand and product requests were weighed against the launch scope
+  declined:
+    - Putting presence in the global shell, so the focus screens stay free of distraction
+    - "Fine-grained activity tracking: what a learner is doing is shown coarsely, and only if they opt in"
+    - Group chat, reactions, attachments and calls in the first version of peer chat
+context:
+  problem: "A new accelerator needed a student platform in weeks: a home screen, a project builder, a classroom, a community feed, a portfolio and more, designed and built in parallel by several people and their AI coding sessions. Without one approved target, each screen and each AI session would pick its own look, and the build would drift from the design without anyone deciding it should."
+  business: "The platform is the product the learners pay for and use every day. It had a fixed launch date, and the brand had to read as Colaberry on every screen. Design had to keep pace with the build without becoming its bottleneck."
+  constraints:
+    - "A fixed launch date, with a scope fence: four screens plus the tokens first; internship, certification prep, the full leaderboard and video rooms later."
+    - "One brand system for every screen and every AI session: Colaberry's colours, type and components, in light and dark, with visible focus and reduced motion."
+    - "Design and build ran in parallel, partly through AI coding sessions that could not always reach the live code."
+    - "Locked product decisions: light presence, points and levels, a native feed, and the level names Apprentice, Builder, Architect, Principal Architect."
+research:
+  summary: "The design started from what already existed: the live platform's tokens and home-screen component, the product's build spec, and the decisions already locked by the managing director. Each mockup was checked against those before approval, and each build was compared with its approved mockup."
+  insights:
+    - "A mockup built from a blueprint alone, without the live code's tokens, looks right and still disagrees with the code. Rebuilding the home screen on the live tokens and component contract made it an extension of the shipped screen, not a second design."
+    - "A design document can disagree with itself. The community design and its own spec put polls in different phases, and no build ticket pointed at the design, so the build followed an older summary."
+    - "The person approving a design needs to know what they are approving. A plain-language note listing the look, the four calls and what was not being approved got the presence design signed off."
+process:
+  summary: "One design system first, then a gate before each build: a mockup and build spec on the system, a review, a written approval, and only then the build. After the build, the result was compared with the approved design, and any drift was decided in writing rather than left in the code."
+  diagram: designGate
+  images:
+    - src: ../../assets/cases/design-e-classroom-week.jpg
+      alt: "The built Classroom at Week 1, Claude Code Foundations: content that is always open on the left, a course and an explainer video, and on the right the week’s activities with points and a Not started state, each with a Mark complete button. Sample data from a development build; a name is blurred."
+      caption: "The built Classroom week, compared with its approved mockup before sign-off."
+  steps:
+    - title: 1. One design system as the target
+      body: "I built the Colaberry Design System in June 2026: colour tokens with neutrals and semantic roles, radius, shadow and easing, the type families, dark mode, focus rings and reduced motion, and a component kit. The student platform prototype, Design E, was set in it, and the decision document named it the visual target for the student platform."
+    - title: 2. A design gate before each build
+      body: "The design system and four first screens (Student Home, Project Builder, Community feed with its composer, and Classroom) were signed off together before any build epic started; Portfolio, Schedule, Certification prep and Group chat were checked in the same pass. Every later screen had its own gate: a mockup, a build spec and a written approval on its task."
+    - title: 3. Screens drafted on the system
+      body: "Most screen mockups were drafted in the managing director's Claude Code sessions on my system: the Project Builder flow (idea, ten shaping questions, requirements, tasks), the community feed and a design-system extension for gamification, the portfolio page and the classroom week view. Each carried its own build spec for the developers."
+    - title: 4. Grounding the home screen in the live code
+      body: "The first Student Home mockup was built from the blueprint because the live code was out of reach in that session, an open item I had raised on the gate. My session rebuilt it on the live platform's tokens and home-screen component contract, with the same eight modules, every state, AA contrast, focus rings, screen-reader labels and reduced motion, plus a typed state contract, a reuse-versus-build map and a deterministic readiness function. It was approved as the design of record for Student Home."
+    - title: 5. Presence and peer chat, end to end
+      body: "My own chapter: a presence strip, a who's-online roster and a self-status control, and one-to-one chat with optimistic send, delivery ticks and typing. I designed every state (default, peer typing, loading, nobody online, disconnected with queued sends and Retry), fixed contrast in both themes, ran a heuristic review and laid out desktop, tablet and phone. Four product decisions and a plain-language approval note followed, then the approved-design document."
+    - title: 6. Resolving design-versus-build drift
+      body: "After the builds, each screen was compared with its approved design. A contrast failure in the project wizard was fixed in the build. The community backend had been built against an older spec than the approved design; a developer named the gaps, and the managing director decided to keep the shipped backend, fit the community scope to the deployed Design E and defer the rest."
+ai:
+  summary: "AI took part in two ways: Claude Code sessions drafted and built the screens on one design system, and the product itself has AI features whose behaviour the design had to make trustworthy."
+  behaviour:
+    - "Design and build ran through Claude Code sessions (mine, the managing director's and the developers'). The design system was the shared target that kept their output consistent."
+    - Every mockup shipped with a build spec written for the developer and their coding agent to build from, so the handoff from design to build was explicit, not inferred from a picture.
+  trust:
+    - The Student Home readiness figure comes from a deterministic function in the build spec, so a learner sees the same number for the same work.
+    - "Presence is coarse and opt-in, and appear-offline was in the first version: a learner controls what peers see."
+    - Under a lost connection, chat shows the last known state, queues what the learner sends and offers Retry, so nothing typed is lost.
+  humanInLoop: |-
+    Every screen had a written human approval before its build started; no AI session's mockup went to build on its own.
+    I raised design questions and decisions on the gate, and the managing director made the final call on each.
+    Drift between design and build was decided in writing by the product owner, not resolved silently by a session.
+  guardrails:
+    - "One design system for every screen and session: its tokens and components, light and dark, AA contrast and visible focus."
+    - "A scope fence per launch phase: anything outside the approved screens waited for its own gate."
+    - "On the classroom, an activity that is not yet visible to the learner is not written to their timeline."
+  failureStates:
+    - "A session without access to the live code produced a mockup on a blueprint that disagreed with the shipped tokens. It was caught on the gate and rebuilt on the real source."
+    - "A build followed an older summary instead of the approved design, because no ticket linked to the design. The gaps were listed and decided, not patched one by one."
+    - "Presence design for the disconnected case: fail soft to the last known state, queue sends, and say plainly when a message could not be sent."
+decisions:
+  - decision: Make one design system the approved target before any screen was built.
+    tradeoff: "The first builds waited for a sign-off on tokens and four screens. In return every later screen, and every AI session, started from the same system, and a screen could be judged against something fixed."
+  - decision: Rebuild the Student Home mockup on the live code's tokens and component contract rather than refine the blueprint version.
+    tradeoff: "More work after a mockup that already looked finished. It made the design an extension of the shipped screen, with a contract the developer could build to, instead of a second design to reconcile later."
+  - decision: "Presence lives on the Community page, with a compact count on Student Home, not in the global shell."
+    tradeoff: "Fewer places where a learner sees who is online. The focus screens, where learners study and build, stay free of distraction."
+  - decision: "Presence states from a heartbeat: online within a minute, away within five, offline after that; activity shown coarsely and only by opt-in; appear-offline in the first version."
+    tradeoff: "Less detail about what peers are doing. Learners keep control of what they share, and the states stay honest on a slow connection."
+  - decision: "Keep the shipped community backend and fit the community scope to the deployed design, deferring polls, bookmarks and notifications."
+    tradeoff: "Some approved features moved to later phases. The launch was not held up by a rebuild, and the gap became a written decision instead of hidden drift."
+outcomes:
+  summary: "Design E, set in my Colaberry Design System, went to production in July 2026 and was named the target for the entire student experience; the community tab's front end shipped on it and was verified live. When the work was closed in September 2026 the record reads that Design E was chosen and the student platform was built on it and launched. The presence and peer chat design was approved and its mockup merged into the product's repository; its realtime build was a separate, later task."
+reflection:
+  summary: "A design system earns its place when other people and their AI sessions can build on it without me in the room. The gate made that safe: nothing went to build without an approved design, and nothing drifted from it without a decision."
+  learnings:
+    - "Link every build ticket to the approved design. The community drift happened because no ticket pointed at the design, not because anyone disagreed with it."
+    - "Ground a mockup in the live code's tokens before approval, not after. A blueprint mockup is a second source of truth."
+    - "Keep one document per design. When the design and its own spec disagree, the build follows whichever it finds first."
+    - "Write the approval request for the approver: what is being approved, the calls that need a yes, and what is not part of it."
+cover:
+  src: ../../assets/cases/design-e-project-builder.jpg
+  alt: "The built Project Builder on the student platform: a six-step wizard at Task list, a panel for the sample project Support copilot, a synced-loop tracker from Add project to Build and verify, and a project readiness ring. Sample data from a development build."
+draft: false
+seo:
+  title: A design system as the target for a live platform
+  description: How my design system became the approved target for a new learning platform, with a design gate before every build and drift decided in writing.
+---
+
+## Who made what
+
+This platform was designed and built by several people, most of them working through AI coding sessions, so the authorship needs to be precise.
+
+| Piece | Made by |
+| --- | --- |
+| The Colaberry Design System (tokens, components, brand rules) | Me |
+| The Design E prototype of the whole student platform, set in my system | Set in my system; posted to the project by the managing director |
+| Project Builder, Community feed, gamification extension, Portfolio and Classroom mockups | The managing director's Claude Code sessions, on my system |
+| Student Home: the first mockup | The managing director's session, from the blueprint |
+| Student Home: the rebuild on the live tokens and component contract, with its build spec | My Claude Code session |
+| The contrast fix in the project setup wizard | My session found and specified it; a developer confirmed it in the build |
+| Presence and peer chat: mockup, states, decisions, approval note, approved-design document | Me |
+| Every build | The developers |
+| Every approval | The managing director; I was assigned to the first sign-off with him |
+
+## The gate, in short
+
+1. The design system and the first four screens are signed off together before any build epic starts.
+2. Every later screen gets a mockup on the system and a build spec, then a written approval on its task.
+3. The developer builds from the approved mockup and spec.
+4. The build is compared with the design. A gap is fixed in the build, or decided in writing by the product owner.

@@ -1,0 +1,14 @@
+title: Front-end revamp
+name: colaberry-frontend-revamp
+mine: true
+maker: Mohammad Abdul Aleem
+category: design-to-code
+summary: A Claude Code plugin that redesigns a site one surface at a time, with the real tokens read first, a critique ranked P1 to P3 that names the UX law behind each fix, a rebuild in every state and both themes, and a check of the rendered page.
+note: Built at Colaberry for colaberry.ai, so it is not offered as a download. A prompt pack beside it puts the same method into ten groups of prompts for any coding agent.
+prompts: ["Fix this page", "Make the catalog better", "This hero is off", "Revamp the nav"]
+needs: ["The surface to work on: a route, a screenshot, a Figma file or a URL", "The production codebase, where the real tokens are read from", "A way to build and screenshot the page, for the render check"]
+gives: A ranked critique with the law behind each fix, a one-page design direction, the rebuilt surface in every state and both themes, screenshots of the rendered result, and a developer handoff.
+added: 2026-06-04
+order: 25
+tags: [Redesign, UX laws, Accessibility, Claude Code]
+draft: false
