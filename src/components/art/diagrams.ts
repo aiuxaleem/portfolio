@@ -486,9 +486,9 @@ export const DIAGRAMS = {
   /* A design review turned into tested sprints (case study colaberry-in-design-pass, 19 December 2026, L-137): the audit, a ranked list, the identity proposal, sprints written tests first and rated by a reviewer who did not do the work, merged by the developer into the staff preview; the merge into main is still to come. */
   reviewSprints: {
     viewBox: '0 0 656 300',
-    label: 'A design review in eight steps: an audit at ten screen sizes, a ranked list of findings, the identity proposal, a sprint written tests first and run through the developer’s full gate, an independent rating, the developer’s review, and the merge into the staff preview. A rating under the bar sends the work back to the sprint. The merge into main is the next step.',
-    flow: ['M88 72H568V228H248', 'M532 192V112'],
-    tall: { rows: [{ m: 'ten sizes', l: 'Audit' }, { m: 'ranked', l: 'Priorities' }, { m: 'proposed', l: 'Identity' }, { m: 'tests first', l: 'Sprint' }, { m: 'independent', l: 'Rating' }, { m: 'developer', l: 'Review' }, { k: 'fill', m: 'merged', l: 'Preview' }, { k: 'dashed', m: 'next step', l: 'Main' }], loops: [{ from: 4, to: 3, label: 'under the bar' }] },
+    label: 'A design review in eight steps: an audit at ten screen sizes, a ranked list of findings, the identity proposal, a sprint written tests first and run through the developer’s full gate, an independent rating, the developer’s review, the merge into the staff preview and the merge into main. A rating under the bar sends the work back to the sprint.',
+    flow: ['M88 72H568V228H88', 'M532 192V112'],
+    tall: { rows: [{ m: 'ten sizes', l: 'Audit' }, { m: 'ranked', l: 'Priorities' }, { m: 'proposed', l: 'Identity' }, { m: 'tests first', l: 'Sprint' }, { m: 'independent', l: 'Rating' }, { m: 'developer', l: 'Review' }, { m: 'merged', l: 'Preview' }, { k: 'fill', m: '19 Dec', l: 'Main' }], loops: [{ from: 4, to: 3, label: 'under the bar' }] },
     svg: `
     <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
     <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
@@ -496,7 +496,7 @@ export const DIAGRAMS = {
     <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
     <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
     <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
-    <path class="pa-dashed" d="M178 228H158"/><path class="pa-stroke" d="M162 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M178 228H158M162 224l-4 4 4 4"/>
     <path class="pa-accent pa-loop" d="M532 192V112"/><path class="pa-accent" d="M527 117l5-5 5 5"/>
     <text class="pa-mono" x="520" y="154" text-anchor="end">under the bar</text>
     ${DOTS}
@@ -506,8 +506,33 @@ export const DIAGRAMS = {
     <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">tests first</text><text class="pa-label" x="518" y="88">Sprint</text>
     <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">independent</text><text class="pa-label" x="518" y="244">Rating</text>
     <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">developer</text><text class="pa-label" x="358" y="244">Review</text>
-    <rect class="pa-fill" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="198" y="220">merged</text><text class="pa-label pa-num" x="198" y="244">Preview</text>
-    <rect class="pa-dashed" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="220">next step</text><text class="pa-label" x="38" y="244">Main</text>`,
+    <rect class="pa-card" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="220">merged</text><text class="pa-label" x="198" y="244">Preview</text>
+    <rect class="pa-fill" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">19 Dec</text><text class="pa-label pa-num" x="38" y="244">Main</text>`,
+  },
+  hallmarkRedesign: {
+    viewBox: '0 0 656 300',
+    label: 'A Hallmark redesign in eight steps: an audit of ten routes, a plan the owner approved, the design system’s floor first, then the pages, a sweep in a real browser, the developer’s checks on the photographs, and the merge into main. A Floor finding left after the sweep sends the work back to the pages. The release is the next step.',
+    flow: ['M88 72H568V228H248', 'M532 192V112'],
+    tall: { rows: [{ m: 'ten routes', l: 'Audit' }, { m: 'owner’s go', l: 'Plan' }, { m: 'system first', l: 'Floor' }, { m: 'home first', l: 'Pages' }, { m: 'in a browser', l: 'Sweep' }, { m: 'full size', l: 'Photos' }, { k: 'fill', m: '19 Dec', l: 'Main' }, { k: 'dashed', m: 'next step', l: 'Release' }], loops: [{ from: 4, to: 3, label: 'finding left' }] },
+    svg: `
+    <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M478 72H498M494 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
+    <path class="pa-dashed" d="M178 228H158"/><path class="pa-stroke" d="M162 224l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M532 192V112"/><path class="pa-accent" d="M527 117l5-5 5 5"/>
+    <text class="pa-mono" x="520" y="154" text-anchor="end">finding left</text>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="64">ten routes</text><text class="pa-label" x="38" y="88">Audit</text>
+    <rect class="pa-card" x="184" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="64">owner’s go</text><text class="pa-label" x="198" y="88">Plan</text>
+    <rect class="pa-card" x="344" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="64">system first</text><text class="pa-label" x="358" y="88">Floor</text>
+    <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">home first</text><text class="pa-label" x="518" y="88">Pages</text>
+    <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">in a browser</text><text class="pa-label" x="518" y="244">Sweep</text>
+    <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">full size</text><text class="pa-label" x="358" y="244">Photos</text>
+    <rect class="pa-fill" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="198" y="220">19 Dec</text><text class="pa-label pa-num" x="198" y="244">Main</text>
+    <rect class="pa-dashed" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="220">next step</text><text class="pa-label" x="38" y="244">Release</text>`,
   },
 } as const;
 

@@ -1,0 +1,30 @@
+title: Hallmark
+name: hallmark
+mine: false
+maker: Together AI
+official: false
+category: design-to-code
+summary: "A design skill for coding agents that builds, redesigns or audits a web page against a floor of hard rules, so the result looks designed rather than generated."
+why: "Left alone, coding agents reach for the same look on every page: tracked capitals over each heading, a card inside a card, a purple-to-blue gradient, invented figures. Hallmark names those habits, refuses the worst of them outright, lets a build set the rest aside only with a written reason, and checks the page in a browser before it is handed back."
+note: "Its browser check needs puppeteer-core, and it writes a .hallmark folder into the project it runs in. Read its README before installing."
+source: https://github.com/Nutlope/hallmark
+docs: https://www.usehallmark.com/
+license: MIT
+install: npx skills add nutlope/hallmark -g
+inside:
+  - name: The floor
+    text: "Rules no page ships without: colours and fonts through tokens, a visible focus, a reduced-motion fallback, no invented figures, no tracked capitals above a heading."
+  - name: Build
+    text: Ask once about material, audience, use and tone, deal a theme that fits, then build the hero before the rest of the page.
+  - name: Redesign and audit
+    text: Rework an existing page while keeping its content and wiring, or only report what it would change.
+    items: [redesign, audit]
+  - name: Scripts it runs
+    text: Deal and scaffold a theme, find photographs, capture a running product, then lint the page in a real browser.
+    items: [theme.mjs deal, theme.mjs scaffold, theme.mjs photos, capture.mjs, sloplint.mjs]
+tryFirst: /hallmark audit <target>
+caseStudy: /case-studies/colaberry-in-hallmark-redesign
+latest: true
+added: 2026-12-20
+order: 15
+tags: ["Anti-slop", "Audit", "Redesign"]

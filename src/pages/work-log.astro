@@ -30,6 +30,11 @@ const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month
       <h1 id="work-log-title" class="wl-title-main">Every piece of work, in one list.</h1>
       <p class="wl-lead">The design, product and AI work I have done at Colaberry since {quarterLabel(span.first)}, from my team's task tracker: {tasks} tasks, the repeated ones folded into one line each. Titles are rewritten so they name no colleague or client.</p>
       <p class="case-kicker">Kept by <bdi>{site.name}</bdi> · Updated <time datetime={workUpdated}>{updatedLabel}</time></p>
+      <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
+        {/* The log is the main action, as on the other indexes; the stories behind it the second (fold check, L-138). */}
+        <Button variant="primary" size="lg" href="#work-log-list-title">Search the log</Button>
+        <Button variant="secondary" size="lg" href="/case-studies">Read the case studies</Button>
+      </div>
       <dl class="wl-counts">{counts.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
     </div>
   </section>
@@ -100,7 +105,7 @@ const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month
 
   .wl-area { display: grid; gap: var(--space-3); min-inline-size: 0; scroll-margin-block-start: calc(var(--header-height) + var(--space-6)); }
   .wl-area-title { margin: 0; display: flex; align-items: baseline; gap: var(--space-3); font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); line-height: var(--leading-heading); color: var(--text-strong); overflow-wrap: anywhere; }
-  .wl-area-n { font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-semibold); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .wl-area-n { flex: none; white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-mono); font-weight: var(--weight-semibold); color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .wl-list { margin: 0; padding: 0; list-style: none; display: grid; border-block-start: 1px solid var(--border-default); }
   .wl-more { padding-block-start: var(--space-2); }
   .wl-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); padding-block-start: var(--space-6); border-block-start: 1px solid var(--border-default); }

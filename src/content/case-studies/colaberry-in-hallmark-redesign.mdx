@@ -1,0 +1,126 @@
+---
+title: Taking AI slop off a live company website
+index: "17"
+category: Design systems · AI workflow · Redesign
+lead: colaberry.in passed its automated checks, but it still carried the habits an AI builder leaves behind. I ran Hallmark, an open-source design skill, as an audit, then turned its findings into tested sprints. The design system came first, then the home page and its photographs, then the industry pages. The work was merged into main on 19 December 2026.
+role: Lead AI Product Designer, design owner of the redesign branch
+company: Colaberry
+timeline: 15 to 19 Dec 2026
+team: Me, the senior developer who owned the codebase and every merge, and Claude Code running the Hallmark skill under my direction
+platform: A public Next.js company website, desktop and phone, light and dark
+stack:
+  - Claude Code
+  - Hallmark
+  - Next.js
+  - Playwright
+  - Colaberry Business Design System
+tldr:
+  - "The site worked, but it wore the habits of a page an agent builds by default: a line of spaced capitals above most headings, a card inside a card, colours written straight into the stylesheet, a disabled button told apart only by being fainter."
+  - "I ran Hallmark's audit on ten routes. It found 39 Floor findings in the rendered pages and 58 in the stylesheet, its name for rules no page may break."
+  - "The fixes went in order: the design system the pages share, then the home page, then the photographs, then the industry pages. Each sprint had its own tests, written to fail before the change."
+  - "After the system sprint, 2 of the 39 were left, both on the home page. After the home page sprint, the sweep found none on the home page or on the industries page."
+  - "The brand stayed: its mark, its teal, its two typefaces and its drawings. Where I kept something Hallmark would refuse, the stylesheet says so and gives the reason."
+ownership:
+  owned: Running the audit, the order of the sprints, every design decision in them, the waivers and their reasons, the choice of each photograph, and the decision to keep two motions the skill forbids.
+  workedWith:
+    - The senior developer who built the site, set its rules (a spec, failing tests, then code) and reviewed and merged the work
+    - Claude Code, which ran Hallmark's audit and linter and wrote the tests and the code under my direction
+  declined:
+    - Rewriting the pages from a theme Hallmark dealt, instead of keeping the company's design system
+    - Deleting a line above a heading where the heading needed it
+    - Weakening a test to make a sprint pass
+    - Using a photograph in which a person could be recognised or a company's name read
+context:
+  problem: "colaberry.in already passed its checks: no sideways scroll, enough contrast, a focus outline on every stop, one main heading per page. What those checks do not ask is whether a page looks made or generated. This one had the marks of a page a coding agent builds when nobody stops it: a small line of tracked capitals announcing each section, a pill of spaced capitals above the hero's heading, results nested in a second card, colours typed as literals, a menu highlight that animated its width, and an industries section of four icons where a picture could show each subject."
+  business: The site introduces Colaberry India to enterprise buyers, banks among them. A page that looks like a template says the company did not look closely, which is the opposite of what an AI and data firm needs to say.
+  constraints:
+    - "The developer's rules: every change through a spec, failing tests, then code. I do not merge."
+    - "The Business Design System stays: the wheel lockup, teal with cyan, Plus Jakarta Sans with Fraunces italic in fixed roles, and a drawing beside every section heading, all approved earlier."
+    - No page may lose a fact, a link, a form field or a test hook.
+    - "No photograph of a person who can be recognised, and no company's name or logo legible in a picture."
+process:
+  summary: "I ran Hallmark in two ways: once as an audit that only reports, then as a redesign, one sprint at a time. Each sprint ended with Hallmark's linter run in a real browser on the pages it touched. A Floor finding left sent the work back."
+  diagram: hallmarkRedesign
+  images:
+    - src: ../../assets/cases/colaberry-in-hero-labels.jpg
+      alt: "Two strips of the colaberry.in hero at 1440 pixels wide. Above, before: a pill in spaced capitals reading Colaberry India · Hyderabad sits over the heading, and the card on the right reads DATA, MODEL, PERSON in capitals. Below, after: no pill over the heading, and the card reads Data, Model, Person in sentence case."
+      caption: "The hero's first lines. Above: the public site on 20 December 2026. Below: main after the merge, built locally."
+  beforeAfter:
+    before:
+      src: ../../assets/cases/colaberry-in-industries-before.jpg
+      alt: "Before: the Industries we serve section on the public colaberry.in, light theme at 1440 pixels. An italic label, Industries, sits above the heading. Four white cards for Agriculture, Energy and Utilities, Healthcare and life sciences, and Logistics each show a small icon, a title, a line of text and a View industry link."
+    after:
+      src: ../../assets/cases/colaberry-in-industries-after.jpg
+      alt: "After: the same section on main. No label above the heading. Each of the four cards opens with a photograph: an ear of green wheat, power pylons at sunset, a gloved hand filling a sample tube, and gantry cranes over a blue sea. The icon sits on the photograph's lower edge, and the words and links are unchanged."
+    caption: "The industries section at 1440 by 900, light theme. Before: the public site on 20 December 2026. After: main after the merge on 19 December 2026, built locally. The photographs are stock photographs, credited by name in the site's footer."
+  steps:
+    - title: Audit before changing anything
+      body: "Hallmark's audit read the source and rendered ten routes at several widths. It sorts what it finds three ways: the Floor, which no page may break; reflexes, which a build may keep only with a written reason; and finish checks, which are advice. The audit found 39 Floor findings in the rendered pages and 58 in the stylesheet. I asked for a plan in three parts, each its own sprint: the system the pages share, then the home page, then the other pages."
+    - title: The system first, without moving a page
+      body: "The first sprint changed what every page shares and nothing of any page's layout. Every colour went through a token, labels moved from spaced capitals to sentence case, and the line above each heading went, because every heading already named its subject. A panel inside a card stopped being a second card. The menu's highlight now moves by its clip rather than its width. A disabled button differs in fill, text colour and pointer, not only in fading. The stylesheet opens with Hallmark's stamp, and a design file at the root locks the system for later runs. Afterwards 2 Floor findings were left of 39, both on the home page."
+    - title: The home page, shown rather than described
+      body: "Each industry tile opens with a photograph of its subject rather than an icon alone. The common questions, a photograph of Hyderabad and the company's registered details became one section, so the page is shorter by one and loses nothing. The first screen fits the fold, and a button label that wrapped on a phone became the menu's own name for the page. After this sprint the sweep found no Floor finding on the home page or the industries page."
+    - title: Photographs checked at full size
+      body: "Before the pull request, the developer set four checks for the photographs. Two failed: in one a person could be recognised, in another company signs could be read. I had judged them at thumbnail size. I looked at each file at full size, replaced two, cropped two again, and covered three small operator plates on crane cabins. Each photograph's source, photographer and date are now recorded, and a test holds the number of recognisable people at none."
+    - title: Write down what was kept, and why
+      body: "Some things Hallmark would change stayed, each with its reason in the stylesheet: the drawing beside each heading and the tinted phrase in the hero, both the brand's; eleven sections where nine are asked; the taller buttons the site's own rules set. Two motions change a height, which the Floor forbids outright and so cannot be waived. I chose to keep them, the menu card and an opening answer, and recorded that as a decision, so a later run will report them again."
+    - title: The industry pages
+      body: "Each of the four industry pages now opens with the same photograph as its tile, so the tile and the page read as one. The sweep found no Floor finding on the two industry pages it checked. The developer merged the redesign into main on 19 December 2026."
+ai:
+  summary: Hallmark was the critic and Claude Code the builder. The developer and I made every decision and every merge.
+  behaviour:
+    - "Hallmark audited first and changed nothing: it listed findings against its rules, with the screenshots it measured"
+    - "In each sprint Claude Code wrote the failing tests, then the change, and ran Hallmark's linter in a real browser on the pages it touched"
+    - Every finding was checked in the code before it was acted on, since a linter can misread a page
+  trust:
+    - "A finding left in place became a written waiver with its reason, never a silent skip"
+    - "A rule the skill does not allow to be waived was kept only as a decision I recorded, so the next run reports it again"
+    - "Every count in this case study is the linter's own output for the routes it swept; routes not swept again are not counted as clean"
+  humanInLoop: I approved the plan, each sprint and every waiver; the developer reviewed and merged each batch, and his photograph checks overruled my own first judgement.
+  guardrails:
+    - Spec, then failing tests, then code, on the developer's rules
+    - No test deleted or weakened; when a new rule clashed with an older test, the code changed
+    - No fact, link, field or test hook removed from a page
+    - The brand's system over any theme the skill would deal
+  failureStates:
+    - "One sprint closed red: the site's own page rule refused two lines kept whole by force. The force was removed, and the test was left as it was."
+    - "I first chose photographs at thumbnail size and missed a recognisable person and legible signs; the developer's checks caught both"
+    - "Long browser runs failed when the laptop slept; those tests were run again rather than marked as passing"
+decisions:
+  - decision: Keep the company's design system and use Hallmark as a critic, not as the designer
+    tradeoff: The site does not get a dealt theme or a new layout, so some of Hallmark's advice was set aside in writing.
+  - decision: Fix the shared system before any page
+    tradeoff: The first sprint changed nothing a visitor would call a redesign, but every later page sprint started from a clean floor.
+  - decision: Remove the line above each heading only where the heading already named its subject
+    tradeoff: Each heading had to be read one by one instead of deleting a class across the site.
+  - decision: Keep two motions that animate a height, against a rule the skill does not allow to be waived
+    tradeoff: The site carries a known finding that every future audit will report.
+outcomes:
+  summary: "The redesign was merged into main on 19 December 2026: the system, the home page, the photographs and the industry pages. On the ten audited routes the Floor findings fell from 39 to 2 after the system sprint. After the home page sprint the sweep found none on the home page and the industries page, and later none on the two industry pages it checked; the other routes were not swept again. When I looked on 20 December 2026, the public site still showed the earlier design, so the release is the next step."
+reflection:
+  summary: A coding agent's defaults are a style of their own, and a design system does not stop them on its own. A critic with written rules gave the review a vocabulary, and the developer's tests made each fix stay fixed.
+  learnings:
+    - "Audit before redesigning: a report that changes nothing makes the plan easy to agree"
+    - "Fix the floor the pages share first; page sprints then go faster"
+    - "Removing a template habit is a decision per instance: a label above a heading is clutter only when the heading already says it"
+    - "A rule you choose to break should be written where the next person, or the next agent, will read it"
+cover:
+  src: ../../assets/cases/colaberry-in-hallmark-cover.png
+  alt: "Cover: AI slop, taken off a live website. Beside the headline, a dark panel draws the redesign: Audit of ten routes, Plan on the owner's go, Floor with the system first and Pages with home first, then Sweep linted in a browser, Checks of the photos at full size, Merged into main on 19 December, and a dashed card for Release, the next step. A dashed line from Sweep back to Pages is marked: a Floor finding left, fix, sweep again. Chips read 39 Floor findings, 0 left on Home and 0 tests weakened."
+draft: false
+seo:
+  title: Removing the AI-template look from a live website with Hallmark
+  description: How I used the Hallmark design skill to audit a company website, then fixed what it found in tested sprints while keeping the company's design system.
+---
+
+## The same check on my own portfolio
+
+On 17 December 2026 I ran the same audit on this site, read only. It found two defects that I fixed: a drawn browser bar of three grey dots over real screenshots, and the Process rail's dots moving by a property that makes the browser lay out the page again. The rest of what it found goes against this site's locked style, so it stays a proposal until I decide each item, the same rule I held the redesign above to.
+
+## Before this
+
+The redesign followed my earlier review of the same site, [a design review turned into tested sprints](/case-studies/colaberry-in-design-pass), which moved it onto the company's design system.
+
+## Where to find Hallmark
+
+Hallmark is free and open source under the MIT licence. It is listed with what is inside and how to install it on [Claude Skills](/claude-skills).
