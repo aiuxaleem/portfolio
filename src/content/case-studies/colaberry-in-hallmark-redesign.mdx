@@ -2,7 +2,7 @@
 title: Taking AI slop off a live company website
 index: "17"
 category: Design systems · AI workflow · Redesign
-lead: colaberry.in passed its automated checks, but it still carried the habits an AI builder leaves behind. I ran Hallmark, an open-source design skill, as an audit, then turned its findings into tested sprints. The design system came first, then the home page and its photographs, then the industry pages. The work was merged into main on 19 December 2026.
+lead: colaberry.in passed its automated checks, but it still carried the habits an AI builder leaves behind. I ran Hallmark, an open-source design skill, as an audit, then turned its findings into tested sprints. The design system came first, then the home page and its photographs, then the industry pages. The work was merged into main on 19 December 2026 and released to production on 20 December 2026.
 role: Lead AI Product Designer, design owner of the redesign branch
 company: Colaberry
 timeline: 15 to 19 Dec 2026
@@ -44,15 +44,15 @@ process:
   images:
     - src: ../../assets/cases/colaberry-in-hero-labels.jpg
       alt: "Two strips of the colaberry.in hero at 1440 pixels wide. Above, before: a pill in spaced capitals reading Colaberry India · Hyderabad sits over the heading, and the card on the right reads DATA, MODEL, PERSON in capitals. Below, after: no pill over the heading, and the card reads Data, Model, Person in sentence case."
-      caption: "The hero's first lines. Above: the public site on 20 December 2026. Below: main after the merge, built locally."
+      caption: "The hero's first lines. Above: the site before the release, on 20 December 2026. Below: main after the merge, built locally."
   beforeAfter:
     before:
       src: ../../assets/cases/colaberry-in-industries-before.jpg
-      alt: "Before: the Industries we serve section on the public colaberry.in, light theme at 1440 pixels. An italic label, Industries, sits above the heading. Four white cards for Agriculture, Energy and Utilities, Healthcare and life sciences, and Logistics each show a small icon, a title, a line of text and a View industry link."
+      alt: "Before: the Industries we serve section on colaberry.in before the release, light theme at 1440 pixels. An italic label, Industries, sits above the heading. Four white cards for Agriculture, Energy and Utilities, Healthcare and life sciences, and Logistics each show a small icon, a title, a line of text and a View industry link."
     after:
       src: ../../assets/cases/colaberry-in-industries-after.jpg
       alt: "After: the same section on main. No label above the heading. Each of the four cards opens with a photograph: an ear of green wheat, power pylons at sunset, a gloved hand filling a sample tube, and gantry cranes over a blue sea. The icon sits on the photograph's lower edge, and the words and links are unchanged."
-    caption: "The industries section at 1440 by 900, light theme. Before: the public site on 20 December 2026. After: main after the merge on 19 December 2026, built locally. The photographs are stock photographs, credited by name in the site's footer."
+    caption: "The industries section at 1440 by 900, light theme. Before: the site before the release, on 20 December 2026. After: main after the merge on 19 December 2026, built locally. The photographs are stock photographs, credited by name in the site's footer."
   steps:
     - title: Audit before changing anything
       body: "Hallmark's audit read the source and rendered ten routes at several widths. It sorts what it finds three ways: the Floor, which no page may break; reflexes, which a build may keep only with a written reason; and finish checks, which are advice. The audit found 39 Floor findings in the rendered pages and 58 in the stylesheet. I asked for a plan in three parts, each its own sprint: the system the pages share, then the home page, then the other pages."
@@ -65,7 +65,7 @@ process:
     - title: Write down what was kept, and why
       body: "Some things Hallmark would change stayed, each with its reason in the stylesheet: the drawing beside each heading and the tinted phrase in the hero, both the brand's; eleven sections where nine are asked; the taller buttons the site's own rules set. Two motions change a height, which the Floor forbids outright and so cannot be waived. I chose to keep them, the menu card and an opening answer, and recorded that as a decision, so a later run will report them again."
     - title: The industry pages
-      body: "Each of the four industry pages now opens with the same photograph as its tile, so the tile and the page read as one. The sweep found no Floor finding on the two industry pages it checked. The developer merged the redesign into main on 19 December 2026."
+      body: "Each of the four industry pages now opens with the same photograph as its tile, so the tile and the page read as one. The sweep found no Floor finding on the two industry pages it checked. The developer merged the redesign into main on 19 December 2026 and released it to production the next day."
 ai:
   summary: Hallmark was the critic and Claude Code the builder. The developer and I made every decision and every merge.
   behaviour:
@@ -96,7 +96,7 @@ decisions:
   - decision: Keep two motions that animate a height, against a rule the skill does not allow to be waived
     tradeoff: The site carries a known finding that every future audit will report.
 outcomes:
-  summary: "The redesign was merged into main on 19 December 2026: the system, the home page, the photographs and the industry pages. On the ten audited routes the Floor findings fell from 39 to 2 after the system sprint. After the home page sprint the sweep found none on the home page and the industries page, and later none on the two industry pages it checked; the other routes were not swept again. When I looked on 20 December 2026, the public site still showed the earlier design, so the release is the next step."
+  summary: "The redesign was merged into main on 19 December 2026: the system, the home page, the photographs and the industry pages. On the ten audited routes the Floor findings fell from 39 to 2 after the system sprint. After the home page sprint the sweep found none on the home page and the industries page, and later none on the two industry pages it checked; the other routes were not swept again. The developer released it to production on 20 December 2026, as version 1.5.0."
 reflection:
   summary: A coding agent's defaults are a style of their own, and a design system does not stop them on its own. A critic with written rules gave the review a vocabulary, and the developer's tests made each fix stay fixed.
   learnings:
@@ -106,7 +106,7 @@ reflection:
     - "A rule you choose to break should be written where the next person, or the next agent, will read it"
 cover:
   src: ../../assets/cases/colaberry-in-hallmark-cover.png
-  alt: "Cover: AI slop, taken off a live website. Beside the headline, a dark panel draws the redesign: Audit of ten routes, Plan on the owner's go, Floor with the system first and Pages with home first, then Sweep linted in a browser, Checks of the photos at full size, Merged into main on 19 December, and a dashed card for Release, the next step. A dashed line from Sweep back to Pages is marked: a Floor finding left, fix, sweep again. Chips read 39 Floor findings, 0 left on Home and 0 tests weakened."
+  alt: "Cover: AI slop, taken off a live website. Beside the headline, a dark panel draws the redesign: Audit of ten routes, Plan on the owner's go, Floor with the system first and Pages with home first, then Sweep linted in a browser, Checks of the photos at full size, Merged into main on 19 December, and Released on 20 December, the end of the flow. A dashed line from Sweep back to Pages is marked: a Floor finding left, fix, sweep again. Chips read 39 Floor findings, 0 left on Home and 0 tests weakened."
 draft: false
 seo:
   title: Removing the AI-template look from a live website with Hallmark

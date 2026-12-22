@@ -511,9 +511,9 @@ export const DIAGRAMS = {
   },
   hallmarkRedesign: {
     viewBox: '0 0 656 300',
-    label: 'A Hallmark redesign in eight steps: an audit of ten routes, a plan the owner approved, the design system’s floor first, then the pages, a sweep in a real browser, the developer’s checks on the photographs, and the merge into main. A Floor finding left after the sweep sends the work back to the pages. The release is the next step.',
-    flow: ['M88 72H568V228H248', 'M532 192V112'],
-    tall: { rows: [{ m: 'ten routes', l: 'Audit' }, { m: 'owner’s go', l: 'Plan' }, { m: 'system first', l: 'Floor' }, { m: 'home first', l: 'Pages' }, { m: 'in a browser', l: 'Sweep' }, { m: 'full size', l: 'Photos' }, { k: 'fill', m: '19 Dec', l: 'Main' }, { k: 'dashed', m: 'next step', l: 'Release' }], loops: [{ from: 4, to: 3, label: 'finding left' }] },
+    label: 'A Hallmark redesign in eight steps: an audit of ten routes, a plan the owner approved, the design system’s floor first, then the pages, a sweep in a real browser, the developer’s checks on the photographs, the merge into main on 19 December 2026 and the release to production on 20 December 2026. A Floor finding left after the sweep sends the work back to the pages.',
+    flow: ['M88 72H568V228H88', 'M532 192V112'],
+    tall: { rows: [{ m: 'ten routes', l: 'Audit' }, { m: 'owner’s go', l: 'Plan' }, { m: 'system first', l: 'Floor' }, { m: 'home first', l: 'Pages' }, { m: 'in a browser', l: 'Sweep' }, { m: 'full size', l: 'Photos' }, { m: '19 Dec', l: 'Main' }, { k: 'fill', m: '20 Dec', l: 'Release' }], loops: [{ from: 4, to: 3, label: 'finding left' }] },
     svg: `
     <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
     <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
@@ -521,7 +521,7 @@ export const DIAGRAMS = {
     <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
     <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
     <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
-    <path class="pa-dashed" d="M178 228H158"/><path class="pa-stroke" d="M162 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M178 228H158M162 224l-4 4 4 4"/>
     <path class="pa-accent pa-loop" d="M532 192V112"/><path class="pa-accent" d="M527 117l5-5 5 5"/>
     <text class="pa-mono" x="520" y="154" text-anchor="end">finding left</text>
     ${DOTS}
@@ -531,8 +531,8 @@ export const DIAGRAMS = {
     <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">home first</text><text class="pa-label" x="518" y="88">Pages</text>
     <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">in a browser</text><text class="pa-label" x="518" y="244">Sweep</text>
     <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">full size</text><text class="pa-label" x="358" y="244">Photos</text>
-    <rect class="pa-fill" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="198" y="220">19 Dec</text><text class="pa-label pa-num" x="198" y="244">Main</text>
-    <rect class="pa-dashed" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="220">next step</text><text class="pa-label" x="38" y="244">Release</text>`,
+    <rect class="pa-card" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="220">19 Dec</text><text class="pa-label" x="198" y="244">Main</text>
+    <rect class="pa-fill" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">20 Dec</text><text class="pa-label pa-num" x="38" y="244">Release</text>`,
   },
 } as const;
 
