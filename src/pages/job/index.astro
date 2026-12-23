@@ -67,7 +67,7 @@ const heroStatus = site.availability.notice ? `${site.availability.label}\u00a0Â
 ---
 <PageLayout title={`${profile.headline} Â· Aleem, for hiring managers`} description={`For recruiters and hiring managers: ${site.name}, ${profile.headline}. Experience, case studies, certifications and the resume in one place.`} page="hiring" hideCta bg="grid" mainStyle="outline: none; overflow: clip;" jsonLd={[personLd()]}>
   <LandingHero id="hiring" overline={heroStatus} overlineShort={site.availability.notice ? `${site.availability.label}\u00a0Â· ${site.availability.notice.replace(/\s*days?$/, '')}-\u2060day notice` : undefined} title={`A ${profile.headline} for your team.`} accent="AI Product Designer" lead={`I'm ${site.name}, with 12+ years in enterprise UX and AI products. ${profile.positioning.replace(/^I /, 'I\u00a0')}`} primary={{ label: c.call, href: site.calendarUrl, newTab: true }} secondary={{ label: 'View resume', href: site.resumeUrl }} cards={fan} cardsLabel="Selected case studies">
-    <dl slot="aside" class="hiring-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <dl slot="aside" class="lp-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </LandingHero>
 
   <LandingStatement id="hiring-idea" overline="The idea behind the work" text={twoUsers.title} accent={twoUsers.accent} body={twoUsers.body} />
@@ -117,14 +117,6 @@ const heroStatus = site.availability.notice ? `${site.availability.label}\u00a0Â
 </PageLayout>
 
 <style>
-  /* The four facts beside the lead, two by two: a rule above each, the label small, the fact strong. */
-  .hiring-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-5) var(--space-8); margin: 0; }
-  @media (min-width: 600px) and (max-width: 1023.98px) { .hiring-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* Four equal columns from 1024 px (review round 6). */
-  @media (min-width: 1024px) { .hiring-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .hiring-facts > div { display: grid; gap: var(--space-1); align-content: start; padding-block-start: var(--space-3); border-block-start: 1px solid var(--border-default); min-inline-size: 0; }
-  .hiring-facts dt { font-family: var(--font-mono); font-size: var(--text-mono-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
-  .hiring-facts dd { margin: 0; font-size: var(--text-body-md); font-weight: var(--weight-medium); line-height: var(--leading-heading); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
   .hiring-all { justify-self: start; }
   /* How I work: the conditions beside the questions where there is room, the questions first below that. */
   .hiring-how { display: grid; gap: var(--space-10); align-items: start; }

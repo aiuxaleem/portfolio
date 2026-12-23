@@ -1051,7 +1051,8 @@ async function touchTests() {
   //     card moves the stack and keeps focus on the new front card. A missing stack fails.
   await step('24', async () => {
     const dev = 'Pixel 7'; const ctx = await ctxOf(dev, 'light'); const page = await ctx.newPage(); const cdpS = await ctx.newCDPSession(page); const res = {};
-    for (const p of ['/work', '/case-studies', '/my-design-systems']) {
+    // Since L-145 (23 December 2026) the full portfolio's Work indexes open with the landing hero; the stacks stay on these.
+    for (const p of ['/ai-tools', '/job/case-studies', '/clients/work']) {
       await go(page, p, 'light'); await pause(page, 800);
       const count = () => page.evaluate(() => document.querySelector('[data-site-stack]')?.previousElementSibling?.querySelector('bdi')?.textContent?.trim() || '');
       const box = await page.evaluate(() => { const c = document.querySelector('[data-site-stack] [data-stack-card][data-pos="0"]'); if (!c) return null; c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, n: document.querySelectorAll('[data-site-stack] [data-stack-card]').length }; });

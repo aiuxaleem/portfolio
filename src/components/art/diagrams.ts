@@ -534,6 +534,60 @@ export const DIAGRAMS = {
     <rect class="pa-card" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="220">19 Dec</text><text class="pa-label" x="198" y="244">Main</text>
     <rect class="pa-fill" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">20 Dec</text><text class="pa-label pa-num" x="38" y="244">Release</text>`,
   },
+  /* A book cover from idea to print (case study book-cover-to-print, 23 December 2026): a colleague's concept redrawn, the
+     front and the back, the full wrap on Amazon KDP's template, a printed proof that sent the art back, the final files. */
+  bookCover: {
+    viewBox: '0 0 656 316',
+    label: 'From the cover concept the CEO chose to a book in print: an AI edit of the concept, the front cover with its palette and QR code, the back cover with its new art, the full wrap with a spine on Amazon KDP’s template, a printed proof, the final 6 by 9 inch files for 280 pages, and the book published on Amazon. The proof printed too faint, which sent the wrap back to be darkened.',
+    flow: ['M88 72H568V228H88', 'M408 264C408 292 568 292 568 268'],
+    tall: { rows: [{ m: 'concept', l: 'Idea' }, { m: 'AI edit', l: 'Redraw' }, { m: 'palette, QR', l: 'Front' }, { m: 'new art', l: 'Back' }, { m: 'spine, KDP', l: 'Wrap' }, { m: 'printed', l: 'Proof' }, { m: '6 × 9 in', l: 'Final' }, { k: 'fill', m: 'Amazon', l: 'Published' }], loops: [{ from: 5, to: 4, label: 'printed faint' }] },
+    svg: `
+    <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M478 72H498M494 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M178 228H158M162 224l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M408 264C408 292 568 292 568 268"/><path class="pa-accent" d="M563 273l5-5 5 5"/>
+    <text class="pa-mono" x="488" y="308" text-anchor="middle">printed faint</text>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="64">concept</text><text class="pa-label" x="38" y="88">Idea</text>
+    <rect class="pa-card" x="184" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="64">AI edit</text><text class="pa-label" x="198" y="88">Redraw</text>
+    <rect class="pa-card" x="344" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="64">palette, QR</text><text class="pa-label" x="358" y="88">Front</text>
+    <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">new art</text><text class="pa-label" x="518" y="88">Back</text>
+    <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">spine, KDP</text><text class="pa-label" x="518" y="244">Wrap</text>
+    <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">printed</text><text class="pa-label" x="358" y="244">Proof</text>
+    <rect class="pa-card" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="220">6 × 9 in</text><text class="pa-label" x="198" y="244">Final</text>
+    <rect class="pa-fill" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">Amazon</text><text class="pa-label pa-num" x="38" y="244">Published</text>`,
+  },
+  /* A product demo film built in code (case study freight-demo-film, 23 December 2026): the approved middle kept, the console
+     recorded frame by frame, new scenes, sound and two narrators, a render, review rounds that sent it back, version 18. */
+  demoFilm: {
+    viewBox: '0 0 656 316',
+    label: 'How the demo film was made: the approved 45-second middle kept frame for frame, the product console recorded frame by frame from its mockups, new scenes built in HTML and CSS, music and interface sounds, two narrators, a render at 1080p and 30 frames a second, and review rounds, until stakeholders approved version 18. Each round’s notes sent the film back to be rendered again.',
+    flow: ['M88 72H568V228H88', 'M248 264C248 292 408 292 408 268'],
+    tall: { rows: [{ m: '45 s kept', l: 'Middle' }, { m: 'mockup ZIP', l: 'Capture' }, { m: 'HTML, CSS', l: 'Scenes' }, { m: 'music, SFX', l: 'Sound' }, { m: '2 narrators', l: 'Voice' }, { m: '1080p30', l: 'Render' }, { m: '12 rounds', l: 'Review' }, { k: 'fill', m: 'v18', l: 'Approved' }], loops: [{ from: 6, to: 5, label: 'notes' }] },
+    svg: `
+    <path class="pa-stroke" d="M158 72H178M174 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M318 72H338M334 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M478 72H498M494 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M568 110V190M564 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M498 228H478M482 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M338 228H318M322 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M178 228H158M162 224l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M248 264C248 292 408 292 408 268"/><path class="pa-accent" d="M403 273l5-5 5 5"/>
+    <text class="pa-mono" x="328" y="308" text-anchor="middle">notes</text>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="38" y="64">45 s kept</text><text class="pa-label" x="38" y="88">Middle</text>
+    <rect class="pa-card" x="184" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="64">mockup ZIP</text><text class="pa-label" x="198" y="88">Capture</text>
+    <rect class="pa-card" x="344" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="64">HTML, CSS</text><text class="pa-label" x="358" y="88">Scenes</text>
+    <rect class="pa-card" x="504" y="40" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="64">music, SFX</text><text class="pa-label" x="518" y="88">Sound</text>
+    <rect class="pa-card" x="504" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="518" y="220">2 narrators</text><text class="pa-label" x="518" y="244">Voice</text>
+    <rect class="pa-card" x="344" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="358" y="220">1080p30</text><text class="pa-label" x="358" y="244">Render</text>
+    <rect class="pa-card" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="220">12 rounds</text><text class="pa-label" x="198" y="244">Review</text>
+    <rect class="pa-fill" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">v18</text><text class="pa-label pa-num" x="38" y="244">Approved</text>`,
+  },
 } as const;
 
 export type DiagramName = keyof typeof DIAGRAMS;

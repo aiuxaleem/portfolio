@@ -2,8 +2,9 @@
 import { collectionLd } from '../../lib/seo';
 /* /work: projects from the content collection, grouped by status (shipped, in progress, concepts), with filters by topic
    and status. A status group with nothing left after filtering is hidden with its heading. */
-import HeroStack from '../../components/sites/hero-stack.astro';
-import { projectCards } from '../../lib/site-stacks';
+import LandingHero from '../../components/landing/landing-hero.astro';
+import { handOf } from '../../lib/site-stacks';
+import { cardPicture } from '../../lib/images';
 import PageLayout from '../../layouts/page-layout.astro';
 import ProjectCard from '../../components/cards/project-card.astro';
 import ProjectFilters from '../../components/projects/project-filters.astro';
@@ -20,23 +21,23 @@ const groups = [
 const ordered = groups.map(g => ({ ...g, list: projects.filter(p => p.data.status === g.status) })).filter(g => g.list.length > 0);
 const firstCard = ordered[0]?.list[0];
 const tags = [...new Set(projects.filter(p => !p.data.fixture).flatMap(p => p.data.tags))].sort();
-const stack = await projectCards();
+/* The hand of covers (the owner's picks, then the featured, then the rest) and the counts under it. */
+const hand = handOf(projects, p => cardPicture(p.data.cover, p.data.gallery), p => ({ href: `/work/${p.id}`, title: p.data.title }), 'Project');
+const real = projects.filter(p => !p.data.fixture);
+const n = (status: string) => real.filter(p => p.data.status === status).length;
+const facts: [string, string][] = ([
+  ['Projects', `${real.length} in all`],
+  ['Shipped', `${n('shipped')} live and in use`],
+  ['In progress', `${n('in-progress')} being built now`],
+  ['Concepts', `${n('concept')} ideas explored`],
+] as [string, string][]).filter(([, v]) => !v.startsWith('0 '));
 ---
 <PageLayout title="Projects · Aleem | AIUX" description="Projects by Mohammad Abdul Aleem: design systems and AI product work, with status, tools and links to the full case studies." page="work" bg="grid" mainStyle="outline: none; overflow: clip;" jsonLd={[collectionLd('Projects by Mohammad Abdul Aleem', '/work', projects.filter(p => !p.data.fixture).map(p => ({ name: p.data.title, url: `/work/${p.id}` })))]}>
-  <section class="cory-container hero-split" aria-labelledby="work-title" style="position: relative; display: grid; gap: var(--space-6); padding-block: var(--section-y) var(--space-10);">
-    <div class="hero-split-words">
-      <p class="cory-overline" style="margin: 0px;">Work · Projects</p>
-      <h1 id="work-title" style="margin: 0px; max-inline-size: 16ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong);">Projects</h1>
-      <p style="margin: 0px; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">What I am building and what has shipped. Each project links to its live site and repository where they are public, and to the full case study where there is one.</p>
-      <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
-        {/* The page's own list is the main action, one tap from the first view: on a phone the first card sat 2.6 screens down
-            under the hero deck (heuristic judge, L-101). The case studies are the second action. */}
-        <Button variant="primary" size="lg" href="#project-list">See the projects</Button>
-        <Button variant="secondary" size="lg" href="/case-studies">Read the case studies</Button>
-      </div>
-    </div>
-    <HeroStack id="projects-stack" label="Projects" noun="project" cards={stack} />
-  </section>
+  {/* The first screen in the hiring page's design (owner request, 23 December 2026, L-145): the kicker, the headline with
+      its drawn stroke, the lead, the two calls, the hand of project covers and the counts under it. */}
+  <LandingHero id="work" overline="Work · My Projects" title="What I am building and what has shipped." accent="what has shipped" lead="Each project links to its live site and repository where they are public, and to the full case study where there is one." primary={{ label: 'See the projects', href: '#project-list' }} secondary={{ label: 'Read the case studies', href: '/case-studies' }} cards={hand} cardsLabel="Selected projects">
+    <dl slot="aside" class="lp-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </LandingHero>
   <section id="project-list" class="cory-container" aria-label="Project list" style="scroll-margin-block-start: calc(var(--header-height) + var(--space-4)); display: grid; gap: var(--space-8); padding-block-end: var(--section-y);">
     <ProjectFilters tags={tags} total={projects.length} items={projects.map(p => ({ tags: p.data.tags, status: p.data.status }))} />
     {projects.length === 0

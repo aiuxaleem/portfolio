@@ -1,0 +1,138 @@
+---
+title: A 61-second clip into a 2:16 product demo film
+index: "19"
+category: Video · Product demo · AI-assisted production
+lead: "An approved product clip for an AI freight platform's quoting and voice agent became a narrated 2:16 demo film: a new opening, a tour of seven features on the real product console and a close on who Colaberry is, built in code around the approved middle. Stakeholders approved version 18."
+cover:
+  src: ../../assets/cases/freight-demo-film-cover.png
+  alt: "Cover: a 61-second clip into a 2:16 demo film. A drawn film frame reads Calls carriers, Negotiates rates, Covers loads, above a timeline of the four acts (head, approved middle, console and seven-feature tour, close and call to action), the sound under them and eighteen versions, the last one marked."
+role: "Editor and producer of the film, from the brief to the approved cut"
+company: Colaberry
+nda: true
+ndaNote: "The product is not named here, and the film is not public. Approved visitors can watch the final cut."
+timeline: "20 to 22 Dec 2026"
+team: "Me; the stakeholders who reviewed it and approved version 18; a colleague who supplied the company copy; the project lead"
+platform: "A 2:16 film, 1920 × 1080 at 30 frames a second, H.264 and AAC, published unlisted on YouTube"
+stack:
+  - Playwright and Chrome
+  - HTML, CSS and JavaScript motion pages
+  - ffmpeg
+  - ElevenLabs
+  - Whisper
+  - demucs
+  - Resemblyzer
+  - Python audio tools
+tldr:
+  - "The middle of an existing 61-second clip, the walkthrough of the agent taking a request for a quote and calling a carrier, was already approved. The brief: keep it exactly as it is and rebuild the beginning and the end."
+  - "The new structure runs brand, approved middle, the real console, a quick tour of every feature, then who Colaberry is and the calls to action."
+  - "Every new frame was drawn by a script: animated HTML scenes and frame-accurate recordings of the product's mockup console, so any change to a word, a colour or a timing re-rendered identically."
+  - "Eighteen versions in three days, twelve shared for review. The biggest change came from the first stakeholder note: a minute with no voice, fixed with a second narrator and the tour retimed to her lines."
+  - "Checked by measurement as well as by eye: contrast on real frames, loudness by section, a transcript of the final mix and a scan for glitches. Stakeholders approved version 18."
+ownership:
+  owned: "The film's structure, the new head and close, the recorded product tour, the narration script and voice, the music edit, the sound design and the mix, every review round, and the checks that went with each."
+  workedWith:
+    - "The stakeholders, who reviewed version 14 and asked for the narration, the copy changes and two fact corrections"
+    - "A colleague who supplied the company copy the close was rewritten from"
+    - "The project lead, who set the typography rule for display titles"
+  declined:
+    - "Re-editing the approved middle: it is used frame for frame, apart from one brand-mark swap laid over it"
+    - "Inventing screens: the tour is recorded from the product's own mockup console"
+    - "A client count the company deck did not support"
+context:
+  problem: "The starting point was a 61-second cut covering two products. Its walkthrough of the quoting and voice agent had sign-off, but the opening was a generic company intro before the product appeared, and the ending was a short end card with no recap of the product and no story about the company."
+  business: "The film is how stakeholders and prospects first see the product working. The brief asked for a strong head and tail around the approved section, the product's real interface rather than invented screens, every feature shown, and a close on what Colaberry is, with a call to book a demo."
+  constraints:
+    - "The approved middle, 45.2 seconds, stays frame for frame."
+    - "Fictional data only on screen: phone numbers and truck plates in the console masked while it was recorded."
+    - "The tour recorded from the working mockup console, so viewers see the product's real behaviour."
+    - "The product's own navy and orange for the product; the company's near-black and cherry for the close."
+    - "Every version a reviewable film on its own, mastered for YouTube's loudness."
+research:
+  summary: "Two pieces of groundwork set the film's voice and its claims."
+  insights:
+    - "The original narrator could not be matched. 370 library voices were scored against him with a speaker-similarity model; the best reached 0.75, not close enough to pass as the same person. Cloning him needed an account owner to upload a sample and confirm the rights, so the second half got its own voice instead."
+    - "The close was written from the company overview deck and checked against it line by line. An early line about 100 clients running AI in production went further than the deck supports and was taken out before the stakeholders saw it."
+process:
+  summary: "The film was built in code. Every new frame was drawn by a script, so a note from a review became a small change and a fresh render, which is what made eighteen versions affordable."
+  diagram: demoFilm
+  steps:
+    - title: "Four acts in 2:16"
+      body: "The head, 0:00 to 0:07: the brand builds, then the promise in three beats, calls carriers, negotiates rates, covers loads, and a white sweep cuts into the approved section. The approved middle, 0:07 to 0:52: the request for a quote and the live voice-agent call, untouched, with the original narrator. The console and the tour, 0:52 to 1:47. The company close and the call to action, 1:47 to 2:16."
+    - title: "Brand first, then proof"
+      body: "The seven-second head says what the product does before the audience sees it working. The approved middle then shows one request end to end, and the tour shows the controls behind it, so each feature lands as how that happened. The console first sat in the opening and felt out of place; moved to just after the truck is booked, it reads as a zoom out into the product."
+    - title: "Frame-perfect screen recording"
+      body: "Ordinary screen capture drops frames and stutters. Here Playwright drove the real mockup console with the browser's clock frozen and every timer, CSS and web animation paused, then advanced exactly a thirtieth of a second per frame. A drawn cursor with a click ripple was added inside the page. The recording plays like a smooth product video, and every retake is identical."
+    - title: "Privacy masking at the source"
+      body: "A script walked the page's text on every frame and masked phone numbers and vehicle plates before the frame was captured, so no real-looking personal data reached a video file and nothing needed blurring later."
+    - title: "A camera that never stops dead"
+      body: "Zooms and pans follow a smooth monotone spline through keyframes, so the virtual camera eases between framings instead of jerking at each one, and it holds still during the short dissolves that cover instant jumps in the interface."
+    - title: "The seven-feature tour"
+      body: "After Meet the console, seven features on real screens, each with a numbered caption and one narrated line: loads synced from the TMS, carriers ranked for every lane, verified carriers added in seconds, the AI negotiating inside your guardrails, one click and the agents start calling, every call live until the truck is covered, and insights on every lane. Each holds for 3.8 to 11.7 seconds, after the first review found them too fast."
+    - title: "Giving the second half a voice"
+      body: "The first stakeholder note: after the approved section, about a minute played with clicks and music but no voice. A new narrator, an ElevenLabs voice made for software demos, takes over at the console and re-voices the company tagline, so the voice changes only once. The script was generated in one take, word-timed with Whisper and split into lines, and the tour was time-warped to her, slowing mostly where the screen is calm, so every line sits under its caption without recording the screens again."
+    - title: "Patching approved footage without touching it"
+      body: "The full-colour company icon was baked into the approved middle, and the brief asked for the plain line mark. A per-frame overlay filled the icon's area from its background and drew the line mark, tinted to match, its opacity following the tag's own fade."
+    - title: "Sound, mix and master"
+      body: "A licensed track rebuilt from two edits, cut by hand on its beat grid at 129.2 beats a minute, so the end hit lands on the call to action. Interface sounds on every recorded click, nine checklist ticks, a chime when the truck is covered, whooshes on the transitions. Music ducked 10 dB under the new narration with a look-ahead of 0.3 seconds, the new voice raised 2.2 dB to match the original, a narrator entrance that jumped 11 dB smoothed to about 3, and a limiter: −14.7 LUFS overall, sections within about 2 LU of each other."
+ai:
+  summary: "AI tools did specific jobs in the production, each checked by a measurement rather than trusted."
+  behaviour:
+    - "ElevenLabs generated the new narration; Resemblyzer scored library voices against the original narrator; demucs separated the narrator from the music for a possible clone."
+    - "Whisper timed every word of the narration, so the picture could be retimed to it, and transcribed the final mix as a check."
+  trust:
+    - "A transcript of the final mix confirmed every line, including the company's name and the founding year."
+  humanInLoop: "Every version was reviewed before it was shared, and the bigger milestones by a reviewer that had not seen the work being made: 7 out of 10 on version 4, 8 on version 5, 8.5 on version 13 and 9 on version 14, the one shared with stakeholders."
+  failureStates:
+    - "The automatic word timings started about 0.1 seconds late, and the first cut clipped the first sound of the company's name: a transcript check heard a different word. Each clip now starts 0.22 seconds early, and the final transcript reads every line correctly."
+decisions:
+  - decision: "Keep the approved middle frame for frame and change only the head and the tail."
+    tradeoff: "Two known cuts inside the approved section stay, and the brand builds twice in the first eight seconds, once in the new head and once in the approved section's own opening. Both were shared with the stakeholders as known notes."
+  - decision: "Give the new half its own narrator rather than an imitation of the original."
+    tradeoff: "The voice changes once, at the console. A clone would have hidden the change but needed an account owner to confirm the rights to the sample."
+  - decision: "Record the product, do not illustrate it."
+    tradeoff: "The mock data shows its seams: 2 carriers in the checklist and 8 agents on the campaign screen, and the last checklist row never ticks. Shared as known notes."
+  - decision: "Say only what the company deck supports."
+    tradeoff: "The close lost its most striking line, a client count, and now says multiple enterprise clients."
+outcomes:
+  summary: "Stakeholders approved version 18, and the film is published as an unlisted YouTube video for sharing. Version 15 took the first stakeholder round: no periods on display titles, and the company line rewritten from a colleague's copy. Version 16 added the narration, version 17 corrected the founding year to 2012 on screen and in the voice-over by re-recording one sentence, and version 18 reworded the client line.\n\nThe delivery measured 1920 × 1080 at 30 frames a second, H.264 and AAC, 2:15.97 long; −14.7 LUFS with a peak of −1.9 dBFS; every held caption at 4.5:1 contrast or more on real frames; no phone numbers or plates visible."
+  metrics:
+    - value: "2:16"
+      label: "final runtime, from a 61-second source clip"
+      kind: output
+      verified: true
+    - value: "18"
+      label: "versions built, 12 shared for review"
+      kind: output
+      verified: true
+    - value: "45 s"
+      label: "of approved footage kept frame for frame"
+      kind: output
+      verified: true
+    - value: "−14.7"
+      label: "LUFS for the whole film, sections within about 2 LU"
+      kind: output
+      verified: true
+reflection:
+  summary: "What this film taught me to do from the first day of the next one."
+  learnings:
+    - "Build in code when revisions are likely. Scripted scenes turned every note into a small change and a fresh render; twelve review rounds would not have been practical on a hand-keyed timeline."
+    - "Record products deterministically. A frozen clock with stepped animation gives recordings that are smooth, repeatable and can be retimed later, which saved the narration round."
+    - "Plan the voice from day one. The silent minute was the first stakeholder note; if the original narrator cannot be matched, choose the second voice early and script for it."
+    - "Check every on-screen fact against its source. Two of the last three rounds were fact fixes."
+    - "Measure contrast and loudness on real frames. Captions that looked fine in the design failed mid-transition."
+    - "Get fresh eyes before stakeholders do. An independent review found the overstated claim and the abrupt narrator entrance before anyone outside the team saw them."
+project: freight-demo-film
+order: 0
+seo:
+  title: "A product demo film rebuilt in code, 18 versions to sign-off"
+  description: "A 61-second product clip became a narrated 2:16 demo film for an AI freight platform: a tour of the real console, measured loudness, approved at version 18."
+draft: false
+---
+
+## The film
+
+The final cut is shared under NDA: the product is not named on this site and the film is not public. Approved visitors can watch it from the private work page; the notice at the top of this page says how to ask.
+
+## Credits
+
+Music: Observatory, Out To The World, from Epidemic Sound. Narration: ElevenLabs. Interface sounds: the SoundWeaver library, under the MIT licence. Product interface: the product's own mockup console, recorded with Playwright and Chrome.

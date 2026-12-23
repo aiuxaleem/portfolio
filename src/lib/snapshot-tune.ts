@@ -107,7 +107,7 @@ export function themeColours(src: string): string {
     .split('background: var(--blue-100); color: var(--blue-600)').join('background: var(--action-ghost-hover); color: var(--action-primary-hover)');
 }
 
-export function bentoTools(src: string, fold = false): string {
+export function bentoTools(src: string): string {
   const sec = src.indexOf('id="skills'); if (sec < 0) return src;
   const at = src.indexOf('<h4', sec); if (at < 0) return src;
   const liStart = src.lastIndexOf('<li', src.lastIndexOf('<h3', at)); if (liStart < 0) return src;
@@ -118,23 +118,7 @@ export function bentoTools(src: string, fold = false): string {
   const tile = src.slice(liStart, liEnd)
     .replace('<div style="display: grid; gap: var(--space-6);">', '<div class="home-tools">')
     .replace(/<div style="display: grid; gap: var\(--space-3\);">/g, '<div class="home-tools-group">');
-  return src.slice(0, liStart) + (fold ? foldTools(tile) : tile) + src.slice(liEnd);
-}
-
-/* On the English Home the two groups of tools sit in a closed fold under the tile's heading (L-69): twenty-six chips were
-   the longest unbroken list on the page (Hick's law), and a hiring manager scanning the skills needs the cards above
-   them first. The summary names the first three tools and how many more, so the fold says what it holds. */
-const CHEVRON = '<svg data-chevron width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
-function foldTools(tile: string): string {
-  const at = tile.indexOf('<div class="home-tools">'); if (at < 0) return tile;
-  let depth = 0, end = -1;
-  const re = /<div\b|<\/div>/g; re.lastIndex = at;
-  for (let m; (m = re.exec(tile));) { depth += m[0] === '</div>' ? -1 : 1; if (depth === 0) { end = m.index + 6; break; } }
-  if (end < 0) return tile;
-  const names = [...tile.slice(at, end).matchAll(/<li class="skl-[^"]*"[\s\S]*?<span lang="en" dir="ltr"[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
-  if (names.length < 4) return tile;
-  const summary = `<summary><span>Show the tools</span><span data-disclosure-state>${names.slice(0, 3).join(', ')} and ${names.length - 3}\u00a0more</span>${CHEVRON}</summary>`;
-  return tile.slice(0, at) + `<details class="resource-disclosure home-tools-fold">${summary}` + tile.slice(at, end) + '</details>' + tile.slice(end);
+  return src.slice(0, liStart) + tile + src.slice(liEnd);
 }
 
 /** Home's "Now" keeps its Building half (L-69): the Learning half repeated the certifications that About lists in full,

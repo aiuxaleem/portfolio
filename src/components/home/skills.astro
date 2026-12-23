@@ -15,10 +15,9 @@ interface Props { lang?: 'en' | 'ar'; /** On /_states the section is shown once 
 const { lang = 'en', fixture } = Astro.props;
 const snap = lang === 'ar' ? skillsAr : skills;
 const html0 = fixture ? snap.html.replace(/^<section /, '<div ').replace(/<\/section>\s*$/, '</div>').replace(' id="skills"', ` id="skills-${fixture}"`).replace(' aria-labelledby="skills-title"', '').replace(' id="skills-title"', ` id="skills-title-${fixture}"`) : snap.html;
-const full = bentoTools(themeColours(html0), lang === 'en');
 /* Every area and the tools show on Home, as on About and the Arabic Home (owner, 2 December 2026, L-113, reversing the fold of
-   L-102, as L-112 did for the process). */
-const html = full;
+   L-102, as L-112 did for the process); the tools are never folded either (owner, 23 December 2026, L-142, ending the fold of L-69). */
+const html = bentoTools(themeColours(html0));
 ---
 <Fragment set:html={html} />
 <style is:inline set:html={snap.css}></style>

@@ -9,6 +9,7 @@
    filter bar is hidden and every row shows. Behaviour: islands/work-log.ts */
 import PageLayout from '../layouts/page-layout.astro';
 import Button from '../components/ui/button.astro';
+import LandingHero from '../components/landing/landing-hero.astro';
 import LogRow from '../components/work-log/log-row.astro';
 import { workAreas, workItems, workUpdated, workSpan, quarterLabel } from '../lib/work-log';
 import { site } from '../content/site';
@@ -18,26 +19,17 @@ const shipped = workItems.filter(i => i.status === 'Shipped').length;
 const open = workItems.length - shipped;
 const tasks = workItems.reduce((n, i) => n + (i.count ?? 1), 0);
 const span = workSpan();
-const counts: [number, string][] = [[workItems.length, 'pieces of work'], [areas.length, 'areas'], [shipped, 'shipped'], [open, 'in progress']];
+const counts: [string, string][] = [['Pieces of work', `${workItems.length} in the log`], ['Areas', `${areas.length} of design, product and AI`], ['Shipped', `${shipped} live`], ['In progress', `${open} still open`]];
 const PAGE = 12;
 const updated = new Date(`${workUpdated}T00:00:00Z`);
 const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <PageLayout title="My Work Log · Aleem | AIUX" description={`Every piece of design, product and AI work ${site.name} has done at Colaberry since ${quarterLabel(span.first)}, searchable by area and status.`} page="work-log" bg="grid" mainStyle="outline: none; overflow: clip;">
-  <section class="wl-hero" aria-labelledby="work-log-title">
-    <div class="cory-container wl-hero-inner">
-      <p class="cory-overline" style="margin: 0;">Work · My Work Log</p>
-      <h1 id="work-log-title" class="wl-title-main">Every piece of work, in one list.</h1>
-      <p class="wl-lead">The design, product and AI work I have done at Colaberry since {quarterLabel(span.first)}, from my team's task tracker: {tasks} tasks, the repeated ones folded into one line each. Titles are rewritten so they name no colleague or client.</p>
-      <p class="case-kicker">Kept by <bdi>{site.name}</bdi> · Updated <time datetime={workUpdated}>{updatedLabel}</time></p>
-      <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
-        {/* The log is the main action, as on the other indexes; the stories behind it the second (fold check, L-138). */}
-        <Button variant="primary" size="lg" href="#work-log-list-title">Search the log</Button>
-        <Button variant="secondary" size="lg" href="/case-studies">Read the case studies</Button>
-      </div>
-      <dl class="wl-counts">{counts.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
-    </div>
-  </section>
+  {/* The first screen in the hiring page's design (owner request, 23 December 2026, L-145): no hand of covers, since the log
+      is a list of words; its counts sit under the calls. */}
+  <LandingHero id="work-log" overline="Work · My Work Log" status={`Updated\u00a0${updatedLabel.replace(/ /g, '\u00a0')}`} title="Every piece of work, in one list." accent="in one list" lead={`The design, product and AI work I have done at Colaberry since ${quarterLabel(span.first)}, from my team's task tracker: ${tasks} tasks, the repeated ones folded into one line each. Titles are rewritten so they name no colleague or client.`} primary={{ label: 'Search the log', href: '#work-log-list-title' }} secondary={{ label: 'Read the case studies', href: '/case-studies' }}>
+    <dl slot="aside" class="lp-facts">{counts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </LandingHero>
 
   <section class="wl-log" aria-labelledby="work-log-list-title">
     <div class="cory-container wl-log-inner">
@@ -90,15 +82,6 @@ const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month
 </script>
 
 <style>
-  .wl-hero { padding-block: var(--section-y) var(--space-10); }
-  .wl-hero-inner { display: grid; gap: var(--space-5); justify-items: start; min-inline-size: 0; }
-  .wl-title-main { margin: 0; max-inline-size: 18ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance; overflow-wrap: anywhere; }
-  .wl-lead { margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted); text-wrap: pretty; }
-  .wl-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-4) var(--space-8); inline-size: 100%; max-inline-size: 48rem; margin: var(--space-2) 0 0; }
-  .wl-counts > div { display: grid; gap: var(--space-1); padding-block-start: var(--space-3); border-block-start: 1px solid var(--border-default); min-inline-size: 0; }
-  .wl-counts dt { order: 2; font-size: var(--text-body-sm); color: var(--text-muted); }
-  .wl-counts dd { order: 1; margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-heading); color: var(--text-strong); font-variant-numeric: tabular-nums; }
-
   .wl-log { padding-block: var(--space-6) var(--section-y); }
   .wl-log-inner { display: grid; gap: var(--space-8); min-inline-size: 0; }
   .wl-h2 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-heading); color: var(--text-strong); }

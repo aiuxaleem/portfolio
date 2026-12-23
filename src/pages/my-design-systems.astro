@@ -13,18 +13,18 @@ import DesignSystemShowcase from '../components/cards/design-system-showcase.ast
 import Button from '../components/ui/button.astro';
 import ContactBlock from '../components/profile/contact-block.astro';
 import { listedDesignSystems } from '../lib/design-systems';
-import HeroStack from '../components/sites/hero-stack.astro';
-import { mySystemCards, systemInsidePictures } from '../lib/site-stacks';
+import LandingHero from '../components/landing/landing-hero.astro';
+import { handOf, systemPicture, systemInsidePictures } from '../lib/site-stacks';
 
 const mine = (await listedDesignSystems()).filter(s => s.data.mine);
 const real = mine.filter(s => !s.data.fixture);
 const usable = real.filter(s => s.data.prompt).length;
-/* The owner's picks (or the first three) as a stack beside the words, as on Projects and Case studies (L-76). */
-const stack = await mySystemCards();
+/* The hand of covers under the hero: a system's own cover or its project's; a card opens the system below (L-145). */
+const pic = await systemPicture();
+const hand = handOf(real, pic, s => ({ href: `#system-${mine.indexOf(s) + 1}`, title: s.data.title }), 'Design system');
 /* Screens from inside the systems for the head of their list (seventh review, 26 November 2026). */
 const inside = await systemInsidePictures();
 const num = (i: number) => String(i + 1).padStart(2, '0');
-const stat = 'margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-h2); line-height: var(--leading-heading); color: var(--text-strong); font-variant-numeric: tabular-nums;';
 const steps = [
   { title: 'Start from the brand and the brief', body: 'The logo, the audiences and what people need to make. The brief decides what the system must hold before anything is drawn.' },
   { title: 'Tokens first, in Claude Design', body: 'Colour, type, space, radius and motion as named values in light and dark, with contrast measured before a component exists.' },
@@ -33,23 +33,15 @@ const steps = [
 ];
 ---
 <PageLayout hideCta title="My Design Systems · Aleem | AIUX" description="Design systems Mohammad Abdul Aleem built in Claude Design for people and AI agents: tokens, components, templates, and how to build with each in a Claude chat." page="my-design-systems" bg="grid" mainStyle="outline: none; overflow: clip;">
-  <section class="cory-container hero-split" aria-labelledby="mds-title" style="position: relative; display: grid; gap: var(--space-6); padding-block: var(--section-y) var(--space-10);">
-    <div class="hero-split-words">
-    <p class="cory-overline" style="margin: 0px;">Work · My Design Systems</p>
-    <h1 id="mds-title" style="margin: 0px; max-inline-size: 20ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong); text-wrap: balance;">Design systems people and <span style="background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent;">AI agents</span> build on.</h1>
-    <p style="margin: 0px; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">I build design systems in Claude Design: tokens first, then components and templates, published so a person and an AI agent read the same source. Here is each one, what is inside, and how to build with it in your own Claude chat.</p>
-    <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
-      <Button variant="primary" size="lg" href="#systems">See the systems</Button>
-      <Button variant="secondary" size="lg" href="/design-systems">Systems I learn from</Button>
-    </div>
-    <dl class="mds-stats">
-      <div><dt>Design systems</dt><dd style={stat}>{real.length}</dd></div>
-      <div><dt>Ready to build with</dt><dd style={stat}>{usable}</dd></div>
-      <div><dt>Made with</dt><dd class="mds-stat-words">Claude Design and Claude Code</dd></div>
+  {/* The first screen in the hiring page's design (owner request, 23 December 2026, L-145): the hand of the systems' covers
+      and their counts under it. */}
+  <LandingHero id="mds" overline="Work · My Design Systems" title="Design systems people and AI agents build on." accent="AI agents" lead="I build design systems in Claude Design: tokens first, then components and templates, published so a person and an AI agent read the same source. Here is each one, what is inside, and how to build with it in your own Claude chat." primary={{ label: 'See the systems', href: '#systems' }} secondary={{ label: 'Systems I learn from', href: '/design-systems' }} cards={hand} cardsLabel="Selected design systems">
+    <dl slot="aside" class="lp-facts">
+      <div><dt>Design systems</dt><dd>{real.length} built</dd></div>
+      <div><dt>Ready to build with</dt><dd>{usable} with a line for your Claude chat</dd></div>
+      <div><dt>Made with</dt><dd>Claude Design and Claude Code</dd></div>
     </dl>
-    </div>
-    <HeroStack id="systems-stack" label="Design systems" noun="design system" cards={stack} />
-  </section>
+  </LandingHero>
 
   <section id="systems" class="page-section" aria-labelledby="systems-title">
     <div class="cory-container" style="display: grid; gap: var(--space-8);">
@@ -71,11 +63,6 @@ const steps = [
 </PageLayout>
 
 <style>
-  .mds-stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-10); margin: 0; }
-  .mds-stats > div { display: grid; gap: var(--space-1); min-inline-size: 0; }
-  .mds-stats dt { font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-subtle); }
-  .mds-stats dd { margin: 0; }
-  .mds-stat-words { font-size: var(--text-body-md); font-weight: var(--weight-semibold); color: var(--text-strong); line-height: var(--leading-snug); max-inline-size: 18ch; }
   .mds-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--grid-gap); }
 </style>
 

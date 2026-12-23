@@ -12,7 +12,7 @@ import { serve, launch, arg } from '../lib.mjs';
 const given = arg('origin', '');
 const server = given ? null : await serve('dist', 4494);
 const origin = given || 'http://127.0.0.1:4494';
-const routesArg = arg('routes', '/job,/clients'), sizesArg = arg('sizes', '1440x900,1280x720,1024x768,768x1024,390x844,320x640');
+const routesArg = arg('routes', '/job,/clients,/work,/case-studies,/my-design-systems,/work-log'), sizesArg = arg('sizes', '1440x900,1280x720,1024x768,768x1024,390x844,320x640');
 const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 const browser = await launch();
@@ -39,7 +39,13 @@ for (const FB of modes) for (const route of routesArg.split(',')) for (const siz
         const r = document.createRange(); r.selectNodeContents(n);
         for (const b of r.getClientRects()) if (b.width > 2 && b.top < innerHeight && b.bottom > 0) {
           const cs = getComputedStyle(el);
-          const grad = /gradient/.test(cs.backgroundImage) && cs.color === 'rgba(0, 0, 0, 0)' ? cs.backgroundImage : '';
+          /* Text with no colour of its own is painted by the gradient of the nearest ancestor that clips its background to its
+             text (background-clip: text covers the text of its descendants too): the full stop after an accent word sits in a
+             span of its own inside the accent (L-145, the Work indexes' titles that end on their accent). Measure that gradient,
+             which is what the eye sees; a transparent text with no such ancestor is still measured as it is. */
+          let painter = el; while (painter && painter !== hero && getComputedStyle(painter).color === 'rgba(0, 0, 0, 0)' && !/gradient/.test(getComputedStyle(painter).backgroundImage)) painter = painter.parentElement;
+          const ps = painter ? getComputedStyle(painter) : cs;
+          const grad = /gradient/.test(ps.backgroundImage) && ps.color === 'rgba(0, 0, 0, 0)' && /text/.test(ps.backgroundClip + ' ' + ps.webkitBackgroundClip) ? ps.backgroundImage : '';
           const inButton = !!el.closest('.ui-button');
           if (!inButton) out.push({ text: n.textContent.trim().slice(0, 30), x: b.left, y: b.top, w: b.width, h: b.height, color: grad || cs.color, size: parseFloat(cs.fontSize), weight: Number(cs.fontWeight) });
         }

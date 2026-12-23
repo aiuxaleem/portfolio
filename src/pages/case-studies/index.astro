@@ -2,8 +2,8 @@
 import { collectionLd } from '../../lib/seo';
 /* /case-studies: every published case study, as whole-card links (the project card's recipe) in a bento: the newest case
    wide, with its picture beside its words, then the rest two to a row. */
-import HeroStack from '../../components/sites/hero-stack.astro';
-import { moreCases } from '../../lib/site-stacks';
+import LandingHero from '../../components/landing/landing-hero.astro';
+import { handOf } from '../../lib/site-stacks';
 import PageLayout from '../../layouts/page-layout.astro';
 import Button from '../../components/ui/button.astro';
 import CaseCard from '../../components/cards/case-card.astro';
@@ -14,22 +14,23 @@ const cases = await listedCaseStudies();
 /* The heading's number is the count of listed case studies, in words up to ten. */
 const shown = cases.filter(c => !c.data.fixture).length;
 const word = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][shown] ?? String(shown);
-const stack = await moreCases();
+/* The hand of covers and the facts under it, all counted from the case studies themselves. */
+const hand = handOf(cases, c => c.data.cover, c => ({ href: `/case-studies/${c.id}`, title: c.data.title }), 'Case study');
+const real = cases.filter(c => !c.data.fixture);
+const nda = real.filter(c => c.data.nda).length;
+const drawn = real.filter(c => c.data.process?.diagram).length;
+const facts: [string, string][] = ([
+  ['Case studies', `${shown} in all`],
+  ['Each one gives', 'The problem, the decisions, what shipped'],
+  ['Live diagrams', drawn ? `${drawn} with the process drawn` : ''],
+  ['Under NDA', nda ? `${nda}, for approved visitors` : ''],
+] as [string, string][]).filter(([, v]) => v);
 ---
 <PageLayout title="Case studies · Aleem | AIUX" description="Case studies by Mohammad Abdul Aleem: the problem, the process, the decisions and what changed, for design systems and AI product work." page="case-studies" bg="grid" mainStyle="outline: none; overflow: clip;" jsonLd={[collectionLd('Case studies by Mohammad Abdul Aleem', '/case-studies', cases.filter(c => !c.data.fixture).map(c => ({ name: c.data.title, url: `/case-studies/${c.id}` })))]}>
-  <section id="intro" class="cory-container hero-split" aria-labelledby="cases-title" style="position: relative; display: grid; gap: var(--space-6); padding-block: var(--section-y) var(--space-10);">
-    <div class="hero-split-words">
-      <p class="cory-overline" style="margin: 0px;">Work · Case studies</p>
-      <h1 id="cases-title" style="margin: 0px; max-inline-size: 16ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong);">{word} {shown === 1 ? 'case study' : 'case studies'}, one <span style="background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent;">method</span>.</h1>
-      <p style="margin: 0px; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">Understand the workflow, redesign it, build it with AI, validate it with people. Most of the case studies below follow that method, each on a different problem.</p>
-      <div data-hero-ctas style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
-        {/* The list is the main action on an index, as on /work; the call is the second (IA judge, L-101). */}
-        <Button variant="primary" size="lg" href="#cases">See the list</Button>
-        <Button variant="secondary" size="lg" href={site.calendarUrl} target="_blank" rel="noopener">Book a 15-&#8288;min call<span class="cory-visually-hidden"> (opens in a new tab)</span></Button>
-      </div>
-    </div>
-    <HeroStack id="cases-stack" label="Case studies" noun="case study" cards={stack} />
-  </section>
+  {/* The first screen in the hiring page's design (owner request, 23 December 2026, L-145). */}
+  <LandingHero id="cases" overline="Work · My Case Studies" title={`${word} ${shown === 1 ? 'case study' : 'case studies'}, one method.`} accent="one method" lead="Understand the workflow, redesign it, build it with AI, validate it with people. Most of the case studies below follow that method, each on a different problem." primary={{ label: 'See the list', href: '#cases' }} secondary={{ label: 'Book a 15-\u2060min call', href: site.calendarUrl, newTab: true }} cards={hand} cardsLabel="Selected case studies">
+    <dl slot="aside" class="lp-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </LandingHero>
   <section id="cases" class="cory-container" aria-label="Case study list" style="scroll-margin-block-start: calc(var(--header-height) + var(--space-4)); padding-block-end: var(--section-y);">
     {cases.length === 0
       ? <div class="project-empty"><p class="project-empty-title">No case studies are published yet.</p><p class="project-empty-body">The projects page lists current work.</p><div><Button variant="secondary" href="/work">See the projects</Button></div></div>

@@ -158,28 +158,6 @@ export function aboutCards(anchors: { method: string; principles: string; expert
   ];
 }
 
-/** My Design Systems' hero stack: the systems the owner built and picked (or the first three), each linking to its card on
-    the page (#system-N, as the page numbers them), with what is inside as its points when it has no cover. */
-export async function mySystemCards(): Promise<StackCard[]> {
-  const mine = (await listedDesignSystems()).filter(s => s.data.mine);
-  const real = mine.filter(s => !s.data.fixture);
-  /* A system without a cover of its own shows the cover of its project page (third review, 25 November 2026: the stack
-     showed lists where /work shows the same system's screens). */
-  const projects = await listedProjects();
-  const cover = (s: (typeof real)[number]) => { const p = projects.find(p => s.data.project === `/work/${p.id}`); return s.data.cover ?? deckPicture(p?.data.cover, p?.data.gallery); };
-  return picksOr(real, real).map(s => ({
-    kicker: s.data.here ? 'This site' : 'Design system',
-    meta: s.data.facts[0] ? `${s.data.facts[0].value} ${s.data.facts[0].label}` : undefined,
-    title: s.data.title,
-    line: s.data.summary,
-    href: `#system-${mine.indexOf(s) + 1}`,
-    cta: 'See what is inside',
-    image: cover(s)?.src,
-    focus: cover(s)?.focus,
-    points: s.data.facts.length ? s.data.facts.map(f => `${f.value} ${f.label}`) : s.data.madeWith,
-  }));
-}
-
 /* Pictures from inside the work, for the head of a section that introduces it (components/art/section-art.astro
    `pictures`; seventh review, 26 November 2026: such a head should show the work, not a generic drawing). One per item,
    in order, up to three: a screen from its pages that is not a picture its card or deck already shows, in a usual shape
@@ -211,4 +189,26 @@ export async function systemInsidePictures(): Promise<ImageMetadata[]> {
     const p = projects.find(p => s.data.project === `/work/${p.id}`);
     return { shown: [s.data.cover?.src, p?.data.cover?.src, deckPicture(p?.data.cover, p?.data.gallery)?.src], pool: (p?.data.gallery ?? []).map(g => g.src).reverse() };
   }));
+}
+
+/** A card in the hand of work under a landing-style hero (components/landing/landing-hero.astro FanCard). */
+export interface HandCard { href: string; title: string; kind: string; image: { src: ImageMetadata; alt: string; focus?: string } }
+/** The hand of work for a hero in the hiring page's design (owner request, 23 December 2026, L-145): the entries picked for
+    the hero stack first (heroStack), then the featured, then the rest in their order; only those with a landscape picture,
+    since a portrait one would sit in a card of blurred bands; five at most, the first in the middle. */
+export function handOf<T extends { data: { heroStack?: boolean; featured?: boolean; fixture?: boolean } }>(all: T[], pic: (x: T) => HandCard['image'] | undefined, to: (x: T) => { href: string; title: string }, kind: string): HandCard[] {
+  const real = all.filter(x => !x.data.fixture);
+  const picked = real.filter(x => x.data.heroStack);
+  const featured = real.filter(x => x.data.featured && !picked.includes(x));
+  return [...picked, ...featured, ...real.filter(x => !picked.includes(x) && !featured.includes(x))]
+    .map(x => ({ x, image: pic(x) }))
+    .filter((e): e is { x: T; image: HandCard['image'] } => !!e.image && e.image.src.width / e.image.src.height >= 1.3)
+    .slice(0, 5)
+    .map(({ x, image }) => ({ ...to(x), kind, image }));
+}
+
+/** The pictures of My Design Systems' hand: a system's own cover, or its project page's. */
+export async function systemPicture() {
+  const projects = await listedProjects();
+  return (s: Awaited<ReturnType<typeof listedDesignSystems>>[number]) => { const p = projects.find(p => s.data.project === `/work/${p.id}`); return s.data.cover ?? deckPicture(p?.data.cover, p?.data.gallery); };
 }

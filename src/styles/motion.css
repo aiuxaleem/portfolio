@@ -163,15 +163,10 @@
     :is(ul, ol):not(.wb-grid):has(> li > .project-card) > li:nth-child(even) > .project-card { animation: lean-r linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes lean-l { from { rotate: -2.5deg; translate: calc(-1 * var(--space-6)) var(--space-8); } }
     @keyframes lean-r { from { rotate: 2.5deg; translate: var(--space-6) var(--space-8); } }
-    /* The hero gives way with depth: the words drift down slower than the page moves, the stack lifts and the back
-       cards fan out. */
-    /* The hero is cut at its own foot while it moves, so its words never run into the next section. */
-    :is(.site-hero, .hero-split) { clip-path: inset(-100vh -100vw 0 -100vw); }
-    /* Only side by side (from 1024 px, where the hero splits in two columns): stacked on a phone, the words drifting down and the
-       deck lifting up ran into each other, the deck's head over the last fact (usability test, 29 November 2026, L-99). */
+    /* The hero gives way with depth: the stack lifts and the back cards fan out. Its words stay where they are: they drifted
+       down and the hero cut them at its own foot, so a line was sliced in half while the page scrolled (owner, 23 December
+       2026, L-143). Only side by side (from 1024 px): stacked on a phone the deck lifted into the last fact (L-99). */
     @media (min-width: 1024px) {
-    :is(.site-hero-words, .hero-split-words, [data-hero] .cory-split > div:first-child) { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
-    @keyframes drift { to { translate: 0 16vh; } }
     :is(.hero-stack, [data-hero] [data-hero-el]:has(> [data-hero-stack])) { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
     }
     @keyframes lift { to { translate: 0 -6vh; scale: 0.96; } }
@@ -461,8 +456,6 @@ dialog.image-preview[open]::backdrop { animation: preview-fade var(--duration-fa
   }
   @keyframes word-in { from { clip-path: inset(0 -0.1em 100% -0.1em); translate: 0 0.5em; } to { clip-path: inset(-0.3em -0.3em -0.35em -0.3em); translate: 0 0; } }
   @supports (animation-timeline: view()) {
-    .lp-hero { clip-path: inset(-100vh -100vw 0 -100vw); }
-    .lp-hero-inner { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
     html[data-motion="on"] .lp-read { animation: read-in linear both; animation-timeline: view(); animation-range: cover 8% cover 38%; }
     @keyframes read-in { from { opacity: 0.2; } to { opacity: 1; } }
     .lp-band { view-timeline: --band block; }
