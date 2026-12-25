@@ -9,7 +9,12 @@
      that changes the list rebuilds the rows.
    - A focused card comes to the front (motion.css, 2.4.11: focus never hidden).
    - Only with motion on (html[data-motion="on"]): reduced motion, fade mode and the automated checks see the plain list.
-     Not on a short screen (under 600 px tall: phone landscape), where a stuck row would take the whole view. */
+     Not on a short screen (under 600 px tall: phone landscape), where a stuck row would take the whole view.
+   - A list stacks only while its tallest row is a small share of the room under the header (L-99, below). One list may
+     carry a share of its own in `data-stack-limit`, at the owner's word for that list: the seven deliverables of
+     /design-process stack while a card is at most 0.8 of the room (owner request, 25 December 2026, L-146: "can you do
+     stack onscroll animation to the 7 cards"). Never more than the room: a card is whole on screen before the next one
+     reaches it. */
 const root = document.documentElement;
 const lists = [...document.querySelectorAll<HTMLElement>('[data-stack-scroll]')];
 const tall = matchMedia('(min-height: 600px)');
@@ -54,9 +59,12 @@ if (lists.length && root.dataset.motion === 'on') {
     /* One row has nothing to stack on. And a row is covered from its foot up as soon as it sticks, which is where a reader
        still is on a card that is tall for the screen: three of five usability testers lost the part they came for (Build with
        it, the Claude Code steps, a loaded LinkedIn post; 29 November 2026, L-99). So a list stacks only while every row is at
-       most SHORT of the room under the header; a list with a taller row, on this screen, reads as a plain list. */
+       most SHORT of the room under the header (or the list's own share, `data-stack-limit`); a list with a taller row, on
+       this screen, reads as a plain list. */
     const room = window.innerHeight - (base - GAP);
-    if (rows.length < 2 || rows.some(r => r.height > room * SHORT)) { state.delete(list); items.forEach(li => { li.style.removeProperty('--stack-top'); li.style.removeProperty('--stack-recede'); }); return; }
+    const own = parseFloat(list.dataset.stackLimit || '');
+    const limit = own > 0 ? Math.min(own, 1) : SHORT;
+    if (rows.length < 2 || rows.some(r => r.height > room * limit)) { state.delete(list); items.forEach(li => { li.style.removeProperty('--stack-top'); li.style.removeProperty('--stack-recede'); }); return; }
     const edge = base - GAP; /* the header's foot */
     rows.forEach((r, i) => {
       r.top = Math.round(Math.min(base + Math.min(i, 3) * EDGE, window.innerHeight - r.height - GAP));

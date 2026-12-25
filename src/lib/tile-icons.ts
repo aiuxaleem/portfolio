@@ -28,6 +28,14 @@ const BY_TITLE: Record<string, string> = {
   'Tokens first, in Claude Design': 'swatch-book',
   'Components and templates on top': 'layout-grid',
   'Publish it for people and agents': 'send',
+  /* My Design Process: the three rules of the loop and what has not changed (lib/design-process.ts). */
+  'A person approves every phase': 'clipboard-check',
+  'Below the bar, the work goes back': 'refresh-cw',
+  'Lessons go back into the context doc': 'file-text',
+  'People first': 'users',
+  'The problem comes first': 'target',
+  'Accessibility is the floor': 'accessibility',
+  'The laws of UX still apply': 'landmark',
   /* What a skill is (pages/claude-skills.astro). */
   'A folder with one required file': 'folder',
   'Claude reads the description first': 'eye',

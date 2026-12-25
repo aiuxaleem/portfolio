@@ -12,7 +12,7 @@ import { serve, launch, arg } from '../lib.mjs';
 const given = arg('origin', '');
 const server = given ? null : await serve('dist', 4494);
 const origin = given || 'http://127.0.0.1:4494';
-const routesArg = arg('routes', '/job,/clients,/work,/case-studies,/my-design-systems,/work-log'), sizesArg = arg('sizes', '1440x900,1280x720,1024x768,768x1024,390x844,320x640');
+const routesArg = arg('routes', '/job,/clients,/work,/case-studies,/my-design-systems,/work-log,/design-process'), sizesArg = arg('sizes', '1440x900,1280x720,1024x768,768x1024,390x844,320x640');
 const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 const browser = await launch();

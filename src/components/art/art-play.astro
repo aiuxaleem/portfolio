@@ -1,0 +1,10 @@
+---
+/* The script that plays a drawing (islands/art-play.ts), as a component of its own, so that every component that shows a
+   drawing (art/section-art.astro, design-process/deliverable-card.astro) shares one script entry. Two components that each
+   import the island make the build move it to a file of its own, and every page that had it inline then pays a request for
+   it: 14 existing pages did, in the first build of /design-process (L-146). A page gets the script once, however many
+   drawings it holds. */
+---
+<script>
+  import '../islands/art-play';
+</script>

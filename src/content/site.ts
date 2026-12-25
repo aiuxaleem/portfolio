@@ -45,6 +45,9 @@ export const site = {
     { key: 'recent-work', label: 'Work', icon: 'layout-grid', children: [
       { key: 'work', label: 'My Projects', href: '/work', blurb: 'What I am building and what has shipped', icon: 'briefcase' },
       { key: 'case-studies', label: 'My Case Studies', href: '/case-studies', blurb: 'How the work was designed, and what changed', icon: 'book-open' },
+      /* My Design Process (owner request, 25 December 2026, L-146): one of Work's pages in the phone menu, the footer and the
+         sitemap; in the header's Work card it is the featured item, in place of the first case study (layout/site-header.astro). */
+      { key: 'design-process', label: 'My Design Process', href: '/design-process', blurb: 'Six phases, seven deliverables, for people and AI agents', icon: 'workflow' },
       { key: 'work-log', label: 'My Work Log', href: '/work-log', blurb: 'Every piece of work I have done at Colaberry, in one list', icon: 'list-checks' },
       { key: 'my-design-systems', label: 'My Design Systems', href: '/my-design-systems', blurb: 'The systems I built, and how to build with them', icon: 'swatch-book' },
       { key: 'skills', label: 'My Claude Skills', href: '/skills', blurb: 'The skills I built, and how to use them', icon: 'skill-mark' },
@@ -78,7 +81,7 @@ export const site = {
   cta: { label: "Let's talk", href: '/contact' },
   /** The footer's columns: every page a visitor may look for, grouped the way the header groups them. */
   footer: [
-    { label: 'Work', links: [{ label: 'My Projects', href: '/work' }, { label: 'My Case Studies', href: '/case-studies' }, { label: 'My Work Log', href: '/work-log' }, { label: 'My Design Systems', href: '/my-design-systems' }, { label: 'My Claude Skills', href: '/skills' }, { label: 'Services', href: '/services' }] },
+    { label: 'Work', links: [{ label: 'My Projects', href: '/work' }, { label: 'My Case Studies', href: '/case-studies' }, { label: 'My Design Process', href: '/design-process' }, { label: 'My Work Log', href: '/work-log' }, { label: 'My Design Systems', href: '/my-design-systems' }, { label: 'My Claude Skills', href: '/skills' }, { label: 'Services', href: '/services' }] },
     { label: 'Writing', links: [{ label: 'Blog', href: '/blog' }, { label: 'Posts', href: '/posts' }, { label: 'Articles', href: '/articles' }, { label: 'Videos', href: '/videos' }] },
     { label: 'Resources', links: [{ label: 'UX Library', href: '/resources' }, { label: 'AI tools', href: '/ai-tools' }, { label: 'Public Design Systems', href: '/design-systems' }, { label: 'Claude Skills Directory', href: '/claude-skills' }, { label: 'Latest Skills', href: '/latest-skills' }] },
     { label: 'About', links: [{ label: 'About me', href: '/about' }, { label: 'Resume', href: '/resume' }, { label: 'Now', href: '/now' }, { label: "Let's talk", href: '/contact' }, { label: 'Sitemap', href: '/sitemap' }, { label: 'For hiring managers', href: SITE_LINKS.job }, { label: 'For clients', href: SITE_LINKS.clients }] },
@@ -119,6 +122,7 @@ export function currentKey(pathname: string, legacy = parity): string {
   if (p === '/claude-skills') return 'claude-skills';
   if (p === '/latest-skills') return 'latest-skills';
   if (p === '/work-log') return 'work-log';
+  if (p === '/design-process') return 'design-process';
   if (p === '/my-design-systems') return 'my-design-systems';
   if (p === '/design-systems') return 'design-systems';
   if (p === '/contact') return 'contact';

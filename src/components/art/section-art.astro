@@ -9,6 +9,7 @@
 import '../../styles/art.css';
 import type { ImageMetadata } from 'astro';
 import FittedImage from '../ui/fitted-image.astro';
+import ArtPlay from './art-play.astro';
 import { SECTION_SCENES, type SectionSceneName } from './section-scenes';
 
 /* under: the strip sits under the words of a head held beside its content (landing/landing-section.astro `split`), where
@@ -25,9 +26,7 @@ const glow = [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 4;
     : <svg viewBox="0 0 480 200" width="480" height="200" focusable="false" set:html={SECTION_SCENES[name]} />}
 </div>
 
-<script>
-  import '../islands/art-play';
-</script>
+<ArtPlay />
 
 <style>
   .section-art { display: none; padding: var(--space-4) var(--space-5); }

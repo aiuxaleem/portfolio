@@ -56,6 +56,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     line('Videos', '/videos', 'recordings on designing AI products people can trust'),
     line('UX Library', '/resources', 'tools, references and reading for AI product design, with my own workflows and skills'),
     line('AI tools', '/ai-tools', 'AI tools for product designers, grouped by what they help with'),
+    line('My Design Process', '/design-process', 'how I design AI products: six design-thinking phases, the seven deliverables each one hands over (intent map, context doc, behaviour spec, design system, working prototype, AI evals, decision log) and the loops that send work back'),
     line('My Work Log', '/work-log', 'every piece of design, product and AI work I have done at Colaberry, curated from the team task tracker: searchable by area and status, with the product and the quarter'),
     line('My Design Systems', '/my-design-systems', 'the design systems I built in Claude Design for people and AI agents: what is inside each, and how to build with it in a Claude chat'),
     line('My Claude Skills', '/skills', 'the Claude skills I built, each with what it does, what to say to start it, and how to install it'),

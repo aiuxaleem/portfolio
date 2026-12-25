@@ -588,6 +588,58 @@ export const DIAGRAMS = {
     <rect class="pa-card" x="184" y="196" width="128" height="64" rx="12"/><text class="pa-mono" x="198" y="220">12 rounds</text><text class="pa-label" x="198" y="244">Review</text>
     <rect class="pa-fill" x="24" y="196" width="128" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">v18</text><text class="pa-label pa-num" x="38" y="244">Approved</text>`,
   },
+  /* The seven deliverables of /design-process (L-146): the six documents written around the design system, each with the
+     document it replaces in mono, and the system, the one they are all written against, lit in the middle where their
+     lines end. Not offered to the editors: it belongs to that page. */
+  deliverablesHub: {
+    viewBox: '0 0 688 296',
+    label: 'Seven deliverables, each written for two readers, the team and the AI. Around the design system, which was a UI kit: the intent map, which was a journey map; the context doc, which was a research deck; the behaviour spec, which was a copy doc; the working prototype, which was wireframes; the AI evals, which are new; and the decision log, which was meeting notes. Every one of the six is written against the design system, and what it settles goes back into the system.',
+    flow: ['M108 72H200C228 72 228 160 256 160H344', 'M108 160H344', 'M108 248H200C228 248 228 160 256 160H344', 'M580 72H488C460 72 460 160 432 160H344', 'M580 160H344', 'M580 248H488C460 248 460 160 432 160H344'],
+    tall: { note: ['two readers each:', 'the team and the AI'], rows: [{ group: [{ m: 'was journey map', l: 'Intent map' }, { m: 'was research deck', l: 'Context doc' }, { m: 'was copy doc', l: 'Behaviour spec' }, { m: 'was wireframes', l: 'Working prototype' }, { m: 'new', l: 'AI evals' }, { m: 'was meeting notes', l: 'Decision log' }] }, { k: 'fill', m: 'was UI kit', l: 'Design system' }] },
+    svg: `
+    <text class="pa-mono" x="16" y="22">two readers each: the team and the AI</text>
+    <path class="pa-stroke" d="M206 72C228 72 228 160 250 160"/>
+    <path class="pa-stroke" d="M206 160H250M246 156l4 4-4 4"/>
+    <path class="pa-stroke" d="M206 248C228 248 228 160 250 160"/>
+    <path class="pa-stroke" d="M482 72C460 72 460 160 438 160"/>
+    <path class="pa-stroke" d="M482 160H438M442 156l-4 4 4 4"/>
+    <path class="pa-stroke" d="M482 248C460 248 460 160 438 160"/>
+    ${DOTS}
+    <rect class="pa-card" x="16" y="40" width="184" height="64" rx="12"/><text class="pa-mono" x="30" y="64">was journey map</text><text class="pa-label" x="30" y="88">Intent map</text>
+    <rect class="pa-card" x="16" y="128" width="184" height="64" rx="12"/><text class="pa-mono" x="30" y="152">was research deck</text><text class="pa-label" x="30" y="176">Context doc</text>
+    <rect class="pa-card" x="16" y="216" width="184" height="64" rx="12"/><text class="pa-mono" x="30" y="240">was copy doc</text><text class="pa-label" x="30" y="264">Behaviour spec</text>
+    <rect class="pa-fill" x="256" y="128" width="176" height="64" rx="12"/><text class="pa-mono pa-num" x="270" y="152">was UI kit</text><text class="pa-label pa-num" x="270" y="176">Design system</text>
+    <rect class="pa-card" x="488" y="40" width="184" height="64" rx="12"/><text class="pa-mono" x="502" y="64">was wireframes</text><text class="pa-label" x="502" y="88">Working prototype</text>
+    <rect class="pa-card" x="488" y="128" width="184" height="64" rx="12"/><text class="pa-mono" x="502" y="152">new</text><text class="pa-label" x="502" y="176">AI evals</text>
+    <rect class="pa-card" x="488" y="216" width="184" height="64" rx="12"/><text class="pa-mono" x="502" y="240">was meeting notes</text><text class="pa-label" x="502" y="264">Decision log</text>`,
+  },
+  /* The process of /design-process (L-146): the six design-thinking phases of lib/process.ts in two rows that read left to
+     right and back, each with what it hands over in mono, the test's return to the prototype and the lessons' return to
+     the context doc dashed, and Implement, the phase that sends work live, lit. */
+  aiEraProcess: {
+    viewBox: '0 0 632 324',
+    label: 'My design process in six phases, each with what it hands over: Empathise, the intent map; Define, the context doc; Ideate, the behaviour spec; Prototype, the design system and a working prototype; Test, the AI evals; Implement, the decision log. A person approves every phase. Below the bar, Test sends the work back to Prototype, and the lessons of each project go back into the context doc at Define.',
+    flow: ['M108 72H524V228H108', 'M316 266C316 300 524 300 524 270', 'M108 190C108 150 316 150 316 114'],
+    tall: { note: ['a person approves every phase'], rows: [{ m: 'intent map', l: 'Empathise' }, { m: 'context doc', l: 'Define' }, { m: 'behaviour spec', l: 'Ideate' }, { m: 'system, prototype', l: 'Prototype' }, { m: 'AI evals', l: 'Test' }, { k: 'fill', m: 'decision log', l: 'Implement' }], loops: [{ from: 5, to: 1, label: 'lessons' }, { from: 4, to: 3, label: 'below the bar' }] },
+    svg: `
+    <text class="pa-mono" x="24" y="22">a person approves every phase</text>
+    <path class="pa-stroke" d="M198 72H226M222 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M406 72H434M430 68l4 4-4 4"/>
+    <path class="pa-stroke" d="M524 110V190M520 186l4 4 4-4"/>
+    <path class="pa-stroke" d="M434 228H406M410 224l-4 4 4 4"/>
+    <path class="pa-stroke" d="M226 228H198M202 224l-4 4 4 4"/>
+    <path class="pa-accent pa-loop" d="M316 266C316 300 524 300 524 270"/><path class="pa-accent" d="M518 272l6-6 6 6"/>
+    <text class="pa-mono" x="420" y="312" text-anchor="middle">below the bar</text>
+    <path class="pa-accent pa-loop" d="M108 190C108 150 316 150 316 114"/><path class="pa-accent" d="M310 116l6-6 6 6"/>
+    <text class="pa-mono" x="124" y="140">lessons</text>
+    ${DOTS}
+    <rect class="pa-card" x="24" y="40" width="168" height="64" rx="12"/><text class="pa-mono" x="38" y="64">intent map</text><text class="pa-label" x="38" y="88">Empathise</text>
+    <rect class="pa-card" x="232" y="40" width="168" height="64" rx="12"/><text class="pa-mono" x="246" y="64">context doc</text><text class="pa-label" x="246" y="88">Define</text>
+    <rect class="pa-card" x="440" y="40" width="168" height="64" rx="12"/><text class="pa-mono" x="454" y="64">behaviour spec</text><text class="pa-label" x="454" y="88">Ideate</text>
+    <rect class="pa-card" x="440" y="196" width="168" height="64" rx="12"/><text class="pa-mono" x="454" y="220">system, prototype</text><text class="pa-label" x="454" y="244">Prototype</text>
+    <rect class="pa-card" x="232" y="196" width="168" height="64" rx="12"/><text class="pa-mono" x="246" y="220">AI evals</text><text class="pa-label" x="246" y="244">Test</text>
+    <rect class="pa-fill" x="24" y="196" width="168" height="64" rx="12"/><text class="pa-mono pa-num" x="38" y="220">decision log</text><text class="pa-label pa-num" x="38" y="244">Implement</text>`,
+  },
 } as const;
 
 export type DiagramName = keyof typeof DIAGRAMS;

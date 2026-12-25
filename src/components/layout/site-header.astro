@@ -3,7 +3,7 @@
    holds one rounded, frosted bar floating a step below the top edge and inside the page's column (the island). In it: the
    logo; beside it the website the reader is on, which opens the three websites (site-picker.astro, folded in from the strip
    that sat above the header until L-131); the primary nav, whose groups each open one wide panel under the island (the
-   group's pages as icon tiles and, on the full portfolio, a featured item: the first case study, the newest blog post, the
+   group's pages as icon tiles and, on the full portfolio, a featured item: My Design Process, the newest blog post, the
    availability line); display settings; the call to action; and the phone menu, a sheet of tiles grouped under small labels,
    with nothing folded. Behaviour lives in islands/site-chrome.ts.
    Geometry: the band is exactly --header-height tall, the island that height less its inset above, so everything that keeps
@@ -17,7 +17,7 @@ import { site, legacyChrome, parity, currentKey, isGroup, availabilityLine, type
 import { siteOf, subCurrentKey, SUB_SITES } from '../../lib/sites';
 import { chrome, arNav } from '../../i18n/chrome';
 import { languageCounterpart } from '../../lib/seo';
-import { listedCaseStudies } from '../../lib/case-studies';
+import { designProcess } from '../../lib/design-process';
 import { listedPosts, postUrl } from '../../lib/posts';
 import { navIcon } from './nav-icons';
 
@@ -47,12 +47,14 @@ const langHref = altLangHref || counterpart || (ar ? '/' : '/ar');
 const linkStyle = 'display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--tap-target); min-inline-size: var(--tap-target); padding-inline: var(--space-3); white-space: nowrap; font-size: var(--text-body-sm); font-weight: var(--weight-medium); color: var(--text-body); text-decoration: none; transition: color var(--duration-base) var(--ease-out);';
 
 /* Each group's featured item on the full portfolio (L-131): content the site already has, never written for the menu. */
-type Feature = { over: string; title: string; text?: string; href: string; cta: string };
+type Feature = { over: string; title: string; text?: string; href: string; cta: string; /** The page of the group it stands for: drawn as the card, so not as a tile as well. */ page?: string };
 const features: Record<string, Feature> = {};
 if (!ar && !parity && !subSite) {
-  const [cs] = (await listedCaseStudies()).filter(e => !e.data.fixture);
   const [post] = (await listedPosts()).filter(p => !p.data.fixture);
-  if (cs) features['recent-work'] = { over: 'Featured case study', title: cs.data.title, text: cs.data.lead, href: `/case-studies/${cs.id}`, cta: 'Read the case study' };
+  /* Work's featured item is a page of the group itself (owner request, 25 December 2026, L-146: "show it under Work, instead of
+     Featured case study show this page"): My Design Process, in the words of its own page. */
+  const process = nav.filter(isGroup).flatMap(g => g.children).find(c => c.key === 'design-process');
+  if (process) features['recent-work'] = { page: process.key, over: process.label, title: designProcess.feature.title, text: designProcess.feature.text, href: process.href, cta: designProcess.feature.cta };
   if (post) features['my-resources'] = { over: 'Newest on the blog', title: post.data.title, text: post.data.excerpt, href: postUrl(post), cta: 'Read the post' };
   /* Where and when he works, in the words of the site's footer (i18n/chrome.ts), and the way to reach him: the Resume tile
      beside it already offers the resume (judge, L-131). */
@@ -66,7 +68,9 @@ const grouped = nav.filter(isGroup);
 const resumeTile = sub !== 'clients' && !menuHasResume;
 /* In a card with a featured item, a last page left alone on its row (Services in Work) becomes the card's foot, across the
    whole card, so neither half of a row is left empty (judge, L-131). */
-const footOf = (n: { key: string; children: NavItem[] }) => features[n.key] && n.children.length > 3 && n.children.length % 2 === 1 ? n.children[n.children.length - 1] : undefined;
+/* A group's tiles: its pages, less the one its featured item already stands for. */
+const tilesOf = (n: { key: string; children: NavItem[] }) => n.children.filter(c => c.key !== features[n.key]?.page);
+const footOf = (n: { key: string; children: NavItem[] }) => { const tiles = tilesOf(n); return features[n.key] && tiles.length > 3 && tiles.length % 2 === 1 ? tiles[tiles.length - 1] : undefined; };
 ---
 <a href="#main" class="skip-link" style="position: fixed; inset-block-start: var(--space-4); inset-inline-start: var(--space-4); z-index: var(--z-toast); padding: var(--space-3) var(--space-5); border-radius: var(--radius-pill); background: var(--action-ink); color: var(--surface-card); font-weight: var(--weight-semibold); font-size: var(--text-body-sm); text-decoration: none; transform: translateY(-200%); transition: transform var(--duration-fast) var(--ease-out);">{t.skip}</a>
 <div aria-hidden="true" style="block-size: var(--header-height);"></div>
@@ -88,11 +92,11 @@ const footOf = (n: { key: string; children: NavItem[] }) => features[n.key] && n
               <div id={`nav-${n.key}`} class="nav-panel" data-nav-panel>
                 <div class="nav-panel-card" data-feature={features[n.key] ? '' : undefined}>
                   {/* A card of four or more pages is two columns wide (L-125), so the pointer and the eye travel less far. */}
-                  <ul class="nav-panel-list" role="list" data-cols={n.children.length > 3 ? '2' : undefined}>
-                    {n.children.filter(c => c !== footOf(n)).map(c => <li><a href={c.href} class="nav-panel-link" aria-current={c.key === current ? 'page' : undefined}><span class="nav-panel-icon" aria-hidden="true" set:html={navIcon(c.icon)} /><span class="nav-panel-text"><span class="nav-panel-label">{c.label}</span>{c.blurb && <span class="nav-panel-blurb">{c.blurb}</span>}</span></a></li>)}
+                  <ul class="nav-panel-list" role="list" data-cols={tilesOf(n).length > 3 ? '2' : undefined}>
+                    {tilesOf(n).filter(c => c !== footOf(n)).map(c => <li><a href={c.href} class="nav-panel-link" aria-current={c.key === current ? 'page' : undefined}><span class="nav-panel-icon" aria-hidden="true" set:html={navIcon(c.icon)} /><span class="nav-panel-text"><span class="nav-panel-label">{c.label}</span>{c.blurb && <span class="nav-panel-blurb">{c.blurb}</span>}</span></a></li>)}
                   </ul>
                   {features[n.key] && (() => { const f = features[n.key]; return (
-                    <a href={f.href} class="nav-feature">
+                    <a href={f.href} class="nav-feature" aria-current={f.page && f.page === current ? 'page' : undefined}>
                       <span class="nav-feature-over">{f.over}</span>
                       <span class="nav-feature-title">{f.title}</span>
                       {f.text && <span class="nav-feature-text">{f.text}</span>}
@@ -242,6 +246,8 @@ const footOf = (n: { key: string; children: NavItem[] }) => features[n.key] && n
   .nav-feature-cta { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-link); }
   .nav-feature-cta > svg { flex: none; transition: translate var(--duration-spring-pop) var(--ease-spring-pop); }
   .nav-feature:focus-visible { box-shadow: inset 0 0 0 1px var(--border-interactive); }
+  /* The featured item is the page being read (My Design Process, L-146): the tiles' own mark for the current page. */
+  .nav-feature[aria-current="page"] { background: var(--action-ghost-hover); box-shadow: inset 0 0 0 1px var(--border-interactive); }
   .nav-feature:focus-visible .nav-feature-cta > svg { translate: var(--space-1) 0; }
   [dir="rtl"] .nav-feature-cta > svg { scale: -1 1; }
 
@@ -302,6 +308,7 @@ const footOf = (n: { key: string; children: NavItem[] }) => features[n.key] && n
     .nav-panel-link:hover { background: var(--action-ghost-hover); }
     .nav-panel-link:hover .nav-panel-icon { color: var(--text-link); }
     .nav-feature:hover { background: var(--action-ghost-hover); box-shadow: inset 0 0 0 1px var(--border-default); }
+    .nav-feature[aria-current="page"]:hover { box-shadow: inset 0 0 0 1px var(--border-interactive); }
     .nav-feature:hover .nav-feature-cta > svg { translate: var(--space-1) 0; }
     .menu-nav-child:not([aria-current="page"]):hover { background: var(--action-ghost-hover); }
   }

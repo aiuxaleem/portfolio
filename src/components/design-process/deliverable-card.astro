@@ -1,0 +1,121 @@
+---
+/* One deliverable of /design-process (L-146): the document a phase hands over, shown so the shift reads at a glance. Its
+   drawing; the document it replaces as a badge over its name ("Was: Journey map"), or "New"; what it is in one line; why it
+   changed; what is in it; the step of the process it is made in (a link to that step on the page); and a page that shows
+   it in real work. The design system, the one the others are written against, is the ink card (`hub`), as on Home.
+   Layout by the room the list has (the page wraps the list in [data-cq]): one column up to 899 px (the drawing, the words,
+   what is in it; on a phone the list is a sideways row), and from 900 px two: the words, and beside them the drawing over
+   what is in it.
+   The drawing is decorative (aria-hidden); with motion on it settles and draws once when the card comes into view and
+   again when the card is pointed at or focused (islands/art-play.ts through the .section-art class; art/art-play.astro
+   holds the script, shared with the section drawings).
+   States: the content is fixed, so there is no loading or empty state. Partial: no replaced document, no tag, no drawing,
+   no step link (the phase is then shown as words), no proof link, no list. All on /_states-home with the stress content. */
+import '../../styles/art.css';
+import Button from '../ui/button.astro';
+import ArtPlay from '../art/art-play.astro';
+import { designProcess, type Deliverable } from '../../lib/design-process';
+import { DELIVERABLE_ART } from './deliverable-art';
+import { PHASE_ICONS } from '../home/process-art';
+
+interface Props {
+  item: Deliverable;
+  /** Its place in the list, from 0. */
+  index: number;
+  /** The step it is made in: where its link goes, and the step's title for a screen reader. Left out, the phase is words. */
+  step?: { href: string; title: string };
+  /** 3 on the page, where the list sits under an h2. */
+  level?: 3 | 4;
+  /** On /_states: the id made unique. */
+  fixture?: string;
+}
+const { item, index, step, level = 3, fixture } = Astro.props;
+const t = designProcess.deliverables;
+const id = fixture ? `${item.id}-${fixture}` : item.id;
+const Name = `h${level}` as any;
+const Sub = `h${level + 1}` as any;
+const num = (n: number) => String(n).padStart(2, '0');
+const phaseIcon = PHASE_ICONS[item.phase] ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PHASE_ICONS[item.phase]}</svg>` : '';
+---
+<article id={id} class:list={['dv', item.hub && 'cory-ink dv-hub']} aria-labelledby={`${id}-name`}>
+  {item.art && <div class="art-canvas section-art dv-art" aria-hidden="true" data-glow={index % 4}><svg viewBox="0 0 240 100" width="240" height="100" focusable="false" set:html={DELIVERABLE_ART[item.art]} /></div>}
+  <div class="dv-main">
+    <p class="dv-meta"><bdi class="dv-num" aria-hidden="true">{num(index + 1)}</bdi>{item.was && <span class="ui-badge dv-was">{t.wasLabel}: {item.was}</span>}{item.tag && <span class="ui-badge dv-tag" data-tone="brand">{item.tag}</span>}</p>
+    <Name id={`${id}-name`} class="dv-name">{item.name}</Name>
+    <p class="dv-line">{item.line}</p>
+    <p class="dv-body">{item.body}</p>
+    <div class="dv-foot">
+      {step
+        ? <a class="ui-chip dv-made" href={step.href}><span class="dv-made-icon" set:html={phaseIcon} /><span><span class="cory-visually-hidden">{t.madeLabel} </span>{item.phase}<span aria-hidden="true">{'\u00A0· '}</span><span class="cory-visually-hidden">, </span>step{'\u00A0'}{num(item.step)}<span class="cory-visually-hidden">: {step.title}</span></span></a>
+        : <span class="ui-badge dv-phase"><span class="cory-visually-hidden">{t.madeLabel} </span>{item.phase}</span>}
+      {item.proof && <Button variant="ghost" size="sm" href={item.proof.href}>In practice: {item.proof.label}</Button>}
+    </div>
+  </div>
+  {item.inside.length > 0 && (
+    <div class="dv-inside">
+      <Sub class="dv-inside-label">{t.insideLabel}</Sub>
+      <ul class="dv-list" role="list">{item.inside.map(line => <li>{line}</li>)}</ul>
+    </div>
+  )}
+</article>
+
+<ArtPlay />
+
+<style>
+  .dv { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; block-size: 100%; padding: var(--space-5); border-radius: var(--radius-xl); background: var(--surface-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); min-inline-size: 0; scroll-margin-block-start: var(--space-4); }
+  .dv-art { display: grid; place-items: center; padding: var(--space-3); min-inline-size: 0; }
+  .dv-art > svg { inline-size: 100%; max-inline-size: 15rem; block-size: auto; aspect-ratio: 12 / 5; }
+  .dv-main { display: grid; gap: var(--space-3); align-content: start; min-inline-size: 0; }
+  .dv-meta { margin: 0; max-inline-size: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-inline-size: 0; }
+  .dv-num { font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-subtle); }
+  .dv-name { margin: 0; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-h3); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight); color: var(--text-strong); overflow-wrap: anywhere; }
+  .dv-line { margin: 0; max-inline-size: var(--measure-body); font-size: var(--text-body-lg); font-weight: var(--weight-semibold); line-height: var(--leading-snug); color: var(--text-strong); overflow-wrap: anywhere; text-wrap: pretty; }
+  .dv-body { margin: 0; max-inline-size: var(--measure-body); line-height: var(--leading-relaxed); color: var(--text-body); overflow-wrap: anywhere; }
+  .dv-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); min-inline-size: 0; }
+  .dv-made { text-decoration: none; }
+  .dv-made-icon { display: inline-flex; flex-shrink: 0; color: var(--text-link); }
+  .dv-foot :global(.ui-button-ghost) { text-align: start; }
+  .dv-inside { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-sunken); border: 1px solid var(--border-subtle); min-inline-size: 0; }
+  .dv-inside-label { margin: 0; font-size: var(--text-caption); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-subtle); }
+  .dv-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+  .dv-list > li { position: relative; padding-inline-start: var(--space-5); font-size: var(--text-body-sm); line-height: var(--leading-normal); color: var(--text-body); overflow-wrap: anywhere; }
+  .dv-list > li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.55em; inline-size: var(--space-2); block-size: var(--space-2); border-radius: var(--radius-pill); background: var(--text-link); }
+  /* From 600 px of list the card has more padding. */
+  @container (min-width: 600px) { .dv { padding: var(--space-6); } }
+  /* From 900 px a card is two columns: the words, and beside them the drawing over what is in it. The panel fills its
+     column to the card's foot, so in a list of cards held to one height (the stack on /design-process) every panel ends on
+     the same line. */
+  @container (min-width: 900px) {
+    .dv { grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); grid-template-areas: "main art" "main inside"; grid-template-rows: auto 1fr; column-gap: var(--space-10); row-gap: var(--space-4); padding: var(--space-8); }
+    .dv-art { grid-area: art; }
+    .dv-main { grid-area: main; }
+    .dv-inside { grid-area: inside; }
+    .dv:not(:has(> .dv-art)) { grid-template-areas: "main inside"; grid-template-rows: auto; }
+    .dv:not(:has(> .dv-inside)) { grid-template-areas: "main art"; grid-template-rows: auto; }
+    .dv:not(:has(> .dv-art)):not(:has(> .dv-inside)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; }
+  }
+  /* The design system: the ink card, in the on-ink tokens (as Home's Process draws its hub). */
+  .dv.dv-hub { background: var(--gradient-ink); border-color: var(--on-ink-border); box-shadow: var(--shadow-md); border-radius: var(--radius-xl); }
+  .dv-hub .dv-num { color: var(--on-ink-muted); }
+  .dv-hub .dv-name, .dv-hub .dv-line { color: var(--on-ink-strong); }
+  .dv-hub .dv-body, .dv-hub .dv-list > li { color: var(--on-ink-body); }
+  .dv-hub .dv-inside-label { color: var(--on-ink-muted); }
+  .dv-hub .dv-inside { background: var(--on-ink-fill); border-color: var(--on-ink-border); }
+  .dv-hub .dv-list > li::before { background: var(--on-ink-link); }
+  .dv-hub :is(.dv-was, .dv-tag, .dv-phase) { background: var(--on-ink-fill-hover); color: var(--on-ink-strong); }
+  .dv-hub .dv-made { background: var(--on-ink-fill); box-shadow: inset 0 0 0 1px var(--on-ink-border-strong); color: var(--on-ink-strong); }
+  .dv-hub .dv-made:focus-visible { background: var(--on-ink-fill-hover); outline-color: var(--on-ink-strong); }
+  .dv-hub .dv-made-icon { color: var(--on-ink-link); }
+  .dv-hub .dv-foot :global(.ui-button-ghost), .dv-hub .dv-foot :global(.ui-button-ghost:focus-visible) { color: var(--on-ink-link); }
+  @media (hover: hover) {
+    .dv-hub .dv-made:hover { background: var(--on-ink-fill-hover); }
+    .dv-hub .dv-foot :global(.ui-button-ghost:hover) { color: var(--on-ink-link); }
+  }
+  .dv-hub .dv-art :global(.pa-card) { fill: var(--on-ink-fill); stroke: var(--on-ink-border-strong); }
+  .dv-hub .dv-art :global(.pa-fill), .dv-hub .dv-art :global(.pa-link) { fill: var(--on-ink-link); }
+  .dv-hub .dv-art :global(.pa-soft) { fill: var(--on-ink-fill-hover); }
+  .dv-hub .dv-art :global(.pa-edge), .dv-hub .dv-art :global(.pa-stroke) { stroke: var(--on-ink-border-strong); }
+  .dv-hub .dv-art :global(.pa-line) { stroke: var(--on-ink-muted); }
+  .dv-hub .dv-art :global(.pa-title) { stroke: var(--on-ink-strong); }
+  .dv-hub .dv-art :global(.pa-accent) { stroke: var(--on-ink-link); }
+</style>

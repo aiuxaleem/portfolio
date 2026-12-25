@@ -1,0 +1,95 @@
+---
+/* /design-process: Work > My Design Process (owner request, 25 December 2026, L-146). His design process for the AI era: the
+   six design-thinking phases he already works in (lib/process.ts), and what each one now hands over. The words are in
+   lib/design-process.ts. Top to bottom:
+   1. The first screen: what the page is, the two actions, and the counts under it.
+   2. The deliverables: the seven documents drawn around the design system (a live diagram), then each one as a card: what
+      it replaces, what it is, what is in it, the step it is made in and a page that shows it in real work.
+   3. How the work moves: the six phases with what each hands over and the two loops (a live diagram), then the three
+      rules behind it.
+   4. Step by step: Home's Process timeline, the same eight steps, with a head of its own.
+   5. What has not changed, so the page does not read as "everything is new".
+   6. Three case studies where the process is written up, then the call. */
+import PageLayout from '../layouts/page-layout.astro';
+import LandingHero from '../components/landing/landing-hero.astro';
+import Diagram from '../components/content/diagram.astro';
+import DeliverableCard from '../components/design-process/deliverable-card.astro';
+import Process from '../components/home/process.astro';
+import CaseCard from '../components/cards/case-card.astro';
+import TileIcon from '../components/ui/tile-icon.astro';
+import ContactBlock from '../components/profile/contact-block.astro';
+import { tileIcon } from '../lib/tile-icons';
+import { collectionLd } from '../lib/seo';
+import { designProcess as dp, deliverables } from '../lib/design-process';
+import { processSteps } from '../lib/process';
+import { listedCaseStudies } from '../lib/case-studies';
+
+const num = (i: number) => String(i + 1).padStart(2, '0');
+/* The counts under the hero, taken from the lists themselves. */
+const phases = new Set(processSteps.map(s => s.phase)).size;
+const changed = deliverables.filter(d => d.was).length, fresh = deliverables.length - changed;
+const word = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
+/* The case studies named in lib/design-process.ts, in that order; one that is no longer listed is left out. */
+const cases = await listedCaseStudies();
+const proof = dp.proof.slugs.map(slug => cases.find(c => c.id === slug)).filter(c => !!c);
+---
+<PageLayout hideCta title="My Design Process · Aleem | AIUX" description="How Mohammad Abdul Aleem designs AI products: six design-thinking phases, seven deliverables written for people and AI agents, and the loops between them." page="design-process" bg="grid" mainStyle="outline: none; overflow: clip;" jsonLd={[collectionLd('My design process: the deliverables', dp.href, deliverables.map(d => ({ name: d.name, url: `${dp.href}#${d.id}` })))]}>
+  <LandingHero id="dp" overline={dp.hero.overline} overlineShort={dp.hero.overlineShort} status={dp.hero.status} title={dp.hero.title} accent={dp.hero.accent} lead={dp.hero.lead} primary={{ label: 'See the deliverables', href: '#deliverables' }} secondary={{ label: 'Follow the steps', href: '#process' }}>
+    <dl slot="aside" class="lp-facts">
+      <div><dt>Phases</dt><dd>{phases}, from design thinking</dd></div>
+      <div><dt>Deliverables</dt><dd>{deliverables.length}: {word(changed)} changed, {word(fresh)} new</dd></div>
+      <div><dt>Written for</dt><dd>The team and the AI agent</dd></div>
+      <div><dt>Made with</dt><dd>Claude Design and Claude Code</dd></div>
+    </dl>
+  </LandingHero>
+
+  <section id="deliverables" class="page-section" data-surface="card" aria-labelledby="deliverables-title">
+    <div class="cory-container" style="display: grid; gap: var(--space-8);">
+      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">{dp.deliverables.overline}</p><h2 id="deliverables-title" class="page-h2">{dp.deliverables.title}</h2><p class="project-filter-count">{dp.deliverables.lead}</p></div>
+      <Diagram name="deliverablesHub" caption={dp.deliverables.caption} />
+      <div data-cq><ol class="dp-list" role="list" data-stack-scroll data-stack-limit="0.8" data-scroll-row="Deliverables, scroll sideways for more">{deliverables.map((d, i) => <li><DeliverableCard item={d} index={i} step={{ href: `#process-step-${d.step}`, title: processSteps[d.step - 1].title }} /></li>)}</ol></div>
+      <p class="dp-credit">{dp.deliverables.credit}</p>
+    </div>
+  </section>
+
+  <section id="loop" class="page-section" aria-labelledby="loop-title">
+    <div class="cory-container" style="display: grid; gap: var(--space-8);">
+      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">{dp.loop.overline}</p><h2 id="loop-title" class="page-h2">{dp.loop.title}</h2><p class="project-filter-count">{dp.loop.lead}</p></div>
+      <Diagram name="aiEraProcess" />
+      <div data-cq><ul data-cq-balance role="list" style="display: grid; gap: var(--grid-gap);">{dp.loop.rules.map((r, i) => <li><div class="tile"><div class="tile-top"><TileIcon name={tileIcon(r.title)} /><bdi class="tile-num" aria-hidden="true">{num(i)}</bdi></div><h3>{r.title}</h3><p>{r.body}</p></div></li>)}</ul></div>
+    </div>
+  </section>
+
+  <Process overline={dp.steps.overline} title={dp.steps.title} lead={dp.steps.lead} />
+
+  <section id="unchanged" class="page-section" data-surface="card" aria-labelledby="unchanged-title">
+    <div class="cory-container" style="display: grid; gap: var(--space-8);">
+      <div class="page-section-head"><p class="cory-overline" style="margin: 0;">{dp.same.overline}</p><h2 id="unchanged-title" class="page-h2">{dp.same.title}</h2><p class="project-filter-count">{dp.same.lead}</p></div>
+      <div data-cq><ul data-cq-balance role="list" style="display: grid; gap: var(--grid-gap);">{dp.same.items.map((r, i) => <li><div class="tile"><div class="tile-top"><TileIcon name={tileIcon(r.title)} /><bdi class="tile-num" aria-hidden="true">{num(i)}</bdi></div><h3>{r.title}</h3><p>{r.body}</p></div></li>)}</ul></div>
+    </div>
+  </section>
+
+  {proof.length > 0 && (
+    <section id="in-practice" class="page-section" aria-labelledby="in-practice-title">
+      <div class="cory-container" style="display: grid; gap: var(--space-8);">
+        <div class="page-section-head"><p class="cory-overline" style="margin: 0;">{dp.proof.overline}</p><h2 id="in-practice-title" class="page-h2">{dp.proof.title}</h2><p class="project-filter-count">{dp.proof.lead}</p></div>
+        <div data-cq><ul data-cq-balance role="list" style="display: grid; gap: var(--grid-gap);">{proof.map(c => <li><CaseCard entry={c!} level={3} /></li>)}</ul></div>
+      </div>
+    </section>
+  )}
+
+  <ContactBlock id="contact" overline="Next step" title="Want this process on your product?" lead={"I am open to Senior, Lead and Principal AI Product Designer roles, and to projects where a team needs its design work to be readable by people and by AI agents. Book a 15-\u2060minute call, or send a note."} topic="role" />
+</PageLayout>
+
+<style>
+  .dp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--grid-gap); }
+  .dp-list > li { min-inline-size: 0; }
+  /* As a list down the page (from 520 px of container) the seven cards are one height, so the stack on scroll is a deck of
+     equal cards and no foot of a taller card shows under a shorter one (islands/stack-scroll.ts, L-146). */
+  @container (min-width: 520px) { .dp-list { grid-auto-rows: 1fr; } }
+  .dp-credit { margin: 0; max-inline-size: var(--measure-body); font-size: var(--text-body-sm); line-height: var(--leading-relaxed); color: var(--text-muted); }
+</style>
+
+<script>
+  import '../components/islands/stack-scroll.ts';
+</script>

@@ -988,7 +988,7 @@ async function touchTests() {
     {
       const dev = 'iPhone 15 Pro'; const res = {};
       const ctx = await ctxOf(dev, 'dark', { reducedMotion: 'no-preference' }); const page = await ctx.newPage(); const cdpM = await ctx.newCDPSession(page);
-      for (const p of ['/about', '/work', '/case-studies/colaberry-design-system', '/blog/designing-for-two-users', '/resources']) {
+      for (const p of ['/about', '/work', '/case-studies/colaberry-design-system', '/blog/designing-for-two-users', '/resources', '/design-process']) {
         await go(page, p, 'dark'); await pause(page, 2000);
         for (let i = 0; i < 80; i++) { if (await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 4)) break; await swipe(cdpM, page, 196, 520, 0, -420); await pause(page, 200); }
         const reached = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 4);
@@ -1088,21 +1088,24 @@ async function touchTests() {
     const res = {};
     for (const [label, make] of [['iPhone 15 Pro', () => ctxOf('iPhone 15 Pro', 'dark', { reducedMotion: 'no-preference' })], ['laptop 1280 x 800', () => browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark', reducedMotion: 'no-preference' })]]) {
       const ctx = await make(); const page = await ctx.newPage();
-      for (const p of ['/case-studies', '/my-design-systems', '/skills', '/posts']) { /* /posts: short cards, so a list that must stack (L-99) */
+      /* /posts: short cards, so a list that must stack (L-99). /design-process: the seven deliverables, a list with a share of
+         its own (data-stack-limit, 0.8 at the owner's word, L-146), which must stack on the laptop and is a sideways row on the phone. */
+      for (const p of ['/case-studies', '/my-design-systems', '/skills', '/posts', '/design-process']) {
         await go(page, p, 'dark'); await pause(page, 1500);
         const marked = await page.evaluate(() => document.querySelectorAll('[data-stacking]').length);
         /* Since L-99 (29 November 2026) a list stacks only while its tallest row is at most 45% of the room under the header;
-           a list with a taller row reads as a plain list, and stacking it anyway is a failure, as not stacking a short one is. */
+           a list with a taller row reads as a plain list, and stacking it anyway is a failure, as not stacking a short one is.
+           A list that carries a share of its own (data-stack-limit, never over 1) is held to that share in both directions. */
         const fit = await page.evaluate(() => {
           /* The room as stack-scroll.ts measures it: under the header's foot once the page has scrolled, when the bar of websites
              has slid away. */
           const h = document.querySelector('[data-site-header]');
           let foot = 0; if (h) { const t = getComputedStyle(h).transform; foot = h.getBoundingClientRect().bottom - (t && t !== 'none' ? new DOMMatrixReadOnly(t).m42 : 0); if (h.querySelector('[data-site-switch]')) foot -= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap-target')) || 0; }
           const room = innerHeight - foot;
-          return [...document.querySelectorAll('[data-stack-scroll]')].map(l => { const lis = [...l.children].filter(li => !li.hidden && li.offsetParent); const rows = new Map(); for (const li of lis) { const r = li.getBoundingClientRect(); const k = Math.round(r.top + scrollY); const key = [...rows.keys()].find(x => Math.abs(x - k) < 4) ?? k; rows.set(key, Math.max(rows.get(key) || 0, r.height)); } return { n: lis.length, tallest: Math.round(Math.max(0, ...rows.values())), room: Math.round(room), stacking: l.hasAttribute('data-stacking') }; });
+          return [...document.querySelectorAll('[data-stack-scroll]')].map(l => { const lis = [...l.children].filter(li => !li.hidden && li.offsetParent); const rows = new Map(); for (const li of lis) { const r = li.getBoundingClientRect(); const k = Math.round(r.top + scrollY); const key = [...rows.keys()].find(x => Math.abs(x - k) < 4) ?? k; rows.set(key, Math.max(rows.get(key) || 0, r.height)); } const own = parseFloat(l.dataset.stackLimit || ''); return { n: lis.length, limit: own > 0 ? Math.min(own, 1) : 0.45, tallest: Math.round(Math.max(0, ...rows.values())), room: Math.round(room), stacking: l.hasAttribute('data-stacking') }; });
         });
-        for (const l of fit) if (l.stacking && l.tallest > l.room * 0.45 + 2) fail(`stack on scroll ${label} ${p}: a list stacks with a row ${l.tallest} px tall, over 45% of the ${l.room} px under the header`);
-        if (!marked) { const short = fit.filter(l => l.n >= 4 && l.tallest <= l.room * 0.45); if (short.length) fail(`stack on scroll ${label} ${p}: a list of ${short[0].n} cards with short rows (${short[0].tallest} of ${short[0].room} px) is not stacking`); else note(`stack on scroll ${label} ${p}: no list of four or more short cards (${fit.map(l => `${l.n} cards, tallest row ${l.tallest} of ${l.room} px`).join('; ') || 'none'}): read as a plain list`); continue; }
+        for (const l of fit) if (l.stacking && l.tallest > l.room * l.limit + 2) fail(`stack on scroll ${label} ${p}: a list stacks with a row ${l.tallest} px tall, over ${Math.round(l.limit * 100)}% of the ${l.room} px under the header`);
+        if (!marked) { const short = fit.filter(l => l.n >= 4 && l.tallest <= l.room * l.limit); if (short.length) fail(`stack on scroll ${label} ${p}: a list of ${short[0].n} cards with short rows (${short[0].tallest} of ${short[0].room} px) is not stacking`); else note(`stack on scroll ${label} ${p}: no list of four or more short cards (${fit.map(l => `${l.n} cards, tallest row ${l.tallest} of ${l.room} px`).join('; ') || 'none'}): read as a plain list`); continue; }
         const head = await headerBottom(page);
         let worst = 0, covered = 0, wide = false;
         for (let i = 0; i < 60; i++) {

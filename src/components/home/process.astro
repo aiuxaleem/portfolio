@@ -33,8 +33,11 @@ interface Props {
   title?: string;
   /** null leaves the branch out. */
   branch?: typeof processBranch | null;
+  /** The head's overline and lead on a page other than Home (/design-process, L-146); Home's own by default. */
+  overline?: string;
+  lead?: string;
 }
-const { fixture, steps = processSteps, title = processHead.title, branch = processBranch } = Astro.props;
+const { fixture, steps = processSteps, title = processHead.title, branch = processBranch, overline = processHead.overline, lead = processHead.lead } = Astro.props;
 const id = (s: string) => (fixture ? `${s}-${fixture}` : s);
 const Tag: any = fixture ? 'div' : 'section';
 const num = (i: number) => String(i + 1).padStart(2, '0');
@@ -59,9 +62,9 @@ const routeIcons = [
 <Tag id={id('process')} data-section={fixture ? undefined : ''} data-process="" data-live-flow="" aria-labelledby={fixture ? undefined : id('process-title')} class="pr">
   <div class="cory-container pr-inner">
     <div class="pr-head" data-reveal="">
-      <p class="cory-overline" style="margin: 0px;">{processHead.overline}</p>
+      <p class="cory-overline" style="margin: 0px;">{overline}</p>
       <h2 id={id('process-title')} class="pr-title">{title}</h2>
-      <p class="pr-lead">{processHead.lead}</p>
+      <p class="pr-lead">{lead}</p>
       <SectionArt name="process" />
     </div>
     <div class="pr-cq">
