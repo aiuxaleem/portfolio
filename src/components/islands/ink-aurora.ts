@@ -13,44 +13,50 @@ const WAKE_MS = 4500;
 
 /* Cards only: not icon tiles or buttons, not the hero's stack (it has its own motion), not a frame that holds a picture (it is
    covered), not one card inside another. Every card's size is read before anything is written, so a page with many cards
-   (the fixtures page has dozens) lays out once, not once per card. */
-const found = [...document.querySelectorAll<HTMLElement>(SURFACES)].filter(el => !el.closest('[data-hero-stack], header, footer, dialog') && !el.querySelector('[data-image-box], [data-cover-fallback]'));
-const sizes = new Map(found.map(el => [el, el.getBoundingClientRect()]));
-const cards: HTMLElement[] = [];
-for (const el of found) {
-  const r = sizes.get(el)!;
-  if (r.width < 260 || r.height < 150 || cards.some(c => c.contains(el))) continue;
-  el.setAttribute('data-aurora', 'rest'); cards.push(el);
-}
+   (the fixtures page has dozens) lays out once, not once per card.
+   A card is measured once the page's fonts are in (`document.fonts.ready`), not when this script happens to run. In the
+   fallback face a heading can wrap to one line fewer: the quote card of a case study is 184 px tall and measured 144 px,
+   under the 150 px a card needs, so it got its glows or not by which arrived first, its font or this script (L-147). */
+const setUp = () => {
+  const found = [...document.querySelectorAll<HTMLElement>(SURFACES)].filter(el => !el.closest('[data-hero-stack], header, footer, dialog') && !el.querySelector('[data-image-box], [data-cover-fallback]'));
+  const sizes = new Map(found.map(el => [el, el.getBoundingClientRect()]));
+  const cards: HTMLElement[] = [];
+  for (const el of found) {
+    const r = sizes.get(el)!;
+    if (r.width < 260 || r.height < 150 || cards.some(c => c.contains(el))) continue;
+    el.setAttribute('data-aurora', 'rest'); cards.push(el);
+  }
 
-for (const card of cards) {
-  const layer = document.createElement('span');
-  layer.className = 'ink-aurora'; layer.setAttribute('aria-hidden', 'true');
-  layer.innerHTML = '<i></i><i></i><i></i><i data-follow></i>';
-  const edge = document.createElement('span');
-  edge.className = 'ink-edge'; edge.setAttribute('aria-hidden', 'true'); edge.innerHTML = '<b></b>';
-  card.prepend(layer, edge);
-  const follow = layer.querySelector<HTMLElement>('[data-follow]')!, light = edge.querySelector<HTMLElement>('b')!;
-  /* The paths are written in the card's own width and height, so they cross all of it at any size. */
-  const measure = (r = card.getBoundingClientRect()) => { card.style.setProperty('--aw', `${Math.round(r.width)}px`); card.style.setProperty('--ah', `${Math.round(r.height)}px`); };
-  measure(sizes.get(card)); new ResizeObserver(() => measure()).observe(card);
-  let timer = 0, held = false, frame = 0;
-  const rest = () => { if (!held) card.setAttribute('data-aurora', 'rest'); };
-  const wake = (ms?: number) => { if (reduced.matches) return; clearTimeout(timer); card.setAttribute('data-aurora', 'awake'); if (ms) timer = window.setTimeout(rest, ms); };
+  for (const card of cards) {
+    const layer = document.createElement('span');
+    layer.className = 'ink-aurora'; layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = '<i></i><i></i><i></i><i data-follow></i>';
+    const edge = document.createElement('span');
+    edge.className = 'ink-edge'; edge.setAttribute('aria-hidden', 'true'); edge.innerHTML = '<b></b>';
+    card.prepend(layer, edge);
+    const follow = layer.querySelector<HTMLElement>('[data-follow]')!, light = edge.querySelector<HTMLElement>('b')!;
+    /* The paths are written in the card's own width and height, so they cross all of it at any size. */
+    const measure = (r = card.getBoundingClientRect()) => { card.style.setProperty('--aw', `${Math.round(r.width)}px`); card.style.setProperty('--ah', `${Math.round(r.height)}px`); };
+    measure(sizes.get(card)); new ResizeObserver(() => measure()).observe(card);
+    let timer = 0, held = false, frame = 0;
+    const rest = () => { if (!held) card.setAttribute('data-aurora', 'rest'); };
+    const wake = (ms?: number) => { if (reduced.matches) return; clearTimeout(timer); card.setAttribute('data-aurora', 'awake'); if (ms) timer = window.setTimeout(rest, ms); };
 
-  // Once, when the card comes into view.
-  const seen = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { wake(WAKE_MS); seen.disconnect(); } }, { threshold: 0.35 });
-  seen.observe(card);
+    // Once, when the card comes into view.
+    const seen = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { wake(WAKE_MS); seen.disconnect(); } }, { threshold: 0.35 });
+    seen.observe(card);
 
-  // While the visitor is on it: pointer or keyboard.
-  const hold = () => { held = true; wake(); };
-  const release = () => { held = false; clearTimeout(timer); timer = window.setTimeout(rest, 600); card.removeAttribute('data-aurora-pointer'); light.style.transform = ''; };
-  card.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') hold(); });
-  card.addEventListener('pointerleave', release);
-  card.addEventListener('focusin', hold);
-  card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget as Node)) release(); });
-  card.addEventListener('pointermove', e => {
-    if (reduced.matches || e.pointerType === 'touch' || frame) return;
-    frame = requestAnimationFrame(() => { frame = 0; const r = card.getBoundingClientRect(); const at = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0) translate(-50%, -50%)`; follow.style.transform = at; light.style.transform = at; card.setAttribute('data-aurora-pointer', ''); });
-  });
-}
+    // While the visitor is on it: pointer or keyboard.
+    const hold = () => { held = true; wake(); };
+    const release = () => { held = false; clearTimeout(timer); timer = window.setTimeout(rest, 600); card.removeAttribute('data-aurora-pointer'); light.style.transform = ''; };
+    card.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') hold(); });
+    card.addEventListener('pointerleave', release);
+    card.addEventListener('focusin', hold);
+    card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget as Node)) release(); });
+    card.addEventListener('pointermove', e => {
+      if (reduced.matches || e.pointerType === 'touch' || frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; const r = card.getBoundingClientRect(); const at = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0) translate(-50%, -50%)`; follow.style.transform = at; light.style.transform = at; card.setAttribute('data-aurora-pointer', ''); });
+    });
+  }
+};
+document.fonts.ready.then(setUp);

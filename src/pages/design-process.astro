@@ -48,7 +48,6 @@ const proof = dp.proof.slugs.map(slug => cases.find(c => c.id === slug)).filter(
       <div class="page-section-head"><p class="cory-overline" style="margin: 0;">{dp.deliverables.overline}</p><h2 id="deliverables-title" class="page-h2">{dp.deliverables.title}</h2><p class="project-filter-count">{dp.deliverables.lead}</p></div>
       <Diagram name="deliverablesHub" caption={dp.deliverables.caption} />
       <div data-cq><ol class="dp-list" role="list" data-stack-scroll data-stack-limit="0.8" data-scroll-row="Deliverables, scroll sideways for more">{deliverables.map((d, i) => <li><DeliverableCard item={d} index={i} step={{ href: `#process-step-${d.step}`, title: processSteps[d.step - 1].title }} /></li>)}</ol></div>
-      <p class="dp-credit">{dp.deliverables.credit}</p>
     </div>
   </section>
 
@@ -87,7 +86,6 @@ const proof = dp.proof.slugs.map(slug => cases.find(c => c.id === slug)).filter(
   /* As a list down the page (from 520 px of container) the seven cards are one height, so the stack on scroll is a deck of
      equal cards and no foot of a taller card shows under a shorter one (islands/stack-scroll.ts, L-146). */
   @container (min-width: 520px) { .dp-list { grid-auto-rows: 1fr; } }
-  .dp-credit { margin: 0; max-inline-size: var(--measure-body); font-size: var(--text-body-sm); line-height: var(--leading-relaxed); color: var(--text-muted); }
 </style>
 
 <script>

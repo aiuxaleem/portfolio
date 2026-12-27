@@ -55,7 +55,6 @@ export const designProcess = {
     madeLabel: 'Made in',
     wasLabel: 'Was',
     caption: 'The small line on each card is the document it replaces.',
-    credit: 'Six of these names follow a list of 2027 UX deliverables shared on LinkedIn by Nancy S. The decision log, the two readers and the loops below come from my own work.',
   },
   loop: {
     overline: 'How the work moves',
