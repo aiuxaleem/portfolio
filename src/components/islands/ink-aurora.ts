@@ -16,14 +16,17 @@ const WAKE_MS = 4500;
    (the fixtures page has dozens) lays out once, not once per card.
    A card is measured once the page's fonts are in (`document.fonts.ready`), not when this script happens to run. In the
    fallback face a heading can wrap to one line fewer: the quote card of a case study is 184 px tall and measured 144 px,
-   under the 150 px a card needs, so it got its glows or not by which arrived first, its font or this script (L-147). */
+   under the 150 px a card needs, so it got its glows or not by which arrived first, its font or this script (L-147).
+   A case study's quote card is taken at any size (owner, 28 December 2026, L-148): it is always a card, and a quote of
+   two lines made one of 144 px, so some case studies' quotes had the glows and others did not. */
 const setUp = () => {
   const found = [...document.querySelectorAll<HTMLElement>(SURFACES)].filter(el => !el.closest('[data-hero-stack], header, footer, dialog') && !el.querySelector('[data-image-box], [data-cover-fallback]'));
   const sizes = new Map(found.map(el => [el, el.getBoundingClientRect()]));
   const cards: HTMLElement[] = [];
   for (const el of found) {
     const r = sizes.get(el)!;
-    if (r.width < 260 || r.height < 150 || cards.some(c => c.contains(el))) continue;
+    const small = (r.width < 260 || r.height < 150) && !el.matches('.case-quote');
+    if (small || cards.some(c => c.contains(el))) continue;
     el.setAttribute('data-aurora', 'rest'); cards.push(el);
   }
 
