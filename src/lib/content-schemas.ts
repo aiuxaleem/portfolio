@@ -55,6 +55,12 @@ export const alt = z.string().min(1, 'Alt text is required on every image');
 export const focus = z.string().regex(/^(100|\d{1,2})% (100|\d{1,2})%$/,'Write the focus point as two percentages, across then down, for example 50% 30%.').optional();
 export const seo = z.object({ title: z.string().max(70).optional(), description: z.string().max(170).optional() }).default({});
 export const link = z.object({ label: z.string(), href: z.string().url() });
+/** A file offered with a project or a case study (L-150): the button's words and the file's address under public/, written from
+    the site's root. The page reads the file's kind and size from the file itself, and leaves the button out when it is not there. */
+export const download = z.object({
+  label: z.string(),
+  file: z.string().regex(/^\/[\w\-./]+\.[a-z0-9]+$/i, 'A file under public/, written from the site root, for example /downloads/name.pdf'),
+}).optional();
 export const metric = z.object({
   value: z.string(),
   label: z.string(),
@@ -78,6 +84,8 @@ export const projectSchema = <I extends z.ZodTypeAny>(image: () => I) => S({
     tags: z.array(z.string()).default([]),
     /* Slug of the related case study page under /case-studies/. */
     caseStudy: z.string().optional(),
+    /* A file to take away, for example the full change history as a PDF (L-150). */
+    download,
     /* NDA notice: shown at the top of the page when on, with the line that live links and prototypes are for approved
        visitors (docs/PRIVATE_WORK.md), as on a case study. */
     nda: z.boolean().default(false),
@@ -127,6 +135,8 @@ export const caseStudySchema = <I extends z.ZodTypeAny>(image: () => I) => {
       quote: text,
       reflection: z.object({ summary: text, learnings: list }).default({}),
       project: z.string().optional(),
+      /* A file to take away, shown under the lead (L-150). */
+      download,
       order: z.number().default(0),
       /* Featured case studies are shown on the home page. */
       featured: z.boolean().default(false),

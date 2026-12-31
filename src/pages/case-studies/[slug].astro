@@ -9,12 +9,14 @@ import { render, getEntry } from 'astro:content';
 import PageLayout from '../../layouts/page-layout.astro';
 import ReadProgress from '../../components/content/read-progress.astro';
 import Button from '../../components/ui/button.astro';
+import FileDownload from '../../components/ui/file-download.astro';
 import EmailCopy from '../../components/layout/email-copy.astro';
 import BeforeAfter from '../../components/case-study/before-after.astro';
 import Diagram from '../../components/content/diagram.astro';
 import NdaNotice from '../../components/private-work/nda-notice.astro';
 import { privateWorkHref } from '../../lib/private-work';
 import { listedCaseStudies, sections, readingTime, caseNumber } from '../../lib/case-studies';
+import { fileFacts } from '../../lib/downloads';
 import { mdxComponents } from '../../components/content/mdx-components';
 import { site } from '../../content/site';
 import { caseStudyLd, breadcrumbLd, ogImageFor, searchTitle } from '../../lib/seo';
@@ -59,6 +61,8 @@ const keepDates = (t: string) => t.replace(/\b(\d{1,2}) (January|February|March|
 const measured = verified.some(m => m.kind === 'outcome');
 const jsonLd = [caseStudyLd(entry, await ogImageFor(`/case-studies/${entry.id}`)), breadcrumbLd([['Case studies', '/case-studies'], [d.title, `/case-studies/${entry.id}`]])];
 const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
+/* A file to take away (L-150), under the lead as on the study's project page: offered only while the file is in public/. */
+const download = d.download && fileFacts(d.download.file) ? d.download : undefined;
 ---
 <PageLayout hideCta title={searchTitle(d.seo.title || d.title, 'Case study')} description={(d.seo.description || d.lead).slice(0, 165)} page="case" ogType="article" jsonLd={jsonLd} noindex={d.fixture} bg="grid" mainStyle="outline: none; overflow: clip;">
   <ReadProgress />
@@ -70,6 +74,7 @@ const paras = (t?: string) => (t || '').split(/\n\s*\n/).filter(Boolean);
       <h1 style="margin: 0; max-inline-size: 20ch; font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: var(--text-fluid-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-tighter); color: var(--text-strong);">{d.title}</h1>
       <p style="margin: 0; max-inline-size: var(--measure-lead); font-size: var(--text-fluid-lead); line-height: var(--leading-relaxed); color: var(--text-muted);">{d.lead}</p>
       {d.nda && <NdaNotice note={d.ndaNote} access={privateWorkHref(`case-studies/${entry.id}`)} />}
+      {download && <div data-hero-ctas style="display: flex; gap: var(--space-3) var(--space-5); flex-wrap: wrap; align-items: center;"><FileDownload file={download.file} label={download.label} size="lg" /></div>}
       </div>
       <div class="project-cover" style={d.cover ? `aspect-ratio: ${coverFrame(d.cover.src)};` : undefined}>
         {d.cover

@@ -1,0 +1,111 @@
+---
+title: "This portfolio: designed and built with AI, tested like a product"
+summary: "The site you are on. Designed in Claude Design and rebuilt with Claude Code in 89 days: 158 pages, three entrances for three audiences, an admin area, and a gate that checks 4,368 views in one run."
+status: shipped
+role: Designer, product owner and approver of every change
+team: Me, with Claude Design and Claude Code as the build agents and fresh Claude agents as judges
+stack:
+  - Claude Design
+  - Claude Code
+  - Astro
+  - TypeScript
+  - CSS design tokens
+  - GSAP
+  - Playwright
+  - axe-core
+  - Lighthouse
+  - Vercel
+tags:
+  - AI
+  - Web
+  - Accessibility
+started: 2026-10-04
+caseStudy: portfolio-rebuild
+download:
+  label: Download the full history
+  file: /downloads/portfolio-rebuild-history.pdf
+cover:
+  src: ../../assets/projects/portfolio-rebuild-cover.webp
+  alt: "This portfolio on four screens over a navy panel: Home in the light theme, the Arabic Home laid out right to left, Home in the dark theme with the headline I design AI products people can trust, and Home on a phone. A line above reads this portfolio, live, and 158 pages, light, dark, Arabic."
+gallery:
+  - src: ../../assets/projects/portfolio-rebuild-hiring.webp
+    alt: "The site for hiring managers: a header with Case studies, Projects, Experience and Resume, a line that reads open to relocation, notice period 30 days, the headline A Lead AI Product Designer for your team, the buttons Book a 15-min call and View resume, and a hand of three case study cards."
+    caption: "The site for hiring managers, one of three entrances from the same build"
+  - src: ../../assets/projects/portfolio-rebuild-work-bento.webp
+    alt: "Home's Work section, headed Four ways into my work: a wide tile for My Design Systems with a sample read live from this site's tokens, and tiles under it for projects, case studies and Claude skills."
+    caption: "The Work bento on Home: four ways into the work"
+  - src: ../../assets/projects/portfolio-rebuild-menu.webp
+    alt: "The header's Work card open over Home: My Projects, My Case Studies, My Work Log, My Design Systems, My Claude Skills and Services, each with an icon and a line, and My Design Process as the featured item."
+    caption: "The header as a floating island: one card for each group, one icon for each page"
+  - src: ../../assets/projects/portfolio-rebuild-deliverables.webp
+    alt: "My Design Process, the section Seven deliverables, each with two readers: a diagram with the design system in the middle and six cards around it, Intent map, Context doc, Behaviour spec, Working prototype, AI evals and Decision log."
+    caption: "My Design Process: seven deliverables, each written for the team and for the AI agent"
+  - src: ../../assets/projects/portfolio-rebuild-live-diagram.webp
+    alt: "A case study page: the contents list on the left with Process marked, and the Process section with a diagram of nine phases from Kickoff to Ship joined by arrows."
+    caption: "A case study: contents beside the text, and a live diagram whose dots travel its arrows"
+  - src: ../../assets/projects/portfolio-rebuild-work-log.webp
+    alt: "My Work Log: the headline Every piece of work, in one list, the buttons Search the log and Read the case studies, four facts about the log and its search field."
+    caption: "My Work Log: daily design, product and AI work in one searchable list"
+updates:
+  - date: 2026-12-31
+    title: The full history as a PDF
+    body: "Every major change since the first version, in order, with the screens before and after, the reason for each change and what is still open. Compiled from the first audit, the ledger of 149 rows and the commit log."
+  - date: 2026-12-25
+    title: My Design Process
+    body: "A page for how I design AI products: six design-thinking phases, the seven deliverables each one hands over, and the loops between them, with two live diagrams."
+  - date: 2026-12-14
+    title: The header as a floating island
+    body: "The strip of three websites folded into a switch beside the logo, and each group now opens one panel with its pages. Independent judges gave it 9.1 out of ten."
+  - date: 2026-11-02
+    title: Dark by default
+    body: "A visitor without a stored choice gets the dark theme. A panel of three judges then gave the dark surfaces edges and raised dimmed text to readable ratios; the light theme stayed pixel-identical."
+  - date: 2026-10-04
+    title: The first version, and its audit
+    body: "A Claude Design export of 11 routes. A read-only audit of 220 views found 101 defects and 49 possible enhancements before any file was changed."
+order: 0
+featured: true
+seo:
+  title: "This portfolio: built with AI, tested like a product"
+  description: "The site you are on: designed in Claude Design, rebuilt with Claude Code in 89 days into 158 tested pages. What is in it, how it is built and what it is held to."
+---
+
+## What it is
+
+The site you are on. It is my portfolio, and it is also the product I use to show how I work with AI: I designed the first version in Claude Design, and Claude Code rebuilt it under rules I wrote, with every phase waiting for my approval.
+
+One build serves three audiences: the full portfolio, a site for hiring managers and a site for clients, each with its own first screen. It has Arabic pages laid out right to left, a light and a dark theme, and an admin area I publish from. The production build of 31 December 2026 holds 158 pages; the first version had 11 routes.
+
+## How it was built
+
+<Diagram name="portfolioBuild" />
+
+Four things kept it one site through 451 commits in 89 days:
+
+- **A locked design.** Colours, type, spacing, radii and motion values come from one token file. A defect gets the smallest visual fix after I approve it; an enhancement stays a proposal until I say yes.
+- **A gate that grows.** One command checks every route in both themes at every test width. It covered 220 views in the first audit and covers 4,368 today, and each kind of fault found by eye became a check.
+- **A ledger.** Every deviation is a numbered row with the rule that forced it, who approved it and the measurement that shows it.
+- **Judges with a bar.** Independent reviewers rate the work against a stated bar, and the work is revised until it holds.
+
+## What is in it
+
+- **Work:** projects, case studies, [My Design Process](/design-process), [My Work Log](/work-log), [My Design Systems](/my-design-systems), [My Claude Skills](/skills) and Services.
+- **Writing:** the blog, posts, articles and videos. YouTube and LinkedIn load only when a visitor asks for them.
+- **About:** About me, the resume and Now. The resume's PDF is printed from the site's own page, so the two cannot disagree.
+- **Resources:** a UX library, AI tools, public design systems worth studying, and a Claude skills directory refreshed every Monday.
+- **An admin area:** editors that publish by commit, a visitor dashboard that counts visits without cookies, and a door for NDA work that I open to one approved visitor at a time.
+- **Two readers:** the site is written for the person and for the AI agent acting for them, with `llms.txt` files, structured data and semantic landmarks.
+
+## What it is held to
+
+- **Contrast:** 0 of 69,294 text elements fail in either theme, with 12,226 hover and focus states checked beside them (31 December 2026).
+- **Zoom and text spacing:** no findings at 200% and 400% zoom or with the WCAG text-spacing override (30 December 2026).
+- **Weight:** Home ships 46.8 KB of JavaScript gzipped against a budget of 100 KB, and 40.3 KB of CSS against 50 KB.
+- **Pictures:** nothing uploaded is ever cut, and any picture on a page opens in a preview with zoom.
+- **Motion:** reduced motion removes movement and keeps fades, and the live diagrams have one Pause for the whole site.
+- **Speed on the live site** was last measured on 16 November 2026. Home's Lighthouse median on a phone was 79, under my target of 95, with the largest paint inside its 2.5 s budget. It has not been measured since.
+
+## The full history
+
+Every major change since 4 October 2026 is in one document, in order, with the screens before and after, the reason for each change, where its evidence sits and what is still open. It is [a PDF you can download](/downloads/portfolio-rebuild-history.pdf), the same file as the button at the top of this page.
+
+The shorter telling is the [case study](/case-studies/portfolio-rebuild). The method as steps anyone can follow is [A website redesign playbook I now run on every project](/case-studies/website-redesign-playbook).

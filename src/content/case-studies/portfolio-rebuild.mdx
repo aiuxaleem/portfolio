@@ -1,0 +1,225 @@
+---
+title: From a design export to a tested portfolio
+index: "20"
+category: AI workflow · Web design and build
+lead: My portfolio began as a design export that looked finished, and its first audit found 101 defects. In 89 days I rebuilt it with Claude Code into the tested site you are reading, with every change measured, judged and written down.
+cover:
+  src: ../../assets/cases/portfolio-rebuild-cover.png
+  alt: "Cover: From a design export to a tested portfolio. My own site, rebuilt with AI in 89 days: every change measured, judged and written down. Chips read 89 days, 451 commits and 11 to 158 pages. Beside the headline, a dark panel shows Home's first view twice: the light design export of 4 October 2026 and, over it, the dark site of 31 December. Under them: 4,368 views in one full check, 182 routes, 12 screens, 2 themes; the export had none."
+role: Designer, product owner and approver of every change
+company: Personal project (this portfolio)
+timeline: Oct to Dec 2026
+team: Me, Claude Design for the first design, Claude Code as the builder, and fresh Claude agents as judges
+platform: Web. The full portfolio, a site for hiring managers, a site for clients, Arabic pages and an admin area, in light and dark, from 320 px to 1920 px
+stack:
+  - Claude Design
+  - Claude Code
+  - Astro
+  - Playwright
+  - axe-core
+  - Lighthouse
+tldr:
+  - The first version, on 4 October 2026, was a Claude Design export of 11 routes. Before any file changed, a read-only audit measured 220 views of it and found 101 defects and 49 possible enhancements.
+  - "In 89 days and 451 commits it became 158 pages: the full portfolio, a site for hiring managers, a site for clients, Arabic pages and an admin area I publish from."
+  - One command now checks 4,368 views of the site, every route at 12 screen sizes in both themes. The export had no checks.
+  - On Home, JavaScript fell from 2,178 KB to 114 KB, the largest paint from 6.0 s to 2.1 s and layout shift from 0.234 to 0.
+  - I set the rules, the bar and every approval. Claude Code built and tested, and separate agents judged. The full history, with what is still open, is a PDF on this page.
+ownership:
+  owned: The design language and its lock, the rules file, every approval (all 101 defects on the first day, each enhancement one at a time), the bar the judges rated against, the content and its facts, and the decision on every proposal the reviews produced.
+  workedWith:
+    - Claude Design, where I designed the first version and kept designing while the site was live
+    - Claude Code, which rebuilt the site, wrote the checks, ran them and kept the records
+    - Fresh Claude agents as independent judges and as simulated test participants
+  declined:
+    - "Replacing site files with design files. Each design change was carried into its component, so the content, the checks and the speed survived it"
+    - A check weakened to make a run pass
+    - "A number dressed up: the visitor dashboard shows no percentage on a small base and draws nothing before counting began"
+    - "Reading anything from LinkedIn: a post reaches the site only when I share its link"
+context:
+  problem: "Claude Design gave me a portfolio in days, and it looked finished. It was a set of static files that drew themselves in the browser with React, three.js and GSAP loaded from outside servers. Measured, it was not finished. Lighthouse scored Home 28 for performance on a phone, the largest paint took 6.0 s, the page shifted while it loaded (0.234 against a limit of 0.1), Home downloaded 2,178 KB of JavaScript in 43 requests, and all three case studies shared one title and description, so a search engine saw one case study three times."
+  business: My portfolio is the first product a hiring manager or a client sees from me. For AI product design the open question is whether work made with AI can be taken to a standard a team would ship, so the way this site is built is part of the evidence.
+  constraints:
+    - "A design language locked on the first day: the navy, the blue, the typeface and the card shapes carry through all 89 days, and a new token needs my approval."
+    - WCAG 2.2 AA in both themes, in every state, at every width from 320 px.
+    - "Nothing invented: no figure, client or quote without a source."
+    - The site stayed live while it changed, and the design kept moving in Claude Design.
+    - "One laptop. The lab figures here come from it; they compare with each other, not with a visitor's phone."
+research:
+  summary: The research was the site itself. Before a single file changed, a read-only audit ran 220 views (11 routes, 10 screen sizes, 2 themes) through accessibility rules, a contrast walk of every text node, keyboard and hover checks, stress content, JavaScript off and Lighthouse. Later evidence came from independent judges and from two usability rounds with simulated participants.
+  insights:
+    - "150 findings, 101 of them defects and 49 enhancements: 2 critical, 28 high, 60 medium and 60 low."
+    - "Speed was the largest gap. Home scored 28 in Lighthouse on a phone and the other pages 64 to 84, against a target of 95, and 1,284 KB of Home's 2,178 KB of JavaScript was three.js."
+    - A measured starting line changes every later conversation. Each claim of improvement since is made against these numbers, not against an impression.
+    - "Faults that only a first-time visitor finds need a first-time visitor. Five simulated participants (AI personas, not real people) rated the site 6, 6, 6, 8 and 7, and found two proof links that went nowhere and a hero effect that ran the words into the cards on a phone."
+process:
+  summary: "Six habits kept 451 commits from drifting: a locked design, a gate that grows, a ledger of every deviation, judges with a stated bar, evidence before anything is called done, and four copies kept in step. The steps below follow the history in order."
+  diagram: qualityGate
+  steps:
+    - title: Measure the export before touching it
+      body: "4 October. The export was kept untouched in a folder for comparison, and the audit changed nothing. One rules file then fixed the design language, set the quality standards for every page in both themes, and required evidence for every claim of done. I approved all 101 defects that day; each enhancement waited for its own approval."
+    - title: Rebuild on a foundation that can be tested
+      body: "4 to 5 October. Claude Code rebuilt the site page by page as a static Astro site. Each migrated page had to match the export's screenshots before anything on it could change, so a refactor could be told apart from a redesign. A states page shows every component in every state with stress content, and projects, case studies and posts became typed entries, so a page cannot be built with a missing field."
+    - title: Publish, and give myself an editor
+      body: "6 to 8 October. The site went live with four copies kept in step: my folder, the private repository, the live site and a public copy that leaves out the admin and anything private. An admin area lets me publish without opening the code. Drafts are saved in a database and publishing writes the content file as a commit, so every entry has a history."
+    - title: Let the design keep moving
+      body: "7 to 9 October. I kept designing in Claude Design while the site was live. Each of 18 pulls was compared with the last and carried into the matching component. Design files never replaced site files."
+    - title: Bring in judges, and write every deviation down
+      body: "From 20 October. Independent reviewers rated the public site and the admin against a stated bar, first 8 and later 9, and the work was revised until it held. Every deviation from the design became a numbered row: what changed, the rule that forced it, who approved it and the measurement that shows it. There are 149 rows."
+    - title: Turn each fault found by eye into a check
+      body: "The gate covered 220 views in the first audit, 2,640 on 3 November and 4,368 at the end of December. Cropped pictures, broken links, a number split from its unit and content too close to a wide screen's edge each became a check after someone noticed one. Contrast in every state, 200% and 400% zoom and text spacing are measured on every run, and phones are tested by touch."
+    - title: Give the site its argument
+      body: "From November the work moved from building to reviewing, and to what the site says: I design for two users, the person and the AI agent acting for them. The site practises it with llms.txt files, structured data and semantic landmarks. After that came three entrances from one build, live diagrams, My Work Log and My Design Process."
+  beforeAfter:
+    before:
+      src: ../../assets/cases/portfolio-rebuild-home-before.webp
+      alt: "Home on 4 October 2026, the design export: a light page headed I design AI products people actually trust, a plain bar of five links on top, two buttons and a stack of dark project cards on the right."
+    after:
+      src: ../../assets/cases/portfolio-rebuild-home-after.webp
+      alt: "Home on 31 December 2026: a dark navy page with a floating header and the website switch, the headline I design AI products people can trust, the buttons Read the case studies and View resume, four facts under them, and a card stack showing a case study."
+    caption: "Home's first view, 89 days apart. The navy, the blue, the typeface and the card shapes were locked on the first day. What changed is what the page says, how it is built and how it is tested."
+  images:
+    - src: ../../assets/cases/portfolio-rebuild-states.webp
+      alt: "The states page in the light theme: the heading Component states and the Button block, with each kind of button at its three sizes, disabled, and on a dark panel."
+      caption: The states page. Every component is shown in every state with stress content, and the gate checks it like any other route. It never ships to visitors.
+    - src: ../../assets/cases/portfolio-rebuild-dashboard.webp
+      alt: "The visitor dashboard drawn with sample data: four figures with small charts, a chart of page views over time, and a card for what is waiting to be published and what was published."
+      caption: The admin's visitor dashboard, drawn here with the sample data of its states page, not real visits.
+    - src: ../../assets/cases/portfolio-rebuild-two-users.webp
+      alt: "The section Two users now: the person, and the agent acting for them, with a drawing of the handoff between a person and an agent and three question cards under it."
+      caption: The positioning on Home, with the drawing of the handoff between the person and the agent.
+    - src: ../../assets/cases/portfolio-rebuild-design-process.webp
+      alt: "My Design Process: the headline A design process for people and AI agents, the buttons See the deliverables and Follow the steps, four facts, and the start of the section Seven deliverables, each with two readers."
+      caption: "My Design Process, the last page added: six phases and the seven deliverables each one hands over."
+    - src: ../../assets/cases/portfolio-rebuild-hyphen.webp
+      alt: "One paragraph of a case study on a 360 px phone, before and after: above, a line ends in 61- and second starts the next line; below, 61-second stays together."
+      caption: The last fix of the year, on a 360 px phone. A full check found the split, and the visual diff then showed that the first fix had changed a glyph on every page.
+ai:
+  summary: This is a case study in designing with AI. The model built and tested, separate agents judged, and I set the standard and made every decision that was mine to make. The site also designs for AI as a reader.
+  behaviour:
+    - Claude Code reads the rules file at the start of every session, measures before it changes anything, runs the gate and writes the record.
+    - "Judges are fresh agents rating one piece of work against a stated bar. Their scores are kept as given, including the rounds that went down: the illustration rounds ran 7.1, 7.6, 8.1, 8.2, 7.8, 8.7 and 8.3."
+    - For an agent reading on someone's behalf, the site publishes llms.txt files, structured data and semantic landmarks, and a diagram's words stand in its place when nothing moves.
+  trust:
+    - No claim of fixed or finished without a measured value, a passing check or a screenshot. What was not verified is said so.
+    - Each figure names when and how it was measured, and a lab figure is called a lab figure.
+    - "The usability rounds are described as what they were: simulated participants, not real people."
+  humanInLoop: I approved the rules file and all 101 defects on the first day, and each enhancement one at a time. I chose among the proposals every review produced, and a proposal waits until I say yes. I supply what no agent can, which is my facts, my work, the names and the dates, and the decision about what the site is for.
+  guardrails:
+    - "Design lock: existing tokens and components only."
+    - A defect gets the smallest visual fix after approval. An enhancement stays a proposal.
+    - A check is never weakened, skipped or deleted to make a run pass.
+    - The public copy leaves out the admin and anything private.
+    - Reduced motion removes movement and keeps fades, and the live diagrams have one Pause for the whole site.
+  failureStates:
+    - "A glow that came by chance. One quote card had its glow in some page loads and not in others, because the card was measured before its font arrived. Cards are now measured once the fonts are in: 90 of 90 loads right."
+    - "A fix that changed more than the fault. A non-breaking hyphen kept 61-⁠second on one line, but the site's typeface has no such character, so a fallback font drew it and all 96 compared views changed. An ordinary hyphen followed by an invisible word joiner changed only the 6 views that used to break."
+    - "A cost no score showed. A CSS selector that read the style attribute made the browser recheck the page on every animated frame: 600 to 800 ms of frozen frames on About. It was replaced, and the gate now fails that pattern."
+    - A sign-in page that broke only on the live site, where the admin's stylesheet loaded in a different order than in development. The admin checks now also run against a production build.
+  evaluation: "One command has to end with PASSED on every route, in both themes, at every test width: accessibility rules, contrast of every text element in every state, zoom and text spacing, links, budgets, and phones by touch. Independent judges rate each review task from 1 to 10. A visual diff against the approved baseline makes any change to an existing page either approved or a bug."
+decisions:
+  - decision: Measure the export before changing a file.
+    tradeoff: A day with nothing visibly better. In return every later claim of improvement has a number to stand against, and nothing was fixed that had not first been found and approved.
+  - decision: Lock the design language on the first day.
+    tradeoff: Changes of taste wait for my approval even when they look obvious. After 451 commits the site still looks like one site.
+  - decision: Carry each design change into its component, and never copy design files over site files.
+    tradeoff: Slower than dropping the new export over the old one. The content, the checks and the speed survive every change of design.
+  - decision: Make dark the default theme.
+    tradeoff: A visitor whose system is light sees a dark page first. A panel of three judges then gave the dark surfaces edges and raised dimmed text to readable ratios, and the light theme stayed pixel-identical, one press of the toggle away.
+  - decision: Report what is still open beside what is done.
+    tradeoff: The history ends with a list of what has not been verified, and that list is in the PDF and on this page. I would rather a reader find it here than find it out.
+outcomes:
+  summary: "The site you are reading is the outcome: 158 pages from 11 routes, three entrances from one build, an admin area I publish from, and a gate that checks 4,368 views. The figures above name when and how they were measured, and the lab ones come from one laptop.\n\nThe live site is where I am least sure. Lighthouse was last run there on 16 November 2026: Home's median performance score was 79 on a phone, under my target of 95, with the largest paint inside its 2.5 s budget. It has not been measured since the diagrams and the newer pages arrived. Two more things are open. The full check of 29 and 30 December ended with 35 failures; every failed part was run again after the fix and passed, but a single uninterrupted pass on the final commit has not been done. And the usability rounds used simulated participants, so sessions with real hiring managers and clients are still to come."
+  metrics:
+    - value: 6.0 to 2.1 s
+      label: Home's largest paint on a throttled phone, in the lab
+      kind: outcome
+      source: Lighthouse, audit of 4 Oct 2026 and run of 5 Oct 2026. On the live site, 2.1 to 2.4 s on 16 Nov 2026
+      verified: true
+    - value: 2,178 to 114 KB
+      label: JavaScript on Home, uncompressed, from 43 requests to 8 files. Gzipped it is 46.8 KB against a budget of 100 KB
+      kind: outcome
+      source: Audit row M-11, 4 Oct 2026, and the production build of 31 Dec 2026
+      verified: true
+    - value: 0 of 69,294
+      label: Text elements that fail contrast in either theme, with 12,226 hover and focus states checked beside them
+      kind: outcome
+      source: Quality gate step 5, 31 Dec 2026
+      verified: true
+    - value: "4,368"
+      label: Views in one full check, 182 routes at 12 screen sizes in both themes. The export had no checks
+      kind: output
+      source: Full quality gate run, 29 to 30 Dec 2026
+      verified: true
+quote: It looked finished, and the first audit found 101 defects in it.
+reflection:
+  summary: "AI made the first version in days. What turned it into a product was everything that came after: a standard written down, a way to measure against it, someone independent to judge it, and the habit of saying what is not done."
+  learnings:
+    - Measure first. The audit of the first day is the reason every later number means something.
+    - Turn a fault found by eye into a check the same day. The gate's most useful checks all began as something someone noticed once.
+    - Judge with someone who did not do the work, and keep the scores that go down.
+    - Verify the fix as hard as the fault. The first fix for the split number changed a glyph on every page, and only the visual diff showed it.
+    - Next I want real participants. A kit for five sessions with hiring managers and clients exists, and no session is recorded yet.
+project: portfolio-rebuild
+download:
+  label: Download the full history
+  file: /downloads/portfolio-rebuild-history.pdf
+order: -1
+featured: true
+heroStack: true
+seo:
+  title: Rebuilding my portfolio with AI in 89 days
+  description: "How I rebuilt my portfolio with Claude Code in 89 days: a design export with 101 defects became 158 tested pages, with every change measured and written down."
+---
+
+## How to read this
+
+This is the case study of the site you are on. It is written from a change history of the project, compiled on 31 December 2026 from the first audit, the ledger of deviations, the verification reports and the commit log. The history itself, with the screens before and after each chapter, is [a PDF you can download](/downloads/portfolio-rebuild-history.pdf), the same file as the button at the top of this page.
+
+Three pages sit beside this one. The [project page](/work/portfolio-rebuild) shows the site as it is today. [A website redesign playbook I now run on every project](/case-studies/website-redesign-playbook) turns the method into steps anyone can follow. [Redesigning a live product by iterative prompting](/case-studies/iterative-prompting-design-method) shows how the prompts worked day to day.
+
+## The numbers, with how each is known
+
+Each figure names when and how it was measured. Lab figures come from one laptop: they compare with each other, not with a visitor's phone.
+
+| Measure | First version, 4 Oct 2026 | Latest measurement | How it is known |
+| --- | --- | --- | --- |
+| Pages | 11 routes | 158 pages | The export's route list, and the production build of 31 Dec |
+| JavaScript on Home | 2,178 KB uncompressed, 43 requests | 114.1 KB uncompressed, 8 files (46.8 KB gzipped) | Audit row M-11, and the production build of 31 Dec: every script the page names and every module those import |
+| CSS on Home | Not measured alone | 40.3 KB gzipped | The gate's budget step, 29 Dec (budget 50 KB) |
+| Lighthouse performance, Home, phone | 28 | 98 on 5 Oct and 95 on 8 Nov, in the lab | Lighthouse, throttled, local server. On the live site on 16 Nov the median was 79. Not measured since |
+| Largest paint, Home | 6.0 s | 2.10 s on 5 Oct, in the lab | The same runs. 2.1 to 2.4 s on the live site on 16 Nov |
+| Layout shift, Home | 0.234 | 0 | The same runs. The limit is 0.1 |
+| Contrast failures | Listed in the first audit | 0 of 69,294 text elements | Gate step 5 on 31 Dec: every text element in both themes, plus 12,226 hover and focus states |
+| Zoom and text spacing | Not tested | 0 findings on 183 pages | Gate step 5 on 30 Dec: 200%, 400% and the WCAG spacing override |
+| Views in one full check | 0 | 4,368 | 182 routes, 12 screens, 2 themes, plus phone and tablet sweeps |
+| Default theme | Light | Dark | My instruction of 2 Nov |
+
+## Fourteen chapters, and what each one made better
+
+1. **The starting point, 4 October.** A measured starting line. Every later claim of improvement is made against it.
+2. **A foundation that can be tested, 4 to 5 October.** Home went from 28 to 98 in Lighthouse in the lab, every page got a title and an address of its own, and every component had its states on one page the checks could read.
+3. **Publishing, and an admin area, 6 to 8 October.** A change could go from an editor to the live site without the code being opened, with a history for each entry.
+4. **The design keeps moving, 7 to 9 October.** The site could follow the design as it changed without losing its content, its checks or its speed.
+5. **A resource library, an honest dashboard, a clearer menu, 20 to 24 October.** Quality stopped being one person's opinion: a stated bar, independent raters and a written row for each deviation.
+6. **Two audiences and whole pictures, 24 to 28 October.** One build serves three audiences, each with its own first screen.
+7. **Verification, scroll motion, dark by default, 31 October to 4 November.** Contrast, zoom and the first view are measured on every run, not once. The full check of 3 November passed on 2,640 views.
+8. **Positioning, pictures and the brand, 5 to 14 November.** A visitor can tell what I stand for from the first screen, and a picture I upload is shown whole wherever it appears.
+9. **The Work bento, phones, private work, landing pages, 14 to 20 November.** Phones are tested by touch on every run, and work under NDA can be shown to one approved person at a time.
+10. **The process on Home, and illustration, 20 to 28 November.** The site shows how I work as well as what I made. The judged score for illustration rose from 7.1 in the first round to 8.7 at its best.
+11. **The eight-task programme, 29 November to 2 December.** Faults that only a first-time visitor finds were found and fixed, and the heuristic, information architecture and writing reviews each ended at 8.
+12. **Live diagrams and side room, 3 to 10 December.** Scrolling on About lost 600 to 800 ms of frozen frames, diagrams became readable on a phone, and wide screens stopped stretching the content.
+13. **Skills, the island header, the work log, 12 to 24 December.** Each header group shows all of its pages in one panel, the header was judged at 9.1, and my daily work since early 2025 became one searchable list.
+14. **My Design Process, and the last fixes, 25 to 31 December.** My method has a page of its own, and three faults that showed only under measurement are gone.
+
+## What is still open
+
+- **One clean full check in a single run.** The run of 29 and 30 December ended with 35 failures: 21 lines for three split numbers, and the rest from the laptop going to sleep and from slow page loads. After the fix every failed part was run again and passed. A single uninterrupted pass on the final commit has not been done.
+- **Speed on the live site.** Lighthouse was last run on 16 November. Home's median was 79 there, under the target of 95.
+- **Real participants.** The usability rounds used simulated participants. A kit for five sessions with real hiring managers and clients exists; no such session is recorded yet.
+- **Seven older non-breaking hyphens.** The last fix showed that a fallback font draws this character. Seven earlier uses of it remain, and changing them waits for my approval.
+- **The script budget counts too little.** The gate's budget step adds up the scripts a page names and not the modules those import. Home reads 42.0 KB there and 46.8 KB with imports followed. Every page is under half the 100 KB budget either way.
+- **Proposals waiting for a decision,** among them a link from Home to My Design Process.
+
+## Read next
+
+The gate has a post of its own, [The quality gate behind my portfolio](/blog/portfolio-quality-gate), and the first weeks are told in [How I built my portfolio with Claude Design, Claude Code and the laws of UX](/blog/portfolio-with-claude-design-and-claude-code). How I design AI products in general is on [My Design Process](/design-process).

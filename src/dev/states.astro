@@ -10,6 +10,7 @@ import Button from '../components/ui/button.astro';
 import Logo from '../components/ui/logo.astro';
 import IconButton from '../components/ui/icon-button.astro';
 import EmailCopy from '../components/layout/email-copy.astro';
+import FileDownload from '../components/ui/file-download.astro';
 import { stress } from '../fixtures/stress';
 import { chrome } from '../i18n/chrome';
 import { Image } from 'astro:assets';
@@ -298,6 +299,18 @@ const dashEmpty = { days: 7, from: dashDays[0].day, to: dashDays[6].day, countin
               <EmailCopy copyLabel={c.copyEmail} copiedLabel={c.copied} fallbackLabel={c.pressCopy} />
               <EmailCopy copyLabel={c.copyEmail} copiedLabel={c.copied} fallbackLabel={c.pressCopy} statusText={c.copied} />
               <EmailCopy copyLabel={c.copyEmail} copiedLabel={c.copied} fallbackLabel={c.pressCopy} statusText={c.pressCopy} />
+            </div>
+          </div>
+
+          <div data-lazy-block style="display: grid; gap: var(--space-4); content-visibility: auto; contain-intrinsic-size: auto 500px;">
+            <h2 style={h2}>File download</h2>
+            <p style={note}>A file to take away from a project or a case study (L-150): the button, with the file's kind and size read from the file itself. Medium and large; then in a 320px column a one-word label, a 60-⁠character unbroken label and a 120-⁠character label, where the label wraps and the note drops under the button; and a file that is not there, which renders nothing.</p>
+            <div style={row}><FileDownload file="/component-spec-template.md" label="Download the template" /><FileDownload file="/component-spec-template.md" label="Download the template" size="lg" /></div>
+            <div style="display: grid; gap: var(--space-3); max-inline-size: 320px; justify-items: start;">
+              <FileDownload file="/component-spec-template.md" label={stress.oneWord} />
+              <FileDownload file="/component-spec-template.md" label={stress.unbroken} />
+              <FileDownload file="/component-spec-template.md" label={stress.longTitle} />
+              <FileDownload file="/a-file-that-is-not-there.pdf" label="A file that is not there" />
             </div>
           </div>
 

@@ -91,6 +91,7 @@ In the editor: **Case studies → Create**. Every section is optional. The page 
 - **Problem and context, Research, Process, AI section, Key decisions, Outcomes, Reflection:** fill in what applies.
 - **Before and after comparison:** two images of the same screen. Visitors compare them with a slider or two buttons.
 - **Outcomes → Metrics:** up to four. Each has a value, a label, a source, and a Verified box. Unverified metrics are not shown as figures.
+- **Download** (optional): a file a reader can take away, such as a PDF. Give the button's words and the file's address under `public/`, for example `/downloads/portfolio-rebuild-history.pdf`. The button sits under the subtitle, and the page reads the file's kind and size from the file itself. A file that is not there leaves the button out.
 - **Featured on the home page:** tick it to show the case study in the home page's "Featured case studies" section.
 - **Order:** lower numbers come first.
 
@@ -104,9 +105,20 @@ In the editor: **Projects → Create**.
 - **Summary:** up to 220 characters. Shown on the card.
 - **Links:** live site and repository. Each becomes a button.
 - **Related case study:** the last part of the case study's address, for example `colaberry-design-system`.
+- **Download** (optional): a file a reader can take away, as on a case study. The button sits with the project's links.
 - **Gallery:** images with alt text and optional captions.
 
 By file: `src/content/projects/your-title.mdx`.
+
+### The portfolio's change history as a PDF
+
+The project and the case study about this site (`portfolio-rebuild`) offer its change history as a PDF, `public/downloads/portfolio-rebuild-history.pdf` (31 December 2026, L-150). The file is printed from the history page, the one published as the artifact "Portfolio rebuild history", with the same words and pictures. Its files (`index.html` and `img/`) are read from `reports/site-history/`, a folder that is not in the repository: on another machine, save the artifact's files there first. When that page changes, print it again and commit the new file:
+
+```
+node scripts/content/print-history.mjs
+```
+
+It writes an A4 PDF with the site's own fonts, tagged, with bookmarks from the headings and page numbers, and without the page's buttons. It fails if a picture or a font is missing, so a half-printed file is never written. The size beside the Download button updates by itself at the next build.
 
 ## Add an update to a project
 

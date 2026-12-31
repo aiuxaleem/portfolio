@@ -1,0 +1,36 @@
+---
+/* A file to take away from a page (L-150, owner request of 31 December 2026: the rebuild's full change history as a PDF on its
+   project page and on its case study). One look for one kind of action (2.8): the same secondary button a skill's download
+   and a post's download use, with the same arrow-into-tray drawing, and beside it what the visitor is about to get: the file's
+   kind and its size, read from the file in public/ when the page is built (`lib/downloads.ts`), so they are never typed by hand.
+   The button's name says the same to a screen reader ("…, a PDF file, 5.9 MB"); the note beside it is then hidden from it.
+   States: the file is there (the button and its note); the file is not there (nothing at all, and a line in the build log):
+   a dead link is never published. The button grows with its words and wraps them (2.3); the note stays on one line and drops
+   under the button when the row is too narrow for both. */
+import Button from './button.astro';
+import { fileFacts } from '../../lib/downloads';
+
+interface Props {
+  /** The file's address under public/, from the site's root, for example /downloads/name.pdf. */
+  file: string;
+  /** The button's words, for example "Download the change history". */
+  label: string;
+  size?: 'md' | 'lg';
+}
+const { file, label, size = 'md' } = Astro.props;
+const facts = fileFacts(file);
+if (!facts) console.warn(`[file-download] ${file} is not in public/, so its button is left out of ${Astro.url.pathname}.`);
+const icon = size === 'lg' ? 20 : 18;
+---
+{facts && (
+  <span class="file-download" data-file-download>
+    <Button variant="secondary" size={size} href={file} download={facts.name}><svg slot="icon-left" width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>{label}<span class="cory-visually-hidden">, {facts.spoken}, {facts.size}</span></Button>
+    <span class="file-download-note" aria-hidden="true">{facts.short}{'\u00A0·\u00A0'}{facts.size}</span>
+  </span>
+)}
+
+<style is:global>
+  .file-download { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-inline-size: 0; max-inline-size: 100%; }
+  .file-download > * { min-inline-size: 0; }
+  .file-download-note { font-family: var(--font-mono); font-size: var(--text-mono); line-height: var(--leading-mono); color: var(--text-muted); white-space: nowrap; }
+</style>
