@@ -30,7 +30,9 @@ const toc = headings.filter(h => h.depth === 2);
 const hasBody = !!(project.body && project.body.trim());
 const updates = updatesNewestFirst(d);
 const meta = [['Role', d.role], ['Timeline', timeline(d)], ['Team', d.team], ['Tools', d.stack.join('\u00A0· ') || undefined], ['Status', statusLabel[d.status]]].filter(([, v]) => v) as [string, string][];
-const description = (d.seo.description || d.summary).slice(0, 165);
+/* A word joiner keeps a number with its unit where the summary is laid out (2.3, L-57). A search description is not laid out,
+   so it carries none: the joiner would count toward the 165 characters and cut the sentence one letter early (L-149). */
+const description = (d.seo.description || d.summary).replace(/\u2060/g, '').slice(0, 165);
 const arrowOut = 'M7 7h10v10M7 17 17 7';
 /* A gallery whose pictures are all upright or square (posters, square ads) gets square tiles: in the landscape tile each stood at
    about half the tile's width between two blurred bars. Every tile of one gallery keeps one shape (2.7), and every picture is
