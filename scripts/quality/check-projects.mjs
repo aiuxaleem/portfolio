@@ -11,7 +11,11 @@ out.initial = await state();
 // keyboard: Tab until the first chip, press Space, then keep tabbing to a status chip and press Enter
 // Chips are found by their data attribute: their text carries a count ("Marketing, 1"), and the status chips are
 // In progress and Shipped. Marketing (one shipped project) and In progress together match nothing: the empty state.
-const focusChip = async sel => { for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(s => document.activeElement.matches('.ui-chip' + s), sel)) return true; } return false; };
+// With eight or more topics the topic chips sit in a closed fold (L-137): the walk opens it from the keyboard, as a visitor
+// would, when it reaches the fold that holds the chip it is looking for (2 January 2027, L-152: without this the walk never
+// reached a topic chip, pressed Enter on a link and left the page).
+const focusChip = async sel => { for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(s => document.activeElement.matches('.ui-chip' + s), sel)) return true;
+  if (await page.evaluate(s => { const a = document.activeElement, d = a.closest('details'); return a.tagName === 'SUMMARY' && !!d && !d.open && !!d.querySelector('.ui-chip' + s); }, sel)) { await page.keyboard.press('Enter'); await page.waitForTimeout(150); } } return false; };
 out.reachedMarketing = await focusChip('[data-filter-tag="Marketing"]'); await page.keyboard.press('Space'); await page.waitForTimeout(150); out.afterMarketing = await state();
 out.focusOutlineOnChip = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle + ' ' + getComputedStyle(document.activeElement).outlineWidth);
 out.reachedInProgress = await focusChip('[data-filter-status="in-progress"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(150); out.afterMarketingAndInProgress = await state();

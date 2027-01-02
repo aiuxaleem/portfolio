@@ -175,6 +175,8 @@ export const deliverables: Deliverable[] = [
     line: 'Every deviation, with its reason and who approved it.',
     body: 'This one is not on the list the others follow. Working with AI means hundreds of small decisions a day, and most are never said aloud in a meeting. The log records each change that departs from the design, the rule that forced it and who approved it, so a person can overrule any of them later.',
     inside: ['What changed, and the rule that forced it', 'The evidence: a measured value or a passing check', 'Who approved it, and when'],
-    proof: { label: 'Redesigning a live product by prompting', href: '/case-studies/iterative-prompting-design-method' },
+    /* The log itself, written up (L-151): the case study of this site's rebuild is compiled from its ledger of deviations and
+       offers the history as a file. The case study this card named before is one of the page's three under "In real work". */
+    proof: { label: 'This site’s change history', href: '/case-studies/portfolio-rebuild' },
   },
 ];

@@ -5,7 +5,7 @@ category: AI workflow · Web design and build
 lead: My portfolio began as a design export that looked finished, and its first audit found 101 defects. In 89 days I rebuilt it with Claude Code into the tested site you are reading, with every change measured, judged and written down.
 cover:
   src: ../../assets/cases/portfolio-rebuild-cover.png
-  alt: "Cover: From a design export to a tested portfolio. My own site, rebuilt with AI in 89 days: every change measured, judged and written down. Chips read 89 days, 451 commits and 11 to 158 pages. Beside the headline, a dark panel shows Home's first view twice: the light design export of 4 October 2026 and, over it, the dark site of 31 December. Under them: 4,368 views in one full check, 182 routes, 12 screens, 2 themes; the export had none."
+  alt: "Cover: From a design export to a tested portfolio. My own site, rebuilt with AI in 89 days: every change measured, judged and written down. Chips read 89 days, 451 commits and 11 to 158 pages. Beside the headline, a dark panel shows Home's first view twice: the light design export of 4 October 2026 and, over it, the dark site of 31 December. Under them: 4,512 views in one full check, 188 routes, 12 screens, 2 themes; the export had none."
 role: Designer, product owner and approver of every change
 company: Personal project (this portfolio)
 timeline: Oct to Dec 2026
@@ -21,7 +21,7 @@ stack:
 tldr:
   - The first version, on 4 October 2026, was a Claude Design export of 11 routes. Before any file changed, a read-only audit measured 220 views of it and found 101 defects and 49 possible enhancements.
   - "In 89 days and 451 commits it became 158 pages: the full portfolio, a site for hiring managers, a site for clients, Arabic pages and an admin area I publish from."
-  - One command now checks 4,368 views of the site, every route at 12 screen sizes in both themes. The export had no checks.
+  - One command now checks 4,512 views of the site, every route at 12 screen sizes in both themes. The export had no checks.
   - On Home, JavaScript fell from 2,178 KB to 114 KB, the largest paint from 6.0 s to 2.1 s and layout shift from 0.234 to 0.
   - I set the rules, the bar and every approval. Claude Code built and tested, and separate agents judged. The full history, with what is still open, is a PDF on this page.
 ownership:
@@ -66,7 +66,7 @@ process:
     - title: Bring in judges, and write every deviation down
       body: "From 20 October. Independent reviewers rated the public site and the admin against a stated bar, first 8 and later 9, and the work was revised until it held. Every deviation from the design became a numbered row: what changed, the rule that forced it, who approved it and the measurement that shows it. There are 149 rows."
     - title: Turn each fault found by eye into a check
-      body: "The gate covered 220 views in the first audit, 2,640 on 3 November and 4,368 at the end of December. Cropped pictures, broken links, a number split from its unit and content too close to a wide screen's edge each became a check after someone noticed one. Contrast in every state, 200% and 400% zoom and text spacing are measured on every run, and phones are tested by touch."
+      body: "The gate covered 220 views in the first audit, 2,640 on 3 November and 4,512 at the end of December. Cropped pictures, broken links, a number split from its unit and content too close to a wide screen's edge each became a check after someone noticed one. Contrast in every state, 200% and 400% zoom and text spacing are measured on every run, and phones are tested by touch."
     - title: Give the site its argument
       body: "From November the work moved from building to reviewing, and to what the site says: I design for two users, the person and the AI agent acting for them. The site practises it with llms.txt files, structured data and semantic landmarks. After that came three entrances from one build, live diagrams, My Work Log and My Design Process."
   beforeAfter:
@@ -128,7 +128,7 @@ decisions:
   - decision: Report what is still open beside what is done.
     tradeoff: The history ends with a list of what has not been verified, and that list is in the PDF and on this page. I would rather a reader find it here than find it out.
 outcomes:
-  summary: "The site you are reading is the outcome: 158 pages from 11 routes, three entrances from one build, an admin area I publish from, and a gate that checks 4,368 views. The figures above name when and how they were measured, and the lab ones come from one laptop.\n\nThe live site is where I am least sure. Lighthouse was last run there on 16 November 2026: Home's median performance score was 79 on a phone, under my target of 95, with the largest paint inside its 2.5 s budget. It has not been measured since the diagrams and the newer pages arrived. Two more things are open. The full check of 29 and 30 December ended with 35 failures; every failed part was run again after the fix and passed, but a single uninterrupted pass on the final commit has not been done. And the usability rounds used simulated participants, so sessions with real hiring managers and clients are still to come."
+  summary: "The site you are reading is the outcome: 158 pages from 11 routes, three entrances from one build, an admin area I publish from, and a gate that checks 4,512 views. The figures above name when and how they were measured, and the lab ones come from one laptop.\n\nThe live site is where I am least sure. Lighthouse was last run there on 16 November 2026: Home's median performance score was 79 on a phone, under my target of 95, with the largest paint inside its 2.5 s budget. It has not been measured since the diagrams and the newer pages arrived. Two more things are open. The full check of 29 and 30 December ended with 35 failures; every failed part was run again after the fix and passed, but a single uninterrupted pass on the final commit has not been done. And the usability rounds used simulated participants, so sessions with real hiring managers and clients are still to come."
   metrics:
     - value: 6.0 to 2.1 s
       label: Home's largest paint on a throttled phone, in the lab
@@ -145,8 +145,8 @@ outcomes:
       kind: outcome
       source: Quality gate step 5, 31 Dec 2026
       verified: true
-    - value: "4,368"
-      label: Views in one full check, 182 routes at 12 screen sizes in both themes. The export had no checks
+    - value: "4,512"
+      label: Views in one full check, 188 routes at 12 screen sizes in both themes. The export had no checks
       kind: output
       source: Full quality gate run, 29 to 30 Dec 2026
       verified: true
@@ -191,7 +191,7 @@ Each figure names when and how it was measured. Lab figures come from one laptop
 | Layout shift, Home | 0.234 | 0 | The same runs. The limit is 0.1 |
 | Contrast failures | Listed in the first audit | 0 of 69,294 text elements | Gate step 5 on 31 Dec: every text element in both themes, plus 12,226 hover and focus states |
 | Zoom and text spacing | Not tested | 0 findings on 183 pages | Gate step 5 on 30 Dec: 200%, 400% and the WCAG spacing override |
-| Views in one full check | 0 | 4,368 | 182 routes, 12 screens, 2 themes, plus phone and tablet sweeps |
+| Views in one full check | 0 | 4,512 | 188 routes, 12 screens, 2 themes, plus phone and tablet sweeps |
 | Default theme | Light | Dark | My instruction of 2 Nov |
 
 ## Fourteen chapters, and what each one made better
